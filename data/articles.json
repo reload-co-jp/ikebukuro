@@ -1,5 +1,54 @@
 [
   {
+    "id": 103,
+    "slug": "lumine-pokemon-christmas-ikebukuro-2026",
+    "title": "ルミネ池袋で「LUMINE Pokémon Christmas 2026」、『ぽこ あ ポケモン』のスタンプラリーやワークショップ、12月13日はピカチュウのグリーティングも",
+    "summary": "ルミネのクリスマス企画「LUMINE Pokémon Christmas 2026」が2026年11月19日から12月25日まで開催中。ルミネ池袋はルミネ14館・25スポットを巡るスタンプラリーの対象館で、12月12日にワークショップ、12月13日にピカチュウのグリーティングがある。",
+    "content": "## 概要\n\nルミネとゲーム『ぽこ あ ポケモン』がコラボしたクリスマス企画「LUMINE Pokémon Christmas 2026」が、2026年11月19日（木）から12月25日（金）までルミネ各館で開催されている。ルミネ池袋ではスタンプラリーのスポットが設けられ、期間中にワークショップとピカチュウのグリーティングも行われる。\n\n## 内容\n\n- **スタンプラリー**: ルミネ14館・25スポットを巡る。スタンプ2個でホログラムステッカー、10個でアクリルキーホルダー、25個でバンダナ（先着配布）\n- **ルミネ池袋のスタンプスポット**: 4F ルミネカードカウンター横（11:00〜21:00）、8F ルーフトップ入口横（11:00〜22:00）。景品の引き換えは4F カードカウンター（11:00〜20:00）\n- **ワークショップ**（12月12日（土））: 8F POP UP SQUARE前で11:30〜、13:30〜、15:30〜の3回（各回45分・定員10名）。ルミネアプリ「ONE LUMINE」でルミネ池袋を「よく行くルミネ」に登録して予約（予約受付は12月2日（水）まで）\n- **ピカチュウ グリーティング**（12月13日（日））: B1 センターエレベーター横で13:00〜、15:00〜（各30分）。ONE LUMINEでの事前抽選制（応募は11月18日で終了）\n\n## 開催情報\n\n- **イベント名**: LUMINE Pokémon Christmas 2026\n- **会期**: 2026年11月19日（木）〜12月25日（金）\n- **会場**: ルミネ池袋ほかルミネ各館\n- **料金**: 参加無料\n\n## こんな人におすすめ\n\n- ポケモンが好きな子どもや家族\n- クリスマスシーズンに池袋駅周辺で買い物を楽しみたい方\n",
+    "publishedAt": "2026-11-28",
+    "area": "station",
+    "categories": ["seasonal", "family"],
+    "tags": [
+      "ルミネ池袋",
+      "ポケモン",
+      "ぽこ あ ポケモン",
+      "クリスマス",
+      "スタンプラリー",
+      "ピカチュウ",
+      "池袋駅"
+    ],
+    "sources": [
+      {
+        "label": "ルミネ 公式サイト",
+        "url": "https://www.lumine.ne.jp/christmas2026/"
+      },
+      {
+        "label": "池袋タイムズ 記事",
+        "url": "https://ikebukuro-times.com/archives/lumine-pokemon-christmas2026.html"
+      }
+    ],
+    "image": {
+      "src": "/images/articles/lumine-pokemon-christmas-ikebukuro-2026.jpg",
+      "alt": "「LUMINE Pokémon Christmas 2026」の装飾",
+      "sourceLabel": "池袋タイムズ 記事",
+      "sourceUrl": "https://ikebukuro-times.com/archives/lumine-pokemon-christmas2026.html",
+      "width": 600,
+      "height": 338
+    },
+    "event": {
+      "name": "LUMINE Pokémon Christmas 2026",
+      "venue": "ルミネ池袋",
+      "address": "東京都豊島区西池袋1-11-1",
+      "latitude": 35.728321,
+      "longitude": 139.709702,
+      "startDate": "2026-11-19",
+      "endDate": "2026-12-25",
+      "price": "参加無料",
+      "free": true,
+      "reservation": false
+    }
+  },
+  {
     "id": 99,
     "slug": "gintama-world2-cross-store-tokyo-2026",
     "title": "アニメ「銀魂」の体験型イベント「銀魂わーるど２」がサンシャインシティのバンダイナムコ Cross Store 東京で12月18日から、かぶき町ミッションラリーやコラボフード",
