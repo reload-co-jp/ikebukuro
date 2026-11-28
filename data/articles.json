@@ -247,6 +247,10 @@
       {
         "label": "PR TIMES プレスリリース",
         "url": "https://prtimes.jp/main/html/rd/p/000000219.000045787.html"
+      },
+      {
+        "label": "池袋経済新聞 記事",
+        "url": "https://ikebukuro.keizai.biz/headline/4040/"
       }
     ],
     "image": {
@@ -1669,6 +1673,10 @@
       {
         "label": "Enjoy Tokyo イベントページ",
         "url": "https://www.enjoytokyo.jp/event/2092143/"
+      },
+      {
+        "label": "コラボカフェ 記事（詳細情報）",
+        "url": "https://collabo-cafe.com/events/collabo/kusuriya-movie-tenbou-park-sunshine60-2026-add-info/"
       }
     ],
     "image": {
@@ -2803,6 +2811,10 @@
       {
         "label": "Enjoy Tokyo イベントページ",
         "url": "https://www.enjoytokyo.jp/event/2089282/"
+      },
+      {
+        "label": "ウォーカープラス イベントページ",
+        "url": "https://www.walkerplus.com/event/ar0313e625840/"
       }
     ],
     "event": {
