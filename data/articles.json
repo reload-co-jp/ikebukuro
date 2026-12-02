@@ -1,5 +1,446 @@
 [
   {
+    "id": 104,
+    "slug": "rikkyo-open-day-ikebukuro-2026",
+    "title": "立教大学池袋キャンパスで「立教オープンデー2026」12月12日、クリスマスマーケットや寄席、学生コンサート、ナイトキャンパスツアー",
+    "summary": "立教大学池袋キャンパス（西池袋）で2026年12月12日（土）12:30〜20:00、「立教オープンデー2026 池袋キャンパス」が開かれる。クリスマスマーケット、寄席、学生クリスマスコンサート、ナイトキャンパスツアーなどがあり、入場無料・予約不要（一部プログラムは事前申込制）。",
+    "content": "## 概要\n\n立教大学は2026年12月12日（土）、池袋キャンパスを一般に開放する「立教オープンデー2026 池袋キャンパス」を開催する。キャンパスの伝統的なクリスマス行事とあわせ、マーケットやコンサート、寄席、映画上映などが行われる。入場無料で、予約は原則不要（一部プログラムは事前申込制）。\n\n## 内容\n\n- **開会礼拝・オープニング**: 13:00〜（チャペル）\n- **クリスマスマーケット**: 12:30〜20:00（11号館付近〜鈴懸の径）\n- **寄席演芸立教会**: 14:30〜16:30（11号館AB01、金原亭馬好ほか出演）\n- **学生クリスマスコンサート**: 14:30〜17:00（タッカーホール）\n- **特別講演**（酪農学園大学×環境学部）: 14:00〜16:15（11号館A304）\n- **ナイトキャンパスツアー**: 16:30〜19:00\n- **大学説明会**: 16:30〜17:15（9号館大教室、事前申込制）\n- **映画『道のただなか』上映会**: 17:30〜、18:30〜は卒業生の鶴岡慧子監督によるトークショー\n- **企画礼拝 ページェント（降誕劇）**: 17:30〜18:30（チャペル、事前予約は受付終了・当日は空席があれば入場可）\n- **ワークショップ**: クリスマスリースづくり（先着予約制、12月4日締切）、LEDライトバルーンづくり（予約不要・参加費500円）など\n\n立教大学では2026年11月27日から2027年1月6日まで、イルミネーションやキャロリング、メサイア演奏会などのクリスマス行事「Christmas in Rikkyo 2026」も行われている。\n\n## 開催情報\n\n- **イベント名**: 立教オープンデー2026 池袋キャンパス\n- **日程**: 2026年12月12日（土）\n- **時間**: 12:30〜20:00\n- **会場**: 立教大学 池袋キャンパス（東京都豊島区西池袋3-34-1）\n- **料金**: 入場無料（一部ワークショップは有料）\n- **予約**: 不要（大学説明会・一部ワークショップは事前申込制）\n\n## こんな人におすすめ\n\n- 冬の池袋でクリスマスの雰囲気を楽しみたい方\n- 立教大学の受験を考えている方や卒業生\n- 子ども連れで参加できるワークショップを探している方\n",
+    "publishedAt": "2026-12-02",
+    "area": "west",
+    "categories": ["seasonal", "family", "music"],
+    "tags": [
+      "立教大学",
+      "立教オープンデー",
+      "西池袋",
+      "クリスマスマーケット",
+      "クリスマス",
+      "寄席",
+      "コンサート"
+    ],
+    "sources": [
+      {
+        "label": "立教大学 ニュース",
+        "url": "https://www.rikkyo.ac.jp/news/2026/11/be46qo0000000qm5.html"
+      },
+      {
+        "label": "立教大学 Christmas in Rikkyo 2026",
+        "url": "https://www.rikkyo.ac.jp/events/2026/11/eeftbl0000001q9v.html"
+      },
+      {
+        "label": "池袋タイムズ 記事",
+        "url": "https://ikebukuro-times.com/archives/rikkyo-openday2026.html"
+      }
+    ],
+    "image": {
+      "src": "/images/articles/rikkyo-open-day-ikebukuro-2026.jpg",
+      "alt": "「立教オープンデー2026 池袋キャンパス」の告知画像",
+      "sourceLabel": "立教大学 ニュース",
+      "sourceUrl": "https://www.rikkyo.ac.jp/news/2026/11/be46qo0000000qm5.html",
+      "width": 1200,
+      "height": 630
+    },
+    "event": {
+      "name": "立教オープンデー2026 池袋キャンパス",
+      "venue": "立教大学 池袋キャンパス",
+      "address": "東京都豊島区西池袋3-34-1",
+      "latitude": 35.729706,
+      "longitude": 139.704742,
+      "startDate": "2026-12-12",
+      "endDate": "2026-12-12",
+      "hours": "12:30〜20:00",
+      "price": "入場無料（一部ワークショップは有料）",
+      "free": true,
+      "reservation": false
+    }
+  },
+  {
+    "id": 105,
+    "slug": "acosta-sunshine-city-2027-01",
+    "title": "コスプレイベント「acosta!@池袋サンシャインシティ」2027年1月9日〜11日、展示ホールA・Cで開催　11日は女性限定",
+    "summary": "コスプレ撮影イベント「acosta!@池袋サンシャインシティ」が2027年1月9日から11日まで、サンシャインシティ展示ホールA・Cで開かれる。通常チケットは前売2,380円、当日2,900円。1月11日は女性限定の開催。",
+    "content": "## 概要\n\n株式会社ハコスタが主催するコスプレ撮影イベント「acosta!」が、2027年1月9日（土）から11日（月・祝）まで池袋・サンシャインシティの展示ホールA・Cで開催される。acosta!の公式サイトでは、1月11日は女性限定の開催と案内されている。\n\n## 内容\n\n- サンシャインシティの展示ホールを会場にしたコスプレ撮影イベント\n- チケットは前売と当日で価格が異なり、アーリーチケット・通常チケット・中高生チケットの3種類\n- チケットはacosta!のチケットサイトで販売\n- 池袋サンシャインシティでは2月・3月にも開催が予定されている\n\n## 開催情報\n\n- **イベント名**: acosta!@池袋サンシャインシティ\n- **日程**: 2027年1月9日（土）〜11日（月・祝）※11日は女性限定\n- **時間**: 10:00〜18:30\n- **会場**: サンシャインシティ 展示ホールA・展示ホールC\n- **料金**: アーリーチケット 前売2,980円／当日3,500円、通常チケット 前売2,380円／当日2,900円、中高生チケット 前売1,180円／当日1,500円\n\n## こんな人におすすめ\n\n- コスプレ撮影を楽しみたい方\n- 年明けに池袋でコスプレイベントに参加したい方\n",
+    "publishedAt": "2026-12-02",
+    "area": "sunshine",
+    "categories": ["anime", "festival"],
+    "tags": [
+      "acosta!",
+      "コスプレ",
+      "サンシャインシティ",
+      "展示ホールA",
+      "展示ホールC",
+      "ハコスタ"
+    ],
+    "sources": [
+      {
+        "label": "サンシャインシティ イベントページ",
+        "url": "https://sunshinecity.jp/event/entry-39483.html"
+      },
+      {
+        "label": "acosta! 公式サイト",
+        "url": "https://acosta.jp/"
+      }
+    ],
+    "image": {
+      "src": "/images/articles/acosta-sunshine-city-2027-01.jpg",
+      "alt": "「acosta!@池袋サンシャインシティ」の告知画像",
+      "sourceLabel": "サンシャインシティ イベントページ",
+      "sourceUrl": "https://sunshinecity.jp/event/entry-39483.html",
+      "width": 446,
+      "height": 280
+    },
+    "event": {
+      "name": "acosta!@池袋サンシャインシティ",
+      "venue": "サンシャインシティ 展示ホールA・展示ホールC",
+      "address": "東京都豊島区東池袋3-1",
+      "latitude": 35.72929,
+      "longitude": 139.719193,
+      "startDate": "2027-01-09",
+      "endDate": "2027-01-11",
+      "hours": "10:00〜18:30",
+      "price": "通常チケット前売2,380円、当日2,900円ほか",
+      "free": false,
+      "reservation": false
+    }
+  },
+  {
+    "id": 106,
+    "slug": "kyuketsuki-sugu-shinu-2-thechara-cafe-ikebukuro-2026",
+    "title": "『吸血鬼すぐ死ぬ2』×THEキャラCAFE「ロナルド吸血鬼退治事務所 勝手にパーティ開催カフェ」、12月11日からグランドスケープ池袋で",
+    "summary": "TVアニメ『吸血鬼すぐ死ぬ2』とTHEキャラCAFEのコラボカフェ「ロナルド吸血鬼退治事務所 勝手にパーティ開催カフェ」が、2026年12月11日から21日までTHEキャラCAFE グランドスケープ池袋店で開催。予約はLivePocketの先着制で、予約料は880円。",
+    "content": "## 概要\n\nTVアニメ『吸血鬼すぐ死ぬ2』とTHEキャラCAFEのコラボカフェ「ロナルド吸血鬼退治事務所 勝手にパーティ開催カフェ」が、2026年12月11日（金）から12月21日（月）まで、池袋のTHEキャラCAFE グランドスケープ池袋店（グランドスケープ池袋2F）で開催される。池袋のあとは12月18日から大阪のHEPナビオ店でも開催される。\n\n## 内容\n\n- キャラクターをイメージしたコラボフード（1,650円）、デザート（デザートプレート・スペシャルパフェ各1,430円）、ドラルク特製パーティケーキ（3,500円、パーティ帽子・特典付き）など\n- コラボドリンクは店内880円、テイクアウト864円\n- 予約料880円（入場時のエントリーボーナス付き）。別途システム利用料165円\n- 店内利用は1人につきドリンクとフードまたはデザートの計2品以上の注文が必要\n- 支払いはキャッシュレスのみ\n\n## 開催情報\n\n- **イベント名**: ロナルド吸血鬼退治事務所 勝手にパーティ開催カフェ\n- **会期**: 2026年12月11日（金）〜12月21日（月）\n- **時間**: 予約枠 11:00／12:50／14:40／16:30／18:20（各90分）\n- **会場**: THEキャラCAFE グランドスケープ池袋店（グランドスケープ池袋2F）\n- **料金**: 予約料880円＋システム利用料165円、メニューは別料金\n- **予約**: LivePocketで先着予約（11月27日19:00受付開始、利用日前日まで）。1組2名まで、顔写真付き身分証が必要、キャンセル不可\n\n## こんな人におすすめ\n\n- 『吸血鬼すぐ死ぬ』のファン\n- 年末に池袋でコラボカフェを楽しみたい方\n",
+    "publishedAt": "2026-12-02",
+    "area": "east",
+    "categories": ["collab", "anime", "gourmet"],
+    "tags": [
+      "吸血鬼すぐ死ぬ",
+      "THEキャラCAFE",
+      "グランドスケープ池袋",
+      "コラボカフェ",
+      "ロナルド",
+      "ドラルク"
+    ],
+    "sources": [
+      {
+        "label": "THEキャラ 公式ブログ",
+        "url": "https://www.the-chara.com/blog/?p=125666"
+      },
+      {
+        "label": "コラボカフェ 記事",
+        "url": "https://collabo-cafe.com/events/collabo/kyuketsuki-sugu-shinu-cafe-thechara-party-2026/"
+      }
+    ],
+    "image": {
+      "src": "/images/articles/kyuketsuki-sugu-shinu-2-thechara-cafe-ikebukuro-2026.jpg",
+      "alt": "「ロナルド吸血鬼退治事務所 勝手にパーティ開催カフェ」の告知画像",
+      "sourceLabel": "コラボカフェ 記事",
+      "sourceUrl": "https://collabo-cafe.com/events/collabo/kyuketsuki-sugu-shinu-cafe-thechara-party-2026/",
+      "width": 1200,
+      "height": 600
+    },
+    "event": {
+      "name": "ロナルド吸血鬼退治事務所 勝手にパーティ開催カフェ",
+      "venue": "THEキャラCAFE グランドスケープ池袋店（グランドスケープ池袋2F）",
+      "address": "東京都豊島区東池袋1-30-3",
+      "latitude": 35.730762,
+      "longitude": 139.716202,
+      "startDate": "2026-12-11",
+      "endDate": "2026-12-21",
+      "hours": "予約枠 11:00〜18:20開始（各90分）",
+      "price": "予約料880円＋システム利用料165円（飲食別）",
+      "free": false,
+      "reservation": true
+    }
+  },
+  {
+    "id": 107,
+    "slug": "aniteez-tower-records-cafe-ikebukuro-2026",
+    "title": "ATEEZの公式キャラクター「ANITEEZ」×TOWER RECORDS CAFE池袋店、12月3日から20日まで　メンバー名を冠したメニューと前期・後期の特典",
+    "summary": "ATEEZの公式キャラクター「ANITEEZ」とTOWER RECORDS CAFEのコラボカフェが、2026年12月3日から20日まで池袋店で開催。メンバーをイメージしたフード・スイーツ・ドリンクが並び、予約特典は前期（ANITEEZ ver.）と後期（ATEEZ ver.）で絵柄が変わる。予約はチケットぴあで1名900円。",
+    "content": "## 概要\n\n韓国の8人組ボーイズグループATEEZの公式キャラクター「ANITEEZ」とTOWER RECORDS CAFEのコラボカフェが、2026年12月3日（木）から12月20日（日）まで、TOWER RECORDS CAFE 池袋店で開催される（大阪ステーションシティ店でも開催）。\n\n## 内容\n\n- **フード**（各1,990円）: SEONGHWAのグリルチキンバーガー、YUNHOのナポリタン、SANのオムハンバーグカレー\n- **スイーツ**（各1,790円）: JONGHOのスモアパンケーキ、ATEEZのフォンダンショコラ\n- **ドリンク**（各990円）: HONGJOONGのウインナーコーヒー、YEOSANGのアイスココア、WOOYOUNGの黒ごまラテ、MINGIのゆずアップルティー\n- **テイクアウト**: 『ANITEEZ IN DEJAVU』イメージボトル（980円、6点まで）\n- 予約特典は前期（12/3〜12/11）がANITEEZ ver.、後期（12/12〜12/20）がATEEZ ver.\n- 当日券は空席時のみ店頭で配布（特典・食事クーポンなし）\n\n## 開催情報\n\n- **イベント名**: ANITEEZ × TOWER RECORDS CAFE\n- **会期**: 2026年12月3日（木）〜12月20日（日）\n- **時間**: 10:30〜21:00（80分制）、テイクアウト12:30〜20:00\n- **会場**: TOWER RECORDS CAFE 池袋店（第三高村ビル1F）\n- **料金**: 予約1名900円（特典1枚＋500円分の食事クーポン付き）、メニューは税込\n- **予約**: チケットぴあで先着販売（各開催日の前々日まで、キャンセル不可）。1人フードまたはスイーツ1品とドリンク1品以上の注文が必要\n\n## こんな人におすすめ\n\n- ATEEZのファン（ATINY）\n- ANITEEZのグッズや特典を集めている方\n",
+    "publishedAt": "2026-12-02",
+    "area": "east",
+    "categories": ["collab", "music", "gourmet"],
+    "tags": [
+      "ATEEZ",
+      "ANITEEZ",
+      "TOWER RECORDS CAFE",
+      "タワレコカフェ",
+      "コラボカフェ",
+      "K-POP"
+    ],
+    "sources": [
+      {
+        "label": "タワーレコード 公式ニュース",
+        "url": "https://towershibuya.jp/news/2026/11/27/238000"
+      },
+      {
+        "label": "コラボカフェ 記事",
+        "url": "https://collabo-cafe.com/events/collabo/ateez-cafe-tower-records-cafe-aniteez-2026/"
+      }
+    ],
+    "image": {
+      "src": "/images/articles/aniteez-tower-records-cafe-ikebukuro-2026.jpg",
+      "alt": "「ANITEEZ × TOWER RECORDS CAFE」の告知画像",
+      "sourceLabel": "コラボカフェ 記事",
+      "sourceUrl": "https://collabo-cafe.com/events/collabo/ateez-cafe-tower-records-cafe-aniteez-2026/",
+      "width": 1200,
+      "height": 600
+    },
+    "event": {
+      "name": "ANITEEZ × TOWER RECORDS CAFE",
+      "venue": "TOWER RECORDS CAFE 池袋店",
+      "address": "東京都豊島区南池袋2-22-1",
+      "latitude": 35.72789,
+      "longitude": 139.713898,
+      "startDate": "2026-12-03",
+      "endDate": "2026-12-20",
+      "hours": "10:30〜21:00（80分制）",
+      "price": "予約1名900円（食事別）",
+      "free": false,
+      "reservation": true
+    }
+  },
+  {
+    "id": 108,
+    "slug": "hayakawa-sf-film-festival-humax-ikebukuro-2027",
+    "title": "「ハヤカワSF映画祭2027：A New Space Odyssey」2027年1月8日から池袋HUMAXシネマズで　『2001年宇宙の旅』『メッセージ』など9作品",
+    "summary": "早川書房とヒューマックスエンタテインメントの共催で「ハヤカワSF映画祭2027：A New Space Odyssey」が2027年1月8日から20日まで池袋HUMAXシネマズで開かれる。『2001年宇宙の旅』『ブレードランナー ファイナル・カット』『戦闘妖精雪風』など9作品を上映し、料金は各回2,000円。",
+    "content": "## 概要\n\nSF・ミステリの翻訳出版で知られる早川書房は、ヒューマックスエンタテインメントとの共催で、2027年1月8日（金）から20日（水）までの13日間、池袋HUMAXシネマズで「ハヤカワSF映画祭2027：A New Space Odyssey」を開催する。SF小説の原作をもつ名作を中心に、大スクリーンで上映する。\n\n## 内容\n\n上映予定作品（変更の可能性あり）は次の9作品。\n\n- 2001年宇宙の旅\n- ブレードランナー ファイナル・カット\n- 時計じかけのオレンジ\n- メッセージ\n- ハーモニー\n- 惑星ソラリス\n- ストーカー\n- サマータイムマシン・ブルース\n- 戦闘妖精雪風（OVA版・全5話一挙上映）\n\nトークショーも予定されており、登壇者は調整中。チケットの販売開始日は決まり次第、池袋HUMAXシネマズの公式サイトなどで告知される。\n\n## 開催情報\n\n- **イベント名**: ハヤカワSF映画祭2027：A New Space Odyssey\n- **会期**: 2027年1月8日（金）〜1月20日（水）\n- **会場**: 池袋HUMAXシネマズ\n- **料金**: 各回2,000円（税込）、トークショーは別料金\n\n## こんな人におすすめ\n\n- SF映画・SF小説のファン\n- 名作を映画館の大スクリーンで観たい方\n",
+    "publishedAt": "2026-12-02",
+    "area": "east",
+    "categories": ["art"],
+    "tags": [
+      "ハヤカワSF映画祭",
+      "早川書房",
+      "池袋HUMAXシネマズ",
+      "SF映画",
+      "映画祭",
+      "2001年宇宙の旅"
+    ],
+    "sources": [
+      {
+        "label": "PR TIMES プレスリリース（早川書房）",
+        "url": "https://prtimes.jp/main/html/rd/p/000000064.000073162.html"
+      }
+    ],
+    "image": {
+      "src": "/images/articles/hayakawa-sf-film-festival-humax-ikebukuro-2027.jpg",
+      "alt": "「ハヤカワSF映画祭2027：A New Space Odyssey」のメインビジュアル",
+      "sourceLabel": "PR TIMES プレスリリース（早川書房）",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000000064.000073162.html",
+      "width": 1200,
+      "height": 1698
+    },
+    "event": {
+      "name": "ハヤカワSF映画祭2027：A New Space Odyssey",
+      "venue": "池袋HUMAXシネマズ",
+      "address": "東京都豊島区東池袋1-22-10",
+      "latitude": 35.729919,
+      "longitude": 139.71579,
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-20",
+      "price": "各回2,000円（税込）",
+      "free": false,
+      "reservation": true
+    }
+  },
+  {
+    "id": 109,
+    "slug": "strawberry-chocolate-sweets-buffet-sunshine-prince-2027",
+    "title": "サンシャインシティプリンスホテルで「ストロベリー＆ショコラスイーツブッフェ」2027年1月5日から、苺とチョコのスイーツをブッフェで",
+    "summary": "サンシャインシティプリンスホテル1階のカフェ＆ダイニング Chef's Paletteで、2027年1月5日から5月9日まで「ストロベリー＆ショコラスイーツブッフェ」が開かれる。料金は大人平日5,500円、土日祝6,000円（サービス料別）。",
+    "content": "## 概要\n\nサンシャインシティプリンスホテルは、2027年1月5日（火）から5月9日（日）まで、1階のカフェ＆ダイニング Chef's Paletteで苺とチョコレートのスイーツを楽しめる「ストロベリー＆ショコラスイーツブッフェ」を開催する。\n\n## 内容\n\n- 苺とショコラを使ったスイーツのブッフェ\n- 平日は時間制限なし（最終入場13:30）、土日祝は120分制（最終入場15:30）\n- 2027年2月6日〜14日と3月6日〜14日は料金が500円上がる\n- 予約はプリンスホテルズ公式サイトまたは電話（03-5954-2254、10:30〜18:00）\n\n## 開催情報\n\n- **イベント名**: ストロベリー＆ショコラスイーツブッフェ\n- **会期**: 2027年1月5日（火）〜5月9日（日）\n- **時間**: 平日12:00〜15:00、土日祝11:30〜17:30\n- **会場**: サンシャインシティプリンスホテル 1F カフェ＆ダイニング Chef's Palette\n- **料金**: 大人（中学生以上）平日5,500円、土日祝6,000円（税込、サービス料13%別）\n\n## こんな人におすすめ\n\n- 苺やチョコレートのスイーツが好きな方\n- 池袋でスイーツブッフェを楽しみたい方\n",
+    "publishedAt": "2026-12-02",
+    "area": "sunshine",
+    "categories": ["gourmet", "seasonal"],
+    "tags": [
+      "サンシャインシティプリンスホテル",
+      "スイーツブッフェ",
+      "いちご",
+      "チョコレート",
+      "Chef's Palette"
+    ],
+    "sources": [
+      {
+        "label": "サンシャインシティプリンスホテル 公式サイト",
+        "url": "https://www.princehotels.co.jp/sunshine/restaurant/contents/sweets-buffet/strawberry-chocolate/"
+      },
+      {
+        "label": "PR TIMES プレスリリース（西武・プリンスホテルズワールドワイド）",
+        "url": "https://prtimes.jp/main/html/rd/p/000004195.000024668.html"
+      }
+    ],
+    "image": {
+      "src": "/images/articles/strawberry-chocolate-sweets-buffet-sunshine-prince-2027.jpg",
+      "alt": "「ストロベリー＆ショコラスイーツブッフェ」のスイーツ",
+      "sourceLabel": "PR TIMES プレスリリース（西武・プリンスホテルズワールドワイド）",
+      "sourceUrl": "https://prtimes.jp/main/html/rd/p/000004195.000024668.html",
+      "width": 1200,
+      "height": 800
+    },
+    "event": {
+      "name": "ストロベリー＆ショコラスイーツブッフェ",
+      "venue": "サンシャインシティプリンスホテル 1F カフェ＆ダイニング Chef's Palette",
+      "address": "東京都豊島区東池袋3-1-5",
+      "latitude": 35.727985,
+      "longitude": 139.719727,
+      "startDate": "2027-01-05",
+      "endDate": "2027-05-09",
+      "hours": "平日12:00〜15:00、土日祝11:30〜17:30",
+      "price": "大人 平日5,500円、土日祝6,000円（サービス料別）",
+      "free": false,
+      "reservation": true
+    }
+  },
+  {
+    "id": 110,
+    "slug": "kurobas-gigo-collabo-cafe-ikebukuro-2026",
+    "title": "「GiGOコラボカフェ 黒子のバスケ」12月19日からGiGOコラボカフェ池袋2号館で、コックコート姿の描き下ろしビジュアル",
+    "summary": "TVアニメ『黒子のバスケ』とGiGOのコラボカフェ「GiGOコラボカフェ 黒子のバスケ」が、2026年12月19日から2027年2月21日までGiGOコラボカフェ池袋2号館で開催される。コックコート姿でスイーツを手にした描き下ろしビジュアルが公開され、コラボカフェスタンドも展開される。",
+    "content": "## 概要\n\nTVアニメ『黒子のバスケ』とGiGOのコラボカフェ「GiGOコラボカフェ 黒子のバスケ」が、2026年12月19日（土）から2027年2月21日（日）まで、東池袋のGiGOコラボカフェ池袋2号館で開催される。\n\n## 内容\n\n- キャラクターたちがコックコート姿でスイーツやドリンクを手にした描き下ろしビジュアルを公開\n- 同じ店舗のGiGOコラボカフェスタンドでもコラボを展開\n- メニュー、グッズ、予約方法は今後発表される予定\n\n## 開催情報\n\n- **イベント名**: GiGOコラボカフェ 黒子のバスケ\n- **会期**: 2026年12月19日（土）〜2027年2月21日（日）\n- **時間**: 店舗の営業時間は10:30〜20:10（カフェのラストオーダー19:40）\n- **会場**: GiGOコラボカフェ池袋2号館（ラグーン池袋ビルB2）\n- **料金**: 未発表\n\n## こんな人におすすめ\n\n- 『黒子のバスケ』のファン\n- 池袋でコラボカフェを巡っている方\n",
+    "publishedAt": "2026-12-02",
+    "area": "east",
+    "categories": ["collab", "anime", "gourmet"],
+    "tags": [
+      "黒子のバスケ",
+      "GiGOコラボカフェ",
+      "GiGO",
+      "コラボカフェ",
+      "描き下ろし"
+    ],
+    "sources": [
+      {
+        "label": "GiGO キャンペーンページ",
+        "url": "https://campaign.gendagigo.jp/2612/kurobas-cafe"
+      },
+      {
+        "label": "GiGO 店舗情報",
+        "url": "https://www.gigo.co.jp/shops/cafe-ikebukuro2"
+      },
+      {
+        "label": "コラボカフェ 記事",
+        "url": "https://collabo-cafe.com/events/collabo/kurobas-cafe-gigo-ikebukuro2-2026-2027/"
+      }
+    ],
+    "image": {
+      "src": "/images/articles/kurobas-gigo-collabo-cafe-ikebukuro-2026.jpg",
+      "alt": "「GiGOコラボカフェ 黒子のバスケ」の告知画像",
+      "sourceLabel": "GiGO キャンペーンページ",
+      "sourceUrl": "https://campaign.gendagigo.jp/2612/kurobas-cafe",
+      "width": 1200,
+      "height": 675
+    },
+    "event": {
+      "name": "GiGOコラボカフェ 黒子のバスケ",
+      "venue": "GiGOコラボカフェ池袋2号館（ラグーン池袋ビルB2）",
+      "address": "東京都豊島区東池袋1-21-1",
+      "latitude": 35.730133,
+      "longitude": 139.716003,
+      "startDate": "2026-12-19",
+      "endDate": "2027-02-21",
+      "hours": "10:30〜20:10（店舗営業時間）",
+      "price": "未発表",
+      "free": false,
+      "reservation": false
+    }
+  },
+  {
+    "id": 111,
+    "slug": "sakamoto-days-eeo-popup-pparco-2027",
+    "title": "『SAKAMOTO DAYS』童話モチーフの描き下ろしグッズ、2027年1月8日から池袋P'PARCOのeeo POP-UP STOREで",
+    "summary": "TVアニメ『SAKAMOTO DAYS』のPOP-UP STOREが2027年1月8日から20日まで、池袋P'PARCO 3Fのeeo POP-UP STOREで開かれる。キャラクターが童話モチーフになった描き下ろしイラストのグッズを販売し、関連商品2,200円以上の購入でイラストカードがもらえる。",
+    "content": "## 概要\n\nTVアニメ『SAKAMOTO DAYS』のPOP-UP STORE「TVアニメ『SAKAMOTO DAYS』 in eeo POP-UP STORE」が、2027年1月8日（金）から1月20日（水）まで、池袋P'PARCO 3Fのeeo POP-UP STOREで開催される。\n\n## 内容\n\n- 各キャラクターが定番の童話モチーフになった描き下ろしイラストのグッズを販売\n- 主なグッズ: 缶バッジ 童話ver.（ブラインド、550円）、アクリルカード（ブラインド、690円）、アクリルスタンド 坂本太郎 童話ver.（1,980円）、缶バッジ 童話ver. コンプリートセット（5,500円）など\n- 関連商品を2,200円（税込）以上購入するとイラストカード（全1種）を1枚プレゼント\n- 先行通販を2026年11月27日から実施。店頭受取予約は12月3日（木）まで\n\n## 開催情報\n\n- **イベント名**: TVアニメ『SAKAMOTO DAYS』 in eeo POP-UP STORE\n- **会期**: 2027年1月8日（金）〜1月20日（水）\n- **時間**: 11:00〜21:00（施設の営業時間に準じる）\n- **会場**: eeo POP-UP STORE（池袋P'PARCO 3F）\n- **料金**: 入場無料（グッズは有料）\n\n## こんな人におすすめ\n\n- 『SAKAMOTO DAYS』のファン\n- 描き下ろしイラストの限定グッズを集めている方\n",
+    "publishedAt": "2026-12-02",
+    "area": "east",
+    "categories": ["anime", "collab"],
+    "tags": [
+      "SAKAMOTO DAYS",
+      "eeo",
+      "池袋P'PARCO",
+      "ポップアップ",
+      "描き下ろし"
+    ],
+    "sources": [
+      {
+        "label": "eeo Store 特設ページ",
+        "url": "https://eeo.today/store/101/specialfeature/sakamotodays2701-popup"
+      },
+      {
+        "label": "コラボカフェ 記事",
+        "url": "https://collabo-cafe.com/events/collabo/sakamoto-days-fairytale-popup-eeo-ikebukuro-2027/"
+      }
+    ],
+    "image": {
+      "src": "/images/articles/sakamoto-days-eeo-popup-pparco-2027.jpg",
+      "alt": "TVアニメ『SAKAMOTO DAYS』 in eeo POP-UP STOREの告知画像",
+      "sourceLabel": "eeo Store 特設ページ",
+      "sourceUrl": "https://eeo.today/store/101/specialfeature/sakamotodays2701-popup",
+      "width": 1200,
+      "height": 630
+    },
+    "event": {
+      "name": "TVアニメ『SAKAMOTO DAYS』 in eeo POP-UP STORE",
+      "venue": "eeo POP-UP STORE（池袋P'PARCO 3階）",
+      "address": "東京都豊島区東池袋1-50-35",
+      "latitude": 35.731537,
+      "longitude": 139.712387,
+      "startDate": "2027-01-08",
+      "endDate": "2027-01-20",
+      "hours": "11:00〜21:00",
+      "price": "入場無料（グッズは有料）",
+      "free": true,
+      "reservation": false
+    }
+  },
+  {
+    "id": 112,
+    "slug": "akanebanashi-namjatown-2027",
+    "title": "TVアニメ『あかね噺』×ナンジャタウン、2027年1月16日から　園内を楽しむあかねたちの描き下ろしグッズやミニゲーム、コラボフード",
+    "summary": "TVアニメ『あかね噺』とナンジャタウンのコラボイベント「TVアニメ『あかね噺』 in ナンジャタウン」が2027年1月16日から2月21日まで開催される。ナンジャタウンを楽しむキャラクターの描き下ろしイラストを使ったグッズ、景品付きミニゲーム、デザートやフードが登場する予定。",
+    "content": "## 概要\n\n池袋・サンシャインシティの屋内型テーマパーク、ナンジャタウンで、TVアニメ『あかね噺』とのコラボイベント「TVアニメ『あかね噺』 in ナンジャタウン」が2027年1月16日（土）から2月21日（日）まで開催される。\n\n## 内容\n\n- ナンジャタウンを楽しむあかねたちの描き下ろしイラストを公開\n- 描き下ろしイラストを使ったオリジナルグッズ\n- 景品付きのミニゲーム\n- 作品をイメージしたデザートとフード\n- 詳細は後日公開予定。日程は変更・中止になる場合がある\n\n## 開催情報\n\n- **イベント名**: TVアニメ『あかね噺』 in ナンジャタウン\n- **会期**: 2027年1月16日（土）〜2月21日（日）\n- **時間**: ナンジャタウンの営業時間は10:00〜21:00（最終入園20:00）\n- **会場**: ナンジャタウン（サンシャインシティ ワールドインポートマートビル2F）\n- **料金**: ナンジャタウンの入園料が必要（コラボの詳細は後日発表）\n\n## こんな人におすすめ\n\n- 『あかね噺』のファン\n- ナンジャタウンのコラボイベントを楽しみたい方\n",
+    "publishedAt": "2026-12-02",
+    "area": "sunshine",
+    "categories": ["collab", "anime", "family"],
+    "tags": [
+      "あかね噺",
+      "ナンジャタウン",
+      "サンシャインシティ",
+      "コラボ",
+      "落語"
+    ],
+    "sources": [
+      {
+        "label": "ナンジャタウン 公式ニュース",
+        "url": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/20261130.html"
+      },
+      {
+        "label": "コラボカフェ 記事",
+        "url": "https://collabo-cafe.com/events/collabo/akanebanashi-namjatown-2027/"
+      }
+    ],
+    "image": {
+      "src": "/images/articles/akanebanashi-namjatown-2027.jpg",
+      "alt": "「TVアニメ『あかね噺』 in ナンジャタウン」の告知画像",
+      "sourceLabel": "ナンジャタウン 公式ニュース",
+      "sourceUrl": "https://bandainamco-am.co.jp/tp/namja/NEWS/events/20261130.html",
+      "width": 1200,
+      "height": 675
+    },
+    "event": {
+      "name": "TVアニメ『あかね噺』 in ナンジャタウン",
+      "venue": "ナンジャタウン（サンシャインシティ ワールドインポートマートビル2F）",
+      "address": "東京都豊島区東池袋3-1-3",
+      "latitude": 35.727844,
+      "longitude": 139.719986,
+      "startDate": "2027-01-16",
+      "endDate": "2027-02-21",
+      "hours": "10:00〜21:00（ナンジャタウン営業時間）",
+      "price": "ナンジャタウン入園料が必要",
+      "free": false,
+      "reservation": false
+    }
+  },
+  {
     "id": 103,
     "slug": "lumine-pokemon-christmas-ikebukuro-2026",
     "title": "ルミネ池袋で「LUMINE Pokémon Christmas 2026」、『ぽこ あ ポケモン』のスタンプラリーやワークショップ、12月13日はピカチュウのグリーティングも",
@@ -300,6 +741,10 @@
       {
         "label": "池袋経済新聞 記事",
         "url": "https://ikebukuro.keizai.biz/headline/4040/"
+      },
+      {
+        "label": "池袋タイムズ 記事",
+        "url": "https://ikebukuro-times.com/archives/thereal.html"
       }
     ],
     "image": {
@@ -519,6 +964,10 @@
       {
         "label": "サンシャインシティ イベントページ",
         "url": "https://sunshinecity.jp/event/entry-39453.html"
+      },
+      {
+        "label": "池袋タイムズ 記事",
+        "url": "https://ikebukuro-times.com/archives/namjatown30-celemony2.html"
       }
     ],
     "image": {
@@ -2128,8 +2577,8 @@
     "id": 57,
     "slug": "ikebukuro-kotsu-festival-stamp-rally-2026",
     "title": "「いけぶくろ交通フェスティバル」スタンプラリー開催中、12月12日に池袋西口公園でフェスティバルと景品ゲーム",
-    "summary": "豊島区の「いけぶくろ交通フェスティバル スタンプラリー」が2026年11月6日（金）〜12月12日（土）に開催中。IKEBUS車内やアニメイト池袋本店など10カ所でスタンプを集め、12月12日（土）10:00〜16:00に池袋西口公園で開かれるフェスティバルで景品ゲームに参加できる。",
-    "content": "## 概要\n\n豊島区の「いけぶくろ交通フェスティバル」に向けたスタンプラリーが、2026年11月6日（金）から12月12日（土）まで行われている。フェスティバル本番は12月12日（土）10:00〜16:00、池袋西口公園（GLOBAL RING）で開かれる。\n\n## 内容\n\nスタンプ設置場所は次の10カ所。\n\n- IKEBUS車内\n- 豊島区観光協会（土曜・祝日休み）\n- ビックカメラ池袋西口ITtower店\n- 男女平等推進センター\n- ホテルメトロポリタン\n- アニメ東京ステーション\n- 豊島区立中央図書館\n- イケ・サンパーク\n- アニメイト池袋本店\n- 池袋東口観光案内所\n\n集めたスタンプシートを12月12日のフェスティバル会場に持参すると、スタンプの数に応じて景品ゲームに挑戦できる。施設により休みの日があるので事前に確認を。\n\n## 開催情報\n\n- **イベント名**: いけぶくろ交通フェスティバル スタンプラリー\n- **期間**: 2026年11月6日（金）〜12月12日（土）\n- **フェスティバル**: 2026年12月12日（土）10:00〜16:00、池袋西口公園（GLOBAL RING）\n- **スタンプ設置場所**: IKEBUS車内、アニメイト池袋本店など10カ所\n\n## こんな人におすすめ\n\n- IKEBUSやバス・電車が好きな子ども連れの方\n- 池袋の街歩きを楽しみたい方",
+    "summary": "豊島区の「いけぶくろ交通フェスティバル スタンプラリー」が2026年11月6日（金）〜12月12日（土）に開催中。IKEBUS車内やアニメイト池袋本店など10カ所でスタンプを集め、12月12日（土）10:00〜16:00に池袋西口公園で開かれるフェスティバルで景品ゲームに参加できる。当日はIKEBUSなど4種類のバスの展示やなりきり運転手体験、交通クイズ大会もある。",
+    "content": "## 概要\n\n豊島区の「いけぶくろ交通フェスティバル」に向けたスタンプラリーが、2026年11月6日（金）から12月12日（土）まで行われている。フェスティバル本番は12月12日（土）10:00〜16:00、池袋西口公園（GLOBAL RING）で開かれる。\n\n## 内容\n\nスタンプ設置場所は次の10カ所。\n\n- IKEBUS車内\n- 豊島区観光協会（土曜・祝日休み）\n- ビックカメラ池袋西口ITtower店\n- 男女平等推進センター\n- ホテルメトロポリタン\n- アニメ東京ステーション\n- 豊島区立中央図書館\n- イケ・サンパーク\n- アニメイト池袋本店\n- 池袋東口観光案内所\n\n集めたスタンプシートを12月12日のフェスティバル会場に持参すると、スタンプの数に応じて景品ゲームに挑戦できる。施設により休みの日があるので事前に確認を。\n\n## 12月12日のフェスティバル\n\n豊島区とWILLERが池袋西口公園で開く「第1回 いけぶくろ交通フェスティバル」は、昨年の「IKEBUSまつり」をスケールアップしたイベント。入場無料（一部コンテンツ・物販は有料）。\n\n- **バスの特別展示**: IKEBUS（小型電気バス）、国際興業のレトロフィットEVバス、関東バスのハイブリッドバス、西武バスの都市間高速バス（3列独立シート車）\n- **なりきり運転手体験**: 制服・帽子を着て記念撮影\n- **交通クイズ大会**: 全問正解者などに賞品\n- **スタンプラリーのゴール抽選会**: 景品はIKEBUSペーパークラフト、イケちゃんぬいぐるみ（非売品）など\n- **IKEBUSおみやげ販売**（当日初披露）、各ブースのワークショップやミニゲーム\n\n## 開催情報\n\n- **イベント名**: いけぶくろ交通フェスティバル スタンプラリー\n- **期間**: 2026年11月6日（金）〜12月12日（土）\n- **フェスティバル**: 2026年12月12日（土）10:00〜16:00、池袋西口公園（GLOBAL RING）\n- **スタンプ設置場所**: IKEBUS車内、アニメイト池袋本店など10カ所\n\n## こんな人におすすめ\n\n- IKEBUSやバス・電車が好きな子ども連れの方\n- 池袋の街歩きを楽しみたい方",
     "publishedAt": "2026-11-12",
     "area": "citywide",
     "categories": ["family", "festival"],
@@ -2142,6 +2591,14 @@
       "豊島区"
     ],
     "sources": [
+      {
+        "label": "PR TIMES プレスリリース（豊島区）",
+        "url": "https://prtimes.jp/main/html/rd/p/000000151.000165139.html"
+      },
+      {
+        "label": "PR TIMES プレスリリース（WILLER）",
+        "url": "https://prtimes.jp/main/html/rd/p/000000482.000027749.html"
+      },
       {
         "label": "豊島区公式ホームページ",
         "url": "https://www.city.toshima.lg.jp/333/machizukuri/kotsu/bus/2610281735.html"
@@ -2162,7 +2619,8 @@
       "price": "公式ページに料金の記載なし",
       "free": false,
       "reservation": false
-    }
+    },
+    "updatedAt": "2026-12-02"
   },
   {
     "id": 56,
