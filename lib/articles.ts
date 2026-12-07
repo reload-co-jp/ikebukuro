@@ -110,6 +110,27 @@ export type ArticleEvent = {
   reservation: boolean
 }
 
+/** Shop introduced by a shop article (新店・店舗紹介). */
+export type ArticleShop = {
+  name: string
+  /** Cuisine for structured data, e.g. 「焼肉」「ラーメン」. */
+  cuisine: string
+  address: string
+  latitude?: number
+  longitude?: number
+  /** As stated by the shop, e.g. 「池袋駅東口から徒歩5分」. */
+  access?: string
+  hours?: string
+  /** 定休日。 */
+  closed?: string
+  /** Price range as stated, e.g. 「ランチ1,000円〜」. */
+  budget?: string
+  /** Official store page. */
+  url?: string
+  /** 開業日（YYYY-MM-DD）。分かる場合のみ。 */
+  openedAt?: string
+}
+
 export type ArticleImage = {
   /** Site-relative path under /images/articles/. */
   src: string
@@ -139,6 +160,7 @@ export type Article = {
    * without one get the typographic category-colour thumbnail. */
   image?: ArticleImage
   event?: ArticleEvent
+  shop?: ArticleShop
 }
 
 export type EventArticle = Article & { event: ArticleEvent }

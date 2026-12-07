@@ -438,8 +438,11 @@ export const SPOTS: Spot[] = [
 /** Spots need at least this many articles to get a page (avoid thin pages). */
 export const MIN_SPOT_ARTICLES = 2
 
-const haystack = (a: Article) =>
-  [a.event?.venue ?? "", a.title, ...a.tags].join("\n")
+/** Where the article happens: the event venue, or the shop and its address. */
+const placeOf = (a: Article) =>
+  a.event?.venue ?? (a.shop ? `${a.shop.name}\n${a.shop.address}` : "")
+
+const haystack = (a: Article) => [placeOf(a), a.title, ...a.tags].join("\n")
 
 export const spotMatches = (spot: Spot, article: Article) => {
   if (article.tags.includes(spot.shortName)) return true
@@ -468,7 +471,7 @@ export const getSpotById = (id: string): Spot | undefined =>
  */
 export const getSpotForArticle = (article: Article): Spot | undefined => {
   const spots = getSpots()
-  const venue = article.event?.venue ?? ""
+  const venue = placeOf(article)
   const byVenue = spots.filter((s) => s.match.some((m) => venue.includes(m)))
   if (byVenue.length > 0) return byVenue[byVenue.length - 1]
   return spots.filter((s) => spotMatches(s, article)).at(-1)

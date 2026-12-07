@@ -78,6 +78,17 @@
     "price": "入場無料",
     "free": true,
     "reservation": false
+  },
+  "shop": {                        // 店舗紹介・新店記事のみ（店舗情報ボックスと Restaurant 構造化データを出力）
+    "name": "店名（公式表記）",
+    "cuisine": "焼肉",               // ジャンル。/gourmet/ のジャンル判定にも使う
+    "address": "東京都豊島区…",      // 必須。pnpm geocode:events で緯度経度を付与
+    "access": "池袋駅東口から徒歩5分", // 任意。以下すべて公式ページの記載どおり
+    "hours": "17:00〜23:00",         // 任意
+    "closed": "無休",                // 任意（定休日）
+    "budget": "ディナー5,000円〜",    // 任意
+    "url": "https://example.com/shop", // 任意。店舗公式ページ
+    "openedAt": "2026-10-21"         // 任意（開業日）
   }
 }
 ```

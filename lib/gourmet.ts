@@ -97,7 +97,11 @@ export const MIN_GENRE_ARTICLES = 2
 
 export const genreMatches = (genre: GourmetGenre, article: Article) => {
   if (genre.exactTags?.some((t) => article.tags.includes(t))) return true
-  const text = [article.title, ...article.tags].join("\n")
+  const text = [
+    article.shop?.cuisine ?? "",
+    article.title,
+    ...article.tags,
+  ].join("\n")
   return genre.keywords.some((k) => text.includes(k))
 }
 

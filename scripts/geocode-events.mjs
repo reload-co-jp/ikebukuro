@@ -1,5 +1,5 @@
-// event.address から会場の緯度経度を求め、data/articles.json の event に
-// latitude / longitude を書き足す。
+// event.address / shop.address から会場・店舗の緯度経度を求め、
+// data/articles.json の event / shop に latitude / longitude を書き足す。
 // ジオコーディングは国土地理院の住所検索API（APIキー不要）を使う。
 // 「〇丁目」止まりなど番地まで特定できない住所は地図の位置がずれるため書き込まない。
 //
@@ -31,9 +31,12 @@ const geocode = async (address) => {
 const cache = new Map()
 let out = text
 let added = 0
-for (const article of articles) {
-  const event = article.event
-  if (!event?.address || event.latitude != null) continue
+const targets = articles.flatMap((article) =>
+  [article.event, article.shop]
+    .filter((place) => place?.address && place.latitude == null)
+    .map((place) => ({ article, event: place }))
+)
+for (const { article, event } of targets) {
   if (!cache.has(event.address)) {
     cache.set(event.address, await geocode(event.address))
     await sleep(300)
