@@ -4,6 +4,7 @@ import {
   isEventArticle,
   type AreaId,
   type Article,
+  type ArticleShop,
   type EventArticle,
 } from "./articles"
 
@@ -520,7 +521,7 @@ export const SPOTS: Spot[] = [
     area: "west",
     address: "東京都豊島区池袋2-60-7",
     description:
-      "池袋西口の北側にあるハワイアンなラーメン店。鶏ベースのスープと自家製麺で、曜日ごとの限定メニューがある。火曜定休。",
+      "池袋西口の北側にあるハワイアンなラーメン店。鶏ベースのスープと自家製麺で、曜日ごとの限定メニューがある。",
     match: ["Hulu-lu"],
   },
   {
@@ -589,8 +590,12 @@ export const SPOTS: Spot[] = [
   },
 ]
 
-/** Spots need at least this many articles to get a page (avoid thin pages). */
-export const MIN_SPOT_ARTICLES = 2
+/**
+ * Spots need at least this many articles to get a page. One is enough: the
+ * spot page fills out a thin page with the shop facts, map and nearby events
+ * (see getSpotFacts and the spot page).
+ */
+export const MIN_SPOT_ARTICLES = 1
 
 /** Where the article happens: the event venue, or the shop and its address. */
 const placeOf = (a: Article) =>
@@ -801,3 +806,34 @@ export const getSpotForShop = (shop: { name: string }): Spot | undefined =>
   getSpots()
     .filter((s) => s.match.some((m) => shop.name.includes(m)))
     .at(-1)
+
+export type SpotFacts = {
+  shop?: ArticleShop
+  latitude?: number
+  longitude?: number
+}
+
+const shopsOf = (a: Article): ArticleShop[] => [
+  ...(a.shop ? [a.shop] : []),
+  ...(a.shops ?? []),
+]
+
+/**
+ * Facts about the spot gathered from its articles, newest article first:
+ * the shop record whose name names the spot (hours, access, official URL)
+ * and coordinates from that shop or from an event held at the spot.
+ */
+export const getSpotFacts = (spot: Spot): SpotFacts => {
+  const named = (name: string) => spot.match.some((m) => name.includes(m))
+  const articles = getSpotArticles(spot)
+  const shop = articles.flatMap(shopsOf).find((s) => named(s.name))
+  if (shop?.latitude != null && shop.longitude != null)
+    return { shop, latitude: shop.latitude, longitude: shop.longitude }
+  const event = articles
+    .map((a) => a.event)
+    .find((e) => e?.latitude != null && named(e.venue))
+  return {
+    shop,
+    ...(event ? { latitude: event.latitude, longitude: event.longitude } : {}),
+  }
+}
