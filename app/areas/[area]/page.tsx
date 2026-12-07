@@ -3,9 +3,11 @@ import { notFound } from "next/navigation"
 import { ArticleGrid } from "@/components/article-card"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { PageHeader } from "@/components/page-header"
+import { SpotChips } from "@/components/spot-chips"
 import { AREAS, getAreaIds, getArticlesByArea, isAreaId } from "@/lib/articles"
 import { formatMonth, monthOf, todayJst } from "@/lib/date"
 import { pageMetadata } from "@/lib/seo"
+import { getSpotsByArea } from "@/lib/spots"
 
 type Props = { params: Promise<{ area: string }> }
 
@@ -40,6 +42,10 @@ const Page = async ({ params }: Props) => {
         kicker="Area"
         title={`${AREAS[area].name}のイベント情報【${formatMonth(monthOf(todayJst()))}最新】`}
         lead={AREAS[area].description}
+      />
+      <SpotChips
+        spots={getSpotsByArea(area)}
+        label={`${AREAS[area].name}のスポット`}
       />
       <ArticleGrid
         articles={getArticlesByArea(area)}

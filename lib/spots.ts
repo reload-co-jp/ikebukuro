@@ -23,6 +23,10 @@ export type Spot = {
    * title. Matching is a plain substring test, so keep them specific.
    */
   match: string[]
+  /** Words linked to the spot page in article bodies. Defaults to match. */
+  linkTerms?: string[]
+  /** The spot this one is inside, e.g. 噴水広場 → 専門店街アルパ. */
+  parent?: string
 }
 
 /**
@@ -33,6 +37,7 @@ export type Spot = {
 export const SPOTS: Spot[] = [
   {
     id: "sunshine-city",
+    linkTerms: ["サンシャインシティ"],
     name: "サンシャインシティ",
     shortName: "サンシャインシティ",
     topic: "イベント",
@@ -51,7 +56,43 @@ export const SPOTS: Spot[] = [
     ],
   },
   {
+    id: "sunshine-city-alpa",
+    linkTerms: ["専門店街アルパ"],
+    parent: "sunshine-city",
+    name: "サンシャインシティ 専門店街アルパ",
+    shortName: "アルパ",
+    topic: "イベント・POP UP",
+    area: "sunshine",
+    address: "東京都豊島区東池袋3-1",
+    description:
+      "サンシャインシティの専門店街。地下1階の噴水広場をはじめ、館内の広場や通路でキャラクターイベント、POP UP、物産フェア、季節の催しが開かれる。",
+    match: [
+      "専門店街アルパ",
+      "アルパ1",
+      "アルパ2",
+      "アルパ3",
+      "アルパB",
+      "アルパ地下",
+      "アルパ、",
+      "アルパ（",
+    ],
+  },
+  {
+    id: "sunshine-city-fountain-plaza",
+    parent: "sunshine-city-alpa",
+    name: "サンシャインシティ 噴水広場",
+    shortName: "噴水広場",
+    topic: "イベント・リリースイベント",
+    area: "sunshine",
+    address: "東京都豊島区東池袋3-1 専門店街アルパ地下1階",
+    description:
+      "サンシャインシティ専門店街アルパ地下1階の吹き抜けステージ。アーティストのリリースイベントやサイン会、キャラクターのグリーティング、セレモニーなどが連日のように開かれる。",
+    match: ["噴水広場"],
+  },
+  {
     id: "sunshine-city-exhibition-hall",
+    linkTerms: ["展示ホール"],
+    parent: "sunshine-city",
     name: "サンシャインシティ 展示ホール",
     shortName: "展示ホール",
     topic: "イベント・展示会",
@@ -62,6 +103,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "sunshine-aquarium",
+    parent: "sunshine-city",
     name: "サンシャイン水族館",
     shortName: "サンシャイン水族館",
     topic: "イベント・特別展",
@@ -72,6 +114,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "tenbou-park",
+    parent: "sunshine-city",
     name: "サンシャイン60展望台 てんぼうパーク",
     shortName: "てんぼうパーク",
     topic: "イベント",
@@ -79,6 +122,91 @@ export const SPOTS: Spot[] = [
     description:
       "サンシャイン60の60階、海抜251mにある展望台。芝生エリアのある「公園」がテーマで、季節イベントやコラボ企画、初日の出の特別営業などを行う。",
     match: ["てんぼうパーク", "サンシャイン60展望台"],
+  },
+  {
+    id: "namjatown",
+    parent: "sunshine-city",
+    name: "ナンジャタウン",
+    shortName: "ナンジャタウン",
+    topic: "コラボ・イベント",
+    area: "sunshine",
+    address:
+      "東京都豊島区東池袋3-1-3 サンシャインシティ ワールドインポートマートビル2F",
+    description:
+      "サンシャインシティにあるバンダイナムコの屋内型テーマパーク。アニメ・ゲームとのコラボイベントやアトラクション、季節の企画を次々に開催している。",
+    match: ["ナンジャタウン"],
+  },
+  {
+    id: "planetarium-manten",
+    linkTerms: ["プラネタリウム満天", "プラネタリウム 満天"],
+    parent: "sunshine-city",
+    name: "コニカミノルタプラネタリウム満天",
+    shortName: "プラネタリウム満天",
+    topic: "上映・イベント",
+    area: "sunshine",
+    address:
+      "東京都豊島区東池袋3-1-3 サンシャインシティ ワールドインポートマートビル屋上",
+    description:
+      "サンシャインシティ ワールドインポートマートビル屋上のプラネタリウム。季節の新作プログラムやヒーリング作品、アーティストやアニメとのコラボ上映を行う。",
+    match: ["満天"],
+  },
+  {
+    id: "bandai-namco-cross-store-tokyo",
+    linkTerms: ["バンダイナムコ Cross Store 東京", "Cross Store"],
+    parent: "sunshine-city",
+    name: "バンダイナムコ Cross Store 東京",
+    shortName: "Cross Store 東京",
+    topic: "POP UP・イベント",
+    area: "sunshine",
+    description:
+      "サンシャインシティ ワールドインポートマートビル3階にあるバンダイナムコの大型ショップ。アニメ・ゲーム作品の体験型イベントやPOP UPを入れ替わりで開催している。",
+    match: ["Cross Store"],
+  },
+  {
+    id: "sunshine-city-prince-hotel",
+    parent: "sunshine-city",
+    name: "サンシャインシティプリンスホテル",
+    shortName: "プリンスホテル",
+    topic: "コラボ・スイーツビュッフェ",
+    area: "sunshine",
+    address: "東京都豊島区東池袋3-1-5",
+    description:
+      "サンシャインシティ内のホテル。レストランでのスイーツビュッフェや、アニメ・ゲームとのコラボルーム・コラボメニューを定期的に展開している。",
+    match: ["サンシャインシティプリンスホテル", "IKEPRI"],
+  },
+  {
+    id: "sunshine-city-alta",
+    parent: "sunshine-city",
+    name: "サンシャインシティアルタ",
+    shortName: "サンシャインシティアルタ",
+    topic: "POP UP・イベント",
+    area: "sunshine",
+    description:
+      "サンシャインシティ内の商業ゾーン。1階のイベントスペースでゲーム・キャラクターのPOP UPなどが開かれる。",
+    match: ["サンシャインシティアルタ"],
+  },
+  {
+    id: "chiikawa-park",
+    parent: "sunshine-city",
+    name: "ちいかわパーク",
+    shortName: "ちいかわパーク",
+    topic: "イベント",
+    area: "sunshine",
+    description:
+      "サンシャインシティ アネックスにある「ちいかわ」の常設施設。季節ごとの限定イベントやグッズを展開している。",
+    match: ["ちいかわパーク"],
+  },
+  {
+    id: "ancient-orient-museum",
+    parent: "sunshine-city",
+    name: "古代オリエント博物館",
+    shortName: "古代オリエント博物館",
+    topic: "企画展",
+    area: "sunshine",
+    address: "東京都豊島区東池袋3-1-4 サンシャインシティ文化会館ビル7階",
+    description:
+      "サンシャインシティ文化会館ビル7階の博物館。西アジア・エジプトなど古代オリエントの考古資料を収蔵し、テーマを変えて企画展を開催している。",
+    match: ["古代オリエント博物館"],
   },
   {
     id: "tobu-ikebukuro",
@@ -114,6 +242,79 @@ export const SPOTS: Spot[] = [
     match: ["池袋PARCO", "池袋パルコ", "P'PARCO"],
   },
   {
+    id: "animate-ikebukuro",
+    name: "アニメイト池袋本店",
+    shortName: "アニメイト池袋本店",
+    topic: "POP UP・フェア",
+    area: "east",
+    address: "東京都豊島区東池袋1-20-7",
+    description:
+      "乙女ロード近くにある世界最大級のアニメショップ。上階のイベントスペースでは作品ごとのPOP UPやフェア、描き下ろしグッズの販売が続く。",
+    match: ["アニメイト池袋本店"],
+  },
+  {
+    id: "junkudo-ikebukuro",
+    name: "ジュンク堂書店 池袋本店",
+    shortName: "ジュンク堂書店",
+    topic: "POP UP・フェア",
+    area: "east",
+    address: "東京都豊島区南池袋2-15-5",
+    description:
+      "池袋駅東口の大型書店。マンガ・アニメ・ゲーム作品のPOP UPやフェア、サイン会などを開催している。",
+    match: ["ジュンク堂書店 池袋本店", "ジュンク堂書店池袋本店"],
+  },
+  {
+    id: "pop-culture-style-ikebukuro",
+    name: "POP Culture Style IKEBUKURO",
+    shortName: "POP Culture Style",
+    topic: "POP UP",
+    area: "east",
+    address: "東京都豊島区東池袋1-14-1 池袋スクエア",
+    description:
+      "池袋駅東口の池袋スクエアにあるPOP UPスペース。アニメや展覧会と連動したPOP UP STOREが短期間で入れ替わる。",
+    match: ["POP Culture Style IKEBUKURO"],
+  },
+  {
+    id: "grandscape-ikebukuro",
+    name: "グランドスケープ池袋",
+    shortName: "グランドスケープ池袋",
+    topic: "コラボカフェ",
+    area: "east",
+    description:
+      "池袋駅東口の複合ビル。THEキャラCAFEやカプコンカフェが入り、アニメ・ゲームのコラボカフェが入れ替わりで開かれる。",
+    match: ["グランドスケープ池袋"],
+  },
+  {
+    id: "humax-cinemas-ikebukuro",
+    name: "池袋HUMAXシネマズ",
+    shortName: "HUMAXシネマズ",
+    topic: "上映・イベント",
+    area: "east",
+    description:
+      "池袋駅東口のシネマコンプレックス。新作のほか、特集上映や映画祭、舞台挨拶つきの上映を行う。",
+    match: ["HUMAXシネマズ"],
+  },
+  {
+    id: "gigo-ikebukuro",
+    name: "GiGO池袋",
+    shortName: "GiGO池袋",
+    topic: "コラボカフェ・イベント",
+    area: "east",
+    description:
+      "池袋駅東口のGiGO各店。GiGOコラボカフェではアニメ・ゲームのコラボメニューや描き下ろしグッズの企画が入れ替わりで開かれる。",
+    match: ["GiGO"],
+  },
+  {
+    id: "tower-records-cafe-ikebukuro",
+    name: "TOWER RECORDS CAFE 池袋店",
+    shortName: "タワレコカフェ池袋",
+    topic: "コラボカフェ",
+    area: "east",
+    description:
+      "タワーレコードが運営するカフェの池袋店。アーティストやアニメとのコラボメニューを期間限定で提供している。",
+    match: ["TOWER RECORDS CAFE 池袋"],
+  },
+  {
     id: "tokyo-geigeki",
     name: "東京芸術劇場",
     shortName: "東京芸術劇場",
@@ -137,6 +338,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "hareza-ikebukuro",
+    linkTerms: ["Hareza池袋", "中池袋公園", "としま区民センター"],
     name: "Hareza池袋・中池袋公園",
     shortName: "Hareza池袋",
     topic: "イベント",
@@ -154,6 +356,39 @@ export const SPOTS: Spot[] = [
     description:
       "日本のアニメの歴史と最新作を紹介する池袋の施設。人気作品の企画展や上映会、ワークショップを開催している。",
     match: ["アニメ東京ステーション"],
+  },
+  {
+    id: "lumine-ikebukuro",
+    name: "ルミネ池袋",
+    shortName: "ルミネ池袋",
+    topic: "イベント・POP UP",
+    area: "west",
+    address: "東京都豊島区西池袋1-11-1",
+    description:
+      "池袋駅西口に直結する駅ビル。キャラクターとのタイアップ企画やスタンプラリー、POP UPを季節ごとに展開する。",
+    match: ["ルミネ池袋"],
+  },
+  {
+    id: "hotel-metropolitan-tokyo-ikebukuro",
+    name: "ホテルメトロポリタン 池袋",
+    shortName: "ホテルメトロポリタン",
+    topic: "コラボルーム・ブッフェ",
+    area: "west",
+    address: "東京都豊島区西池袋1-6-1",
+    description:
+      "池袋駅西口のホテル。キャラクターとのコンセプトルームや、季節のスイーツ・ブッフェ企画を行う。",
+    match: ["ホテルメトロポリタン"],
+  },
+  {
+    id: "rikkyo-university",
+    name: "立教大学 池袋キャンパス",
+    shortName: "立教大学",
+    topic: "イベント・公開講座",
+    area: "west",
+    address: "東京都豊島区西池袋3-34-1",
+    description:
+      "池袋駅西口から徒歩約7分のキャンパス。赤レンガの校舎とクリスマスのイルミネーションで知られ、一般向けのオープンデーやコンサートを開く。",
+    match: ["立教大学"],
   },
   {
     id: "tokiwaso",
@@ -176,6 +411,28 @@ export const SPOTS: Spot[] = [
       "JR目白駅から徒歩5分の池泉回遊式の日本庭園。数寄屋造りの「赤鳥庵」での催しや、秋の紅葉ライトアップが人気。",
     match: ["目白庭園"],
   },
+  {
+    id: "jiyu-gakuen-myonichikan",
+    name: "自由学園明日館",
+    shortName: "自由学園明日館",
+    topic: "イベント・公開",
+    area: "mejiro",
+    address: "東京都豊島区西池袋2-31-3",
+    description:
+      "フランク・ロイド・ライトが設計した重要文化財の校舎。見学のほか、コンサートや結婚式、季節の特別公開が行われる。",
+    match: ["明日館"],
+  },
+  {
+    id: "kitte-museum",
+    name: "切手の博物館",
+    shortName: "切手の博物館",
+    topic: "企画展",
+    area: "mejiro",
+    address: "東京都豊島区目白1-4-23",
+    description:
+      "JR目白駅から徒歩3分の切手専門の博物館。動物や乗り物などテーマ別の企画展を数か月ごとに入れ替え、ミュージアムショップでは切手グッズも扱う。",
+    match: ["切手の博物館"],
+  },
 ]
 
 /** Spots need at least this many articles to get a page (avoid thin pages). */
@@ -185,6 +442,7 @@ const haystack = (a: Article) =>
   [a.event?.venue ?? "", a.title, ...a.tags].join("\n")
 
 export const spotMatches = (spot: Spot, article: Article) => {
+  if (article.tags.includes(spot.shortName)) return true
   const text = haystack(article)
   return spot.match.some((m) => text.includes(m))
 }
@@ -193,8 +451,12 @@ export const getSpotArticles = (spot: Spot): Article[] =>
   getAllArticles().filter((a) => spotMatches(spot, a))
 
 /** Spots with enough articles to publish a page. */
+let publishedSpots: Spot[] | undefined
+
 export const getSpots = (): Spot[] =>
-  SPOTS.filter((s) => getSpotArticles(s).length >= MIN_SPOT_ARTICLES)
+  (publishedSpots ??= SPOTS.filter(
+    (s) => getSpotArticles(s).length >= MIN_SPOT_ARTICLES
+  ))
 
 export const getSpotById = (id: string): Spot | undefined =>
   getSpots().find((s) => s.id === id)
@@ -230,3 +492,138 @@ export const getSpotCurrentEvents = (
       (a, b) =>
         a.event.startDate.localeCompare(b.event.startDate) || a.id - b.id
     )
+
+/**
+ * Every published spot the article belongs to, narrowest first: the venue's
+ * spot, then the rest of the matches (later SPOTS entries are narrower).
+ */
+export const getSpotsForArticle = (article: Article): Spot[] => {
+  const primary = getSpotForArticle(article)
+  if (!primary) return []
+  const rest = getSpots()
+    .filter((s) => s.id !== primary.id && spotMatches(s, article))
+    .reverse()
+  return [primary, ...rest]
+}
+
+/**
+ * Published ancestors of the spot, outermost first, ending with the spot.
+ * Unpublished ancestors are skipped, not treated as the end of the chain.
+ */
+export const getSpotTrail = (spot: Spot): Spot[] => {
+  const published = new Set(getSpots().map((s) => s.id))
+  const trail = [spot]
+  const seen = new Set([spot.id])
+  let parent = SPOTS.find((s) => s.id === spot.parent)
+  while (parent && !seen.has(parent.id)) {
+    seen.add(parent.id)
+    if (published.has(parent.id)) trail.unshift(parent)
+    const next: string | undefined = parent.parent
+    parent = SPOTS.find((s) => s.id === next)
+  }
+  return trail
+}
+
+/** Nearest published ancestor of the spot. */
+export const getParentSpot = (spot: Spot): Spot | undefined =>
+  getSpotTrail(spot).at(-2)
+
+/** Published spots whose nearest published ancestor is this spot. */
+export const getChildSpots = (spot: Spot): Spot[] =>
+  getSpots().filter((s) => s.id !== spot.id && getParentSpot(s)?.id === spot.id)
+
+/** Published spots in an area. */
+export const getSpotsByArea = (area: AreaId): Spot[] =>
+  getSpots().filter((s) => s.area === area)
+
+/**
+ * Other ongoing and upcoming events at the article's spots, the narrowest
+ * spot's first.
+ */
+export const getSameSpotEvents = (
+  article: Article,
+  today: string,
+  limit = 6
+): EventArticle[] => {
+  const seen = new Set([article.slug])
+  const out: EventArticle[] = []
+  for (const spot of getSpotsForArticle(article))
+    for (const e of getSpotCurrentEvents(spot, today))
+      if (!seen.has(e.slug)) {
+        seen.add(e.slug)
+        out.push(e)
+      }
+  return out.slice(0, limit)
+}
+
+const escapeHtml = (s: string) =>
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+
+/**
+ * Links the first mention of each published spot in rendered article HTML
+ * to its spot page. Text inside links and headings is left alone, and at a
+ * given position the longest name wins, and on a tie the narrower (later)
+ * spot (サンシャインシティプリンスホテル goes to the hotel, not to
+ * サンシャインシティ).
+ */
+export const linkSpotMentions = (
+  html: string,
+  spots: Spot[] = getSpots(),
+  exclude: string[] = []
+): string => {
+  // A word shared by several spots (てんぼうパーク is also a サンシャインシティ
+  // match) belongs to the narrowest, i.e. last, of them only.
+  const owner = new Map<string, string>()
+  for (const s of spots)
+    for (const t of s.linkTerms ?? s.match) owner.set(t, s.id)
+  const pending = new Map(
+    spots
+      .filter((s) => !exclude.includes(s.id))
+      .map((s) => [
+        s.id,
+        (s.linkTerms ?? s.match)
+          .filter((t) => owner.get(t) === s.id)
+          .map(escapeHtml)
+          .sort((a, b) => b.length - a.length),
+      ])
+  )
+  let skipDepth = 0
+  return html
+    .split(/(<[^>]+>)/)
+    .map((part) => {
+      if (part.startsWith("<")) {
+        if (/^<(a|h[1-6])[\s>]/i.test(part)) skipDepth++
+        else if (/^<\/(a|h[1-6])>/i.test(part)) skipDepth--
+        return part
+      }
+      if (skipDepth > 0 || !part) return part
+      let rest = part
+      let out = ""
+      for (;;) {
+        let best: { id: string; term: string; index: number } | undefined
+        for (const [id, terms] of pending)
+          for (const term of terms) {
+            const index = rest.indexOf(term)
+            if (
+              index >= 0 &&
+              (!best ||
+                index < best.index ||
+                (index === best.index && term.length >= best.term.length))
+            )
+              best = { id, term, index }
+          }
+        if (!best) return out + rest
+        pending.delete(best.id)
+        out +=
+          rest.slice(0, best.index) +
+          `<a href="/spots/${best.id}/">${best.term}</a>`
+        rest = rest.slice(best.index + best.term.length)
+      }
+    })
+    .join("")
+}

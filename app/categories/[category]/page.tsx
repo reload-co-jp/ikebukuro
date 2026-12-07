@@ -3,6 +3,7 @@ import { notFound } from "next/navigation"
 import { ArticleGrid } from "@/components/article-card"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { PageHeader } from "@/components/page-header"
+import { SpotChips } from "@/components/spot-chips"
 import {
   CATEGORIES,
   getArticlesByCategory,
@@ -12,6 +13,7 @@ import {
 import { getEventStatus, isEventArticle } from "@/lib/articles"
 import { formatMonth, monthOf, todayJst } from "@/lib/date"
 import { pageMetadata } from "@/lib/seo"
+import { getSpotArticles, getSpots } from "@/lib/spots"
 
 type Props = { params: Promise<{ category: string }> }
 
@@ -43,6 +45,19 @@ const countCurrent = (
     .filter(isEventArticle)
     .filter((a) => getEventStatus(a.event, today) !== "ended").length
 
+/** Published spots with articles in the category, most articles first. */
+const spotsFor = (category: Parameters<typeof getArticlesByCategory>[0]) =>
+  getSpots()
+    .map((s) => ({
+      spot: s,
+      n: getSpotArticles(s).filter((a) => a.categories.includes(category))
+        .length,
+    }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n)
+    .slice(0, 10)
+    .map((x) => x.spot)
+
 const Page = async ({ params }: Props) => {
   const { category } = await params
   if (!isCategoryId(category)) notFound()
@@ -55,6 +70,11 @@ const Page = async ({ params }: Props) => {
         kicker="Category"
         title={`${seoTitle}【${formatMonth(monthOf(today))}最新】`}
         lead={`${lead}開催中・開催予定は${countCurrent(category, today)}件です。`}
+      />
+      <SpotChips
+        spots={spotsFor(category)}
+        label={`${name}が多いスポット`}
+        suffix=""
       />
       <ArticleGrid
         articles={getArticlesByCategory(category)}

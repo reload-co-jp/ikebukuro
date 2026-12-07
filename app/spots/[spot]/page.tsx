@@ -4,14 +4,17 @@ import { notFound } from "next/navigation"
 import { ArticleGrid } from "@/components/article-card"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { PageHeader, Section } from "@/components/page-header"
-import { AREAS } from "@/lib/articles"
+import { AREAS, CATEGORIES, type CategoryId } from "@/lib/articles"
 import { formatMonth, monthOf, todayJst } from "@/lib/date"
 import { jsonLdScript } from "@/lib/json-ld"
 import { eventItemListJsonLd, pageMetadata } from "@/lib/seo"
 import { absoluteUrl } from "@/lib/site"
 import {
+  getChildSpots,
+  getParentSpot,
   getSpotArticles,
   getSpotById,
+  getSpotTrail,
   getSpotCurrentEvents,
   getSpots,
   type Spot,
@@ -53,9 +56,18 @@ const Page = async ({ params }: Props) => {
   const current = getSpotCurrentEvents(spot, today)
   const currentSlugs = new Set(current.map((a) => a.slug))
   const others = getSpotArticles(spot).filter((a) => !currentSlugs.has(a.slug))
+  const parent = getParentSpot(spot)
+  const children = getChildSpots(spot)
+  const family = new Set([spot.id, parent?.id, ...children.map((s) => s.id)])
   const nearby = getSpots().filter(
-    (s) => s.id !== spot.id && s.area === spot.area
+    (s) => !family.has(s.id) && s.area === spot.area
   )
+  // Genres held here, most frequent first, for links to category pages.
+  const genreCount = new Map<CategoryId, number>()
+  for (const a of getSpotArticles(spot))
+    for (const c of a.categories)
+      genreCount.set(c, (genreCount.get(c) ?? 0) + 1)
+  const genres = [...genreCount].sort((a, b) => b[1] - a[1]).map(([c]) => c)
   const place = {
     "@context": "https://schema.org",
     "@type": "Place",
@@ -69,6 +81,24 @@ const Page = async ({ params }: Props) => {
       addressRegion: "東京都",
       addressCountry: "JP",
     },
+    ...(parent
+      ? {
+          containedInPlace: {
+            "@type": "Place",
+            name: parent.name,
+            url: absoluteUrl(`/spots/${parent.id}/`),
+          },
+        }
+      : {}),
+    ...(children.length > 0
+      ? {
+          containsPlace: children.map((c) => ({
+            "@type": "Place",
+            name: c.name,
+            url: absoluteUrl(`/spots/${c.id}/`),
+          })),
+        }
+      : {}),
   }
   return (
     <>
@@ -88,7 +118,10 @@ const Page = async ({ params }: Props) => {
       <Breadcrumb
         items={[
           { name: "スポット", href: "/spots/" },
-          { name: spot.name, href: path },
+          ...getSpotTrail(spot).map((s) => ({
+            name: s.id === spot.id ? s.name : s.shortName,
+            href: `/spots/${s.id}/`,
+          })),
         ]}
       />
       <PageHeader
@@ -101,6 +134,14 @@ const Page = async ({ params }: Props) => {
         <dd>
           <Link href={`/areas/${spot.area}/`}>{AREAS[spot.area].name}</Link>
         </dd>
+        {parent && (
+          <>
+            <dt>施設</dt>
+            <dd>
+              <Link href={`/spots/${parent.id}/`}>{parent.name}</Link>
+            </dd>
+          </>
+        )}
         {spot.address && (
           <>
             <dt>所在地</dt>
@@ -108,6 +149,15 @@ const Page = async ({ params }: Props) => {
           </>
         )}
       </dl>
+      {children.length > 0 && (
+        <nav className="chips" aria-label={`${spot.shortName}の施設`}>
+          {children.map((s) => (
+            <Link key={s.id} href={`/spots/${s.id}/`} className="chip">
+              {s.shortName}の{s.topic}
+            </Link>
+          ))}
+        </nav>
+      )}
       <Section
         id="spot-current"
         kicker="Now & Next"
@@ -128,6 +178,18 @@ const Page = async ({ params }: Props) => {
         >
           <ArticleGrid articles={others} today={today} headingLevel={3} />
         </Section>
+      )}
+      {genres.length > 0 && (
+        <nav className="chips" aria-label="ジャンルから探す">
+          {genres.map((c) => (
+            <Link key={c} href={`/categories/${c}/`} className="chip">
+              池袋の{CATEGORIES[c].name}
+            </Link>
+          ))}
+          <Link href={`/areas/${spot.area}/`} className="chip">
+            {AREAS[spot.area].name}のイベント
+          </Link>
+        </nav>
       )}
       {nearby.length > 0 && (
         <nav className="chips" aria-label="同じエリアのスポット">
