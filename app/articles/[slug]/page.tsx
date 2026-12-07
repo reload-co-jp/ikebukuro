@@ -26,7 +26,15 @@ import { formatDotDate, formatLongDate, todayJst } from "@/lib/date"
 import { jsonLdScript } from "@/lib/json-ld"
 import { defaultOgImage } from "@/lib/seo"
 import { absoluteUrl, siteName } from "@/lib/site"
-import { getSpotForArticle, getSpotForTag } from "@/lib/spots"
+import {
+  getParentSpot,
+  getSameSpotEvents,
+  getSpotForTag,
+  getSpotTrail,
+  getSpotsForArticle,
+  linkSpotMentions,
+  type Spot,
+} from "@/lib/spots"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -93,7 +101,7 @@ export const generateMetadata = async ({
   }
 }
 
-const buildJsonLd = (article: Article) => {
+const buildJsonLd = (article: Article, spot: Spot | undefined) => {
   const url = absoluteUrl(`/articles/${article.slug}/`)
   const news = {
     "@context": "https://schema.org",
@@ -115,8 +123,16 @@ const buildJsonLd = (article: Article) => {
     },
     publisher: { "@id": absoluteUrl("/#organization") },
   }
+  if (spot)
+    Object.assign(news, {
+      about: { "@type": "Place", name: spot.name },
+    })
   if (!article.event) return [news]
   const e = article.event
+  const parent = spot && getParentSpot(spot)
+  // The spot's address stands in when the article has none: Google needs a
+  // street address for Event rich results.
+  const streetAddress = e.address ?? spot?.address
   const event = {
     "@context": "https://schema.org",
     "@type": "Event",
@@ -131,7 +147,7 @@ const buildJsonLd = (article: Article) => {
       name: e.venue,
       address: {
         "@type": "PostalAddress",
-        ...(e.address ? { streetAddress: e.address } : {}),
+        ...(streetAddress ? { streetAddress } : {}),
         addressLocality: "豊島区",
         addressRegion: "東京都",
         addressCountry: "JP",
@@ -145,6 +161,9 @@ const buildJsonLd = (article: Article) => {
             },
             hasMap: googleMapsUrl(e.latitude, e.longitude),
           }
+        : {}),
+      ...(parent
+        ? { containedInPlace: { "@type": "Place", name: parent.name } }
         : {}),
     },
     image: absoluteUrl(article.image?.src ?? defaultOgImage.url),
@@ -193,18 +212,40 @@ const Page = async ({ params }: Props) => {
   }
   const today = todayJst()
   const e = article.event
-  const spot = getSpotForArticle(article)
+  const spots = getSpotsForArticle(article)
+  const spot = spots[0]
+  const trail = spot ? getSpotTrail(spot) : []
+  const sameSpot = getSameSpotEvents(article, today, 6)
+  const sameSpotSlugs = new Set(sameSpot.map((a) => a.slug))
+  const related = getRelatedArticles(article, 12)
+    .filter((a) => !sameSpotSlugs.has(a.slug))
+    .slice(0, 6)
   const ended = e != null && getEventStatus(e, today) === "ended"
 
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdScript(buildJsonLd(article)) }}
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(buildJsonLd(article, spot)),
+        }}
       />
       <Breadcrumb
         items={[
-          { name: AREAS[article.area].name, href: `/areas/${article.area}/` },
+          ...(trail.length > 0
+            ? [
+                { name: "スポット", href: "/spots/" },
+                ...trail.map((s) => ({
+                  name: s.shortName,
+                  href: `/spots/${s.id}/`,
+                })),
+              ]
+            : [
+                {
+                  name: AREAS[article.area].name,
+                  href: `/areas/${article.area}/`,
+                },
+              ]),
           {
             name: e?.name ?? article.title,
             href: `/articles/${article.slug}/`,
@@ -227,6 +268,15 @@ const Page = async ({ params }: Props) => {
           <Link href={`/areas/${article.area}/`} className="pill pill--area">
             {AREAS[article.area].name}
           </Link>
+          {spots.map((s) => (
+            <Link
+              key={s.id}
+              href={`/spots/${s.id}/`}
+              className="pill pill--spot"
+            >
+              {s.shortName}
+            </Link>
+          ))}
         </div>
         <h1 className="article__title">{article.title}</h1>
         <p className="article__date">
@@ -345,7 +395,7 @@ const Page = async ({ params }: Props) => {
           </aside>
         )}
 
-        <Markdown source={article.content} />
+        <Markdown source={article.content} transform={linkSpotMentions} />
 
         <InArticleAd />
 
@@ -364,6 +414,21 @@ const Page = async ({ params }: Props) => {
             <li>
               <Link href={`/categories/${article.categories[0]}/`}>
                 {CATEGORIES[article.categories[0]].name}の記事をもっと見る
+              </Link>
+            </li>
+            {trail
+              .slice()
+              .reverse()
+              .map((s) => (
+                <li key={s.id}>
+                  <Link href={`/spots/${s.id}/`}>
+                    {s.shortName}の{s.topic}をもっと見る
+                  </Link>
+                </li>
+              ))}
+            <li>
+              <Link href={`/areas/${article.area}/`}>
+                {AREAS[article.area].name}のイベント
               </Link>
             </li>
           </ul>
@@ -417,8 +482,23 @@ const Page = async ({ params }: Props) => {
         )}
       </article>
 
+      {spot && sameSpot.length > 0 && (
+        <Section
+          id="same-spot"
+          kicker="Same Spot"
+          title={`${spot.shortName}で開催中・開催予定のイベント`}
+        >
+          <ArticleGrid articles={sameSpot} today={today} />
+          <p className="section-more">
+            <Link href={`/spots/${spot.id}/`}>
+              → {spot.name}の{spot.topic}をすべて見る
+            </Link>
+          </p>
+        </Section>
+      )}
+
       <Section id="related" kicker="Related" title="類似記事">
-        <ArticleGrid articles={getRelatedArticles(article, 6)} today={today} />
+        <ArticleGrid articles={related} today={today} />
       </Section>
     </>
   )

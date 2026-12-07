@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vitest"
 import { AREAS, getAllArticles, type Article } from "./articles"
 import {
+  getChildSpots,
+  getSameSpotEvents,
+  getSpotTrail,
+  getSpotsForArticle,
+  linkSpotMentions,
   getSpotArticles,
   getSpotCurrentEvents,
   getSpotForArticle,
@@ -108,5 +113,83 @@ describe("spots", () => {
       const spot = getSpotForArticle(a)
       if (spot) expect(published.has(spot.id)).toBe(true)
     }
+  })
+})
+
+describe("spot hierarchy and links", () => {
+  const spot = (id: string) => SPOTS.find((s) => s.id === id)!
+
+  it("parents point at existing spots without cycles", () => {
+    const ids = new Set(SPOTS.map((s) => s.id))
+    for (const s of SPOTS) {
+      if (s.parent) expect(ids.has(s.parent)).toBe(true)
+      const seen = new Set<string>()
+      let p: string | undefined = s.id
+      while (p) {
+        expect(seen.has(p)).toBe(false)
+        seen.add(p)
+        p = SPOTS.find((x) => x.id === p)?.parent
+      }
+    }
+  })
+
+  it("builds breadcrumbs through published ancestors", () => {
+    expect(
+      getSpotTrail(spot("sunshine-city-fountain-plaza")).map((s) => s.id)
+    ).toEqual([
+      "sunshine-city",
+      "sunshine-city-alpa",
+      "sunshine-city-fountain-plaza",
+    ])
+    expect(getChildSpots(spot("sunshine-city")).map((s) => s.id)).toContain(
+      "namjatown"
+    )
+    expect(getChildSpots(spot("sunshine-city")).map((s) => s.id)).not.toContain(
+      "sunshine-city-fountain-plaza"
+    )
+  })
+
+  it("lists every spot of an article, narrowest first", () => {
+    const ids = getSpotsForArticle(
+      article("サンシャインシティ 噴水広場（アルパB1）")
+    ).map((s) => s.id)
+    expect(ids[0]).toBe("sunshine-city-fountain-plaza")
+    expect(ids).toContain("sunshine-city")
+  })
+
+  it("same-spot events exclude the article itself and ended events", () => {
+    const today = "2026-12-07"
+    for (const a of getAllArticles()) {
+      const events = getSameSpotEvents(a, today)
+      expect(events.map((e) => e.slug)).not.toContain(a.slug)
+      for (const e of events)
+        expect((e.event.endDate ?? "9999-12-31") >= today).toBe(true)
+    }
+  })
+
+  it("links a word shared by several spots to the narrowest only", () => {
+    const html = linkSpotMentions(
+      "<p>サンシャイン60展望台（てんぼうパーク）</p>",
+      [spot("sunshine-city"), spot("tenbou-park")]
+    )
+    expect(html).not.toContain("/spots/sunshine-city/")
+  })
+
+  it("links the first mention of each spot, outside links and headings", () => {
+    const html = linkSpotMentions(
+      '<h2>サンシャインシティ</h2><p>サンシャインシティプリンスホテルとサンシャインシティ、またサンシャインシティ。</p><p><a href="/x">東武百貨店</a>と東武百貨店</p>',
+      [
+        spot("sunshine-city"),
+        spot("sunshine-city-prince-hotel"),
+        spot("tobu-ikebukuro"),
+      ]
+    )
+    expect(html).toContain("<h2>サンシャインシティ</h2>")
+    expect(html).toContain(
+      '<a href="/spots/sunshine-city-prince-hotel/">サンシャインシティプリンスホテル</a>と<a href="/spots/sunshine-city/">サンシャインシティ</a>、またサンシャインシティ。'
+    )
+    expect(html).toContain(
+      '<a href="/x">東武百貨店</a>と<a href="/spots/tobu-ikebukuro/">東武百貨店</a>'
+    )
   })
 })

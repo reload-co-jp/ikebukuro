@@ -411,6 +411,21 @@ a {
   color: var(--color-purple);
 }
 
+.pill--spot {
+  background: var(--color-cyan-bg) !important;
+  color: #0e6f82;
+}
+
+.section-more {
+  margin: 1rem 0 0;
+  text-align: right;
+}
+
+.spot-groups h2 {
+  font-size: 1.125rem;
+  margin: 2rem 0 0.75rem;
+}
+
 .status--ongoing {
   background: var(--color-brand);
 }
@@ -958,7 +973,8 @@ a.chip[aria-current="page"] {
   border-color: var(--color-pink);
 }
 
-.area-cards h2 {
+.area-cards h2,
+.area-cards h3 {
   color: var(--color-heading);
   font-size: 1.0625rem;
 }
@@ -1489,4 +1505,16 @@ a.chip[aria-current="page"] {
 
 .ended-notice a {
   color: var(--color-link);
+}
+
+.chips--spots {
+  align-items: center;
+  margin: 0 0 1.5rem;
+}
+
+.chips__label {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  margin-right: 0.25rem;
 }

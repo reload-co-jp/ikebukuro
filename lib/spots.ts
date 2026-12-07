@@ -23,6 +23,10 @@ export type Spot = {
    * title. Matching is a plain substring test, so keep them specific.
    */
   match: string[]
+  /** Words linked to the spot page in article bodies. Defaults to match. */
+  linkTerms?: string[]
+  /** The spot this one is inside, e.g. 噴水広場 → 専門店街アルパ. */
+  parent?: string
 }
 
 /**
@@ -33,6 +37,7 @@ export type Spot = {
 export const SPOTS: Spot[] = [
   {
     id: "sunshine-city",
+    linkTerms: ["サンシャインシティ"],
     name: "サンシャインシティ",
     shortName: "サンシャインシティ",
     topic: "イベント",
@@ -52,6 +57,8 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "sunshine-city-alpa",
+    linkTerms: ["専門店街アルパ"],
+    parent: "sunshine-city",
     name: "サンシャインシティ 専門店街アルパ",
     shortName: "アルパ",
     topic: "イベント・POP UP",
@@ -72,6 +79,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "sunshine-city-fountain-plaza",
+    parent: "sunshine-city-alpa",
     name: "サンシャインシティ 噴水広場",
     shortName: "噴水広場",
     topic: "イベント・リリースイベント",
@@ -83,6 +91,8 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "sunshine-city-exhibition-hall",
+    linkTerms: ["展示ホール"],
+    parent: "sunshine-city",
     name: "サンシャインシティ 展示ホール",
     shortName: "展示ホール",
     topic: "イベント・展示会",
@@ -93,6 +103,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "sunshine-aquarium",
+    parent: "sunshine-city",
     name: "サンシャイン水族館",
     shortName: "サンシャイン水族館",
     topic: "イベント・特別展",
@@ -103,6 +114,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "tenbou-park",
+    parent: "sunshine-city",
     name: "サンシャイン60展望台 てんぼうパーク",
     shortName: "てんぼうパーク",
     topic: "イベント",
@@ -113,6 +125,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "namjatown",
+    parent: "sunshine-city",
     name: "ナンジャタウン",
     shortName: "ナンジャタウン",
     topic: "コラボ・イベント",
@@ -125,6 +138,8 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "planetarium-manten",
+    linkTerms: ["プラネタリウム満天", "プラネタリウム 満天"],
+    parent: "sunshine-city",
     name: "コニカミノルタプラネタリウム満天",
     shortName: "プラネタリウム満天",
     topic: "上映・イベント",
@@ -137,6 +152,8 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "bandai-namco-cross-store-tokyo",
+    linkTerms: ["バンダイナムコ Cross Store 東京", "Cross Store"],
+    parent: "sunshine-city",
     name: "バンダイナムコ Cross Store 東京",
     shortName: "Cross Store 東京",
     topic: "POP UP・イベント",
@@ -147,6 +164,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "sunshine-city-prince-hotel",
+    parent: "sunshine-city",
     name: "サンシャインシティプリンスホテル",
     shortName: "プリンスホテル",
     topic: "コラボ・スイーツビュッフェ",
@@ -158,6 +176,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "sunshine-city-alta",
+    parent: "sunshine-city",
     name: "サンシャインシティアルタ",
     shortName: "サンシャインシティアルタ",
     topic: "POP UP・イベント",
@@ -168,6 +187,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "chiikawa-park",
+    parent: "sunshine-city",
     name: "ちいかわパーク",
     shortName: "ちいかわパーク",
     topic: "イベント",
@@ -178,6 +198,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "ancient-orient-museum",
+    parent: "sunshine-city",
     name: "古代オリエント博物館",
     shortName: "古代オリエント博物館",
     topic: "企画展",
@@ -317,6 +338,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "hareza-ikebukuro",
+    linkTerms: ["Hareza池袋", "中池袋公園", "としま区民センター"],
     name: "Hareza池袋・中池袋公園",
     shortName: "Hareza池袋",
     topic: "イベント",
@@ -429,8 +451,12 @@ export const getSpotArticles = (spot: Spot): Article[] =>
   getAllArticles().filter((a) => spotMatches(spot, a))
 
 /** Spots with enough articles to publish a page. */
+let publishedSpots: Spot[] | undefined
+
 export const getSpots = (): Spot[] =>
-  SPOTS.filter((s) => getSpotArticles(s).length >= MIN_SPOT_ARTICLES)
+  (publishedSpots ??= SPOTS.filter(
+    (s) => getSpotArticles(s).length >= MIN_SPOT_ARTICLES
+  ))
 
 export const getSpotById = (id: string): Spot | undefined =>
   getSpots().find((s) => s.id === id)
@@ -466,3 +492,138 @@ export const getSpotCurrentEvents = (
       (a, b) =>
         a.event.startDate.localeCompare(b.event.startDate) || a.id - b.id
     )
+
+/**
+ * Every published spot the article belongs to, narrowest first: the venue's
+ * spot, then the rest of the matches (later SPOTS entries are narrower).
+ */
+export const getSpotsForArticle = (article: Article): Spot[] => {
+  const primary = getSpotForArticle(article)
+  if (!primary) return []
+  const rest = getSpots()
+    .filter((s) => s.id !== primary.id && spotMatches(s, article))
+    .reverse()
+  return [primary, ...rest]
+}
+
+/**
+ * Published ancestors of the spot, outermost first, ending with the spot.
+ * Unpublished ancestors are skipped, not treated as the end of the chain.
+ */
+export const getSpotTrail = (spot: Spot): Spot[] => {
+  const published = new Set(getSpots().map((s) => s.id))
+  const trail = [spot]
+  const seen = new Set([spot.id])
+  let parent = SPOTS.find((s) => s.id === spot.parent)
+  while (parent && !seen.has(parent.id)) {
+    seen.add(parent.id)
+    if (published.has(parent.id)) trail.unshift(parent)
+    const next: string | undefined = parent.parent
+    parent = SPOTS.find((s) => s.id === next)
+  }
+  return trail
+}
+
+/** Nearest published ancestor of the spot. */
+export const getParentSpot = (spot: Spot): Spot | undefined =>
+  getSpotTrail(spot).at(-2)
+
+/** Published spots whose nearest published ancestor is this spot. */
+export const getChildSpots = (spot: Spot): Spot[] =>
+  getSpots().filter((s) => s.id !== spot.id && getParentSpot(s)?.id === spot.id)
+
+/** Published spots in an area. */
+export const getSpotsByArea = (area: AreaId): Spot[] =>
+  getSpots().filter((s) => s.area === area)
+
+/**
+ * Other ongoing and upcoming events at the article's spots, the narrowest
+ * spot's first.
+ */
+export const getSameSpotEvents = (
+  article: Article,
+  today: string,
+  limit = 6
+): EventArticle[] => {
+  const seen = new Set([article.slug])
+  const out: EventArticle[] = []
+  for (const spot of getSpotsForArticle(article))
+    for (const e of getSpotCurrentEvents(spot, today))
+      if (!seen.has(e.slug)) {
+        seen.add(e.slug)
+        out.push(e)
+      }
+  return out.slice(0, limit)
+}
+
+const escapeHtml = (s: string) =>
+  s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;")
+
+/**
+ * Links the first mention of each published spot in rendered article HTML
+ * to its spot page. Text inside links and headings is left alone, and at a
+ * given position the longest name wins, and on a tie the narrower (later)
+ * spot (サンシャインシティプリンスホテル goes to the hotel, not to
+ * サンシャインシティ).
+ */
+export const linkSpotMentions = (
+  html: string,
+  spots: Spot[] = getSpots(),
+  exclude: string[] = []
+): string => {
+  // A word shared by several spots (てんぼうパーク is also a サンシャインシティ
+  // match) belongs to the narrowest, i.e. last, of them only.
+  const owner = new Map<string, string>()
+  for (const s of spots)
+    for (const t of s.linkTerms ?? s.match) owner.set(t, s.id)
+  const pending = new Map(
+    spots
+      .filter((s) => !exclude.includes(s.id))
+      .map((s) => [
+        s.id,
+        (s.linkTerms ?? s.match)
+          .filter((t) => owner.get(t) === s.id)
+          .map(escapeHtml)
+          .sort((a, b) => b.length - a.length),
+      ])
+  )
+  let skipDepth = 0
+  return html
+    .split(/(<[^>]+>)/)
+    .map((part) => {
+      if (part.startsWith("<")) {
+        if (/^<(a|h[1-6])[\s>]/i.test(part)) skipDepth++
+        else if (/^<\/(a|h[1-6])>/i.test(part)) skipDepth--
+        return part
+      }
+      if (skipDepth > 0 || !part) return part
+      let rest = part
+      let out = ""
+      for (;;) {
+        let best: { id: string; term: string; index: number } | undefined
+        for (const [id, terms] of pending)
+          for (const term of terms) {
+            const index = rest.indexOf(term)
+            if (
+              index >= 0 &&
+              (!best ||
+                index < best.index ||
+                (index === best.index && term.length >= best.term.length))
+            )
+              best = { id, term, index }
+          }
+        if (!best) return out + rest
+        pending.delete(best.id)
+        out +=
+          rest.slice(0, best.index) +
+          `<a href="/spots/${best.id}/">${best.term}</a>`
+        rest = rest.slice(best.index + best.term.length)
+      }
+    })
+    .join("")
+}
