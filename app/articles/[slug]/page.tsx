@@ -35,6 +35,7 @@ import {
   linkSpotMentions,
   type Spot,
 } from "@/lib/spots"
+import { getGenreForTag, getGenresForArticle } from "@/lib/gourmet"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -268,6 +269,15 @@ const Page = async ({ params }: Props) => {
           <Link href={`/areas/${article.area}/`} className="pill pill--area">
             {AREAS[article.area].name}
           </Link>
+          {getGenresForArticle(article).map((g) => (
+            <Link
+              key={g.id}
+              href={`/gourmet/${g.id}/`}
+              className="pill pill--genre"
+            >
+              池袋の{g.name}
+            </Link>
+          ))}
           {spots.map((s) => (
             <Link
               key={s.id}
@@ -426,6 +436,11 @@ const Page = async ({ params }: Props) => {
                   </Link>
                 </li>
               ))}
+            {getGenresForArticle(article).map((g) => (
+              <li key={g.id}>
+                <Link href={`/gourmet/${g.id}/`}>池袋の{g.name}情報</Link>
+              </li>
+            ))}
             <li>
               <Link href={`/areas/${article.area}/`}>
                 {AREAS[article.area].name}のイベント
@@ -463,13 +478,16 @@ const Page = async ({ params }: Props) => {
             <div className="keyword-list">
               {article.tags.map((t) => {
                 const tagSpot = getSpotForTag(t)
+                const tagGenre = getGenreForTag(t)
                 return (
                   <Link
                     key={t}
                     href={
                       tagSpot
                         ? `/spots/${tagSpot.id}/`
-                        : `/articles/?q=${encodeURIComponent(t)}`
+                        : tagGenre
+                          ? `/gourmet/${tagGenre.id}/`
+                          : `/articles/?q=${encodeURIComponent(t)}`
                     }
                     className="keyword-list__item"
                   >

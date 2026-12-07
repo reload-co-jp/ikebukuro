@@ -416,6 +416,11 @@ a {
   color: #0e6f82;
 }
 
+.pill--genre {
+  background: var(--color-yellow-bg) !important;
+  color: #7a5200;
+}
+
 .section-more {
   margin: 1rem 0 0;
   text-align: right;

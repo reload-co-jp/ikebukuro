@@ -9,6 +9,7 @@ import {
 } from "@/lib/articles"
 import { todayJst } from "@/lib/date"
 import { absoluteUrl } from "@/lib/site"
+import { getGourmetGenres } from "@/lib/gourmet"
 import { getSpots } from "@/lib/spots"
 
 export const dynamic = "force-static"
@@ -35,6 +36,8 @@ const sitemap = (): MetadataRoute.Sitemap => {
     ...getCategoryIds().map((id) => daily(`/categories/${id}/`, 0.7)),
     daily("/spots/", 0.6),
     ...getSpots().map((s) => daily(`/spots/${s.id}/`, 0.8)),
+    daily("/gourmet/", 0.6),
+    ...getGourmetGenres().map((g) => daily(`/gourmet/${g.id}/`, 0.8)),
     { url: absoluteUrl("/about/"), changeFrequency: "monthly", priority: 0.3 },
     ...getAllArticles().map((a) => ({
       url: absoluteUrl(`/articles/${a.slug}/`),

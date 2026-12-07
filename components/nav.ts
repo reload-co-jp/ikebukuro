@@ -23,6 +23,7 @@ export const SIDEBAR_NAV = [
   { href: "/categories/anime/", label: "アニメ・マンガ" },
   { href: "/categories/collab/", label: "コラボカフェ・POPUP" },
   { href: "/categories/gourmet/", label: "池袋グルメイベント" },
+  { href: "/gourmet/", label: "グルメをジャンルから探す" },
   { href: "/categories/art/", label: "展示・アート" },
   { href: "/categories/family/", label: "親子で楽しむ" },
   { href: "/areas/sunshine/", label: "サンシャインシティ" },
