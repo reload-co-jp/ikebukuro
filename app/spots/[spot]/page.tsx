@@ -4,11 +4,18 @@ import { notFound } from "next/navigation"
 import { ArticleGrid } from "@/components/article-card"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { PageHeader, Section } from "@/components/page-header"
-import { AREAS, CATEGORIES, type CategoryId } from "@/lib/articles"
+import { googleMapsUrl, PlaceMap } from "@/components/place-map"
+import {
+  AREAS,
+  CATEGORIES,
+  getOngoingEvents,
+  getUpcomingEvents,
+  type CategoryId,
+} from "@/lib/articles"
 import { formatMonth, monthOf, todayJst } from "@/lib/date"
 import { jsonLdScript } from "@/lib/json-ld"
 import { eventItemListJsonLd, pageMetadata } from "@/lib/seo"
-import { absoluteUrl } from "@/lib/site"
+import { absoluteUrl, siteName } from "@/lib/site"
 import {
   getChildSpots,
   getParentSpot,
@@ -16,6 +23,7 @@ import {
   getSpotById,
   getSpotTrail,
   getSpotCurrentEvents,
+  getSpotFacts,
   getSpots,
   type Spot,
 } from "@/lib/spots"
@@ -41,9 +49,13 @@ export const generateMetadata = async ({
     .slice(0, 3)
     .map((a) => a.event.name)
     .join("、")
+  const shop = getSpotFacts(spot).shop
   return pageMetadata({
     title: titleOf(spot, today),
-    description: `${spot.name}で開催中・開催予定の${spot.topic}${current.length}件をまとめました。${names ? `${names}など。` : ""}会期・料金・予約の有無を公式情報をもとに掲載しています。`,
+    description:
+      current.length > 0
+        ? `${spot.name}で開催中・開催予定の${spot.topic}${current.length}件をまとめました。${names ? `${names}など。` : ""}会期・料金・予約の有無を公式情報をもとに掲載しています。`
+        : `${spot.description}${shop?.hours ? `営業時間は${shop.hours}。` : ""}${spot.address ? `所在地は${spot.address}。` : ""}関連記事と周辺のイベント情報をまとめています。`,
     path: `/spots/${spot.id}/`,
   })
 }
@@ -68,12 +80,40 @@ const Page = async ({ params }: Props) => {
     for (const c of a.categories)
       genreCount.set(c, (genreCount.get(c) ?? 0) + 1)
   const genres = [...genreCount].sort((a, b) => b[1] - a[1]).map(([c]) => c)
+  const articles = getSpotArticles(spot)
+  const facts = getSpotFacts(spot)
+  const shop = facts.shop
+  const hasMap = facts.latitude != null && facts.longitude != null
+  // With nothing on now, show what is on nearby so the page stays useful.
+  const areaEvents =
+    current.length > 0
+      ? []
+      : [...getOngoingEvents(today), ...getUpcomingEvents(today)]
+          .filter((a) => a.area === spot.area)
+          .slice(0, 6)
   const place = {
     "@context": "https://schema.org",
-    "@type": "Place",
+    "@type": shop ? "Restaurant" : "Place",
     name: spot.name,
     description: spot.description,
     url: absoluteUrl(path),
+    ...(shop
+      ? {
+          servesCuisine: shop.cuisine,
+          ...(shop.url ? { sameAs: shop.url } : {}),
+          ...(shop.budget ? { priceRange: shop.budget } : {}),
+        }
+      : {}),
+    ...(hasMap
+      ? {
+          geo: {
+            "@type": "GeoCoordinates",
+            latitude: facts.latitude,
+            longitude: facts.longitude,
+          },
+          hasMap: googleMapsUrl(facts.latitude!, facts.longitude!),
+        }
+      : {}),
     address: {
       "@type": "PostalAddress",
       ...(spot.address ? { streetAddress: spot.address } : {}),
@@ -127,7 +167,11 @@ const Page = async ({ params }: Props) => {
       <PageHeader
         kicker="Spot"
         title={titleOf(spot, today)}
-        lead={`${spot.description}開催中・開催予定の${spot.topic}は${current.length}件です。`}
+        lead={
+          current.length > 0 || !shop
+            ? `${spot.description}開催中・開催予定の${spot.topic}は${current.length}件です。`
+            : spot.description
+        }
       />
       <dl className="spot-info">
         <dt>エリア</dt>
@@ -142,13 +186,108 @@ const Page = async ({ params }: Props) => {
             </dd>
           </>
         )}
-        {spot.address && (
+        {(spot.address ?? shop?.address) && (
           <>
             <dt>所在地</dt>
-            <dd>{spot.address}</dd>
+            <dd>{spot.address ?? shop?.address}</dd>
+          </>
+        )}
+        {shop?.access && (
+          <>
+            <dt>アクセス</dt>
+            <dd>{shop.access}</dd>
+          </>
+        )}
+        {shop?.hours && (
+          <>
+            <dt>営業時間</dt>
+            <dd>{shop.hours}</dd>
+          </>
+        )}
+        {shop?.closed && (
+          <>
+            <dt>定休日</dt>
+            <dd>{shop.closed}</dd>
+          </>
+        )}
+        {shop?.budget && (
+          <>
+            <dt>予算</dt>
+            <dd>{shop.budget}</dd>
+          </>
+        )}
+        {shop?.url && (
+          <>
+            <dt>公式</dt>
+            <dd>
+              <a href={shop.url} target="_blank" rel="noopener noreferrer">
+                公式ページ
+              </a>
+            </dd>
           </>
         )}
       </dl>
+      {shop && (
+        <p className="notice">
+          ※営業時間などは掲載記事の公開時点の情報です。来店前に公式情報をご確認ください。
+        </p>
+      )}
+      {hasMap && (
+        <PlaceMap
+          latitude={facts.latitude!}
+          longitude={facts.longitude!}
+          name={spot.name}
+        />
+      )}
+      <Section
+        id="spot-about"
+        kicker="About"
+        title={`${spot.shortName}について`}
+      >
+        <div className="prose">
+          <p>{spot.description}</p>
+          <p>
+            {spot.name}は、{AREAS[spot.area].name}エリアにある
+            {parent ? `${parent.name}内の` : ""}スポット。
+            {(spot.address ?? shop?.address) &&
+              `所在地は${spot.address ?? shop?.address}。`}
+            {shop?.hours && `営業時間は${shop.hours}`}
+            {shop?.hours && (shop.closed ? `、定休日は${shop.closed}。` : "。")}
+          </p>
+          <p>
+            {siteName}では{spot.shortName}に関する記事を{articles.length}
+            件掲載しています。最新の記事は「
+            <Link href={`/articles/${articles[0].slug}/`}>
+              {articles[0].title}
+            </Link>
+            」です。
+          </p>
+          {children.length > 0 && (
+            <p>
+              施設内には
+              {children.map((c, i) => (
+                <span key={c.id}>
+                  {i > 0 && "、"}
+                  <Link href={`/spots/${c.id}/`}>{c.shortName}</Link>
+                </span>
+              ))}
+              などがあります。
+            </p>
+          )}
+          {nearby.length > 0 && (
+            <p>
+              同じ{AREAS[spot.area].name}エリアには
+              {nearby.slice(0, 4).map((s, i) => (
+                <span key={s.id}>
+                  {i > 0 && "、"}
+                  <Link href={`/spots/${s.id}/`}>{s.shortName}</Link>
+                </span>
+              ))}
+              などもあります。
+            </p>
+          )}
+        </div>
+      </Section>
       {children.length > 0 && (
         <nav className="chips" aria-label={`${spot.shortName}の施設`}>
           {children.map((s) => (
@@ -158,25 +297,40 @@ const Page = async ({ params }: Props) => {
           ))}
         </nav>
       )}
-      <Section
-        id="spot-current"
-        kicker="Now & Next"
-        title={`${spot.shortName}で開催中・開催予定の${spot.topic}`}
-      >
-        <ArticleGrid
-          articles={current}
-          today={today}
-          empty={`${spot.shortName}で開催中・開催予定のイベント情報は現在ありません。`}
-          headingLevel={3}
-        />
-      </Section>
+      {(current.length > 0 || !shop) && (
+        <Section
+          id="spot-current"
+          kicker="Now & Next"
+          title={`${spot.shortName}で開催中・開催予定の${spot.topic}`}
+        >
+          <ArticleGrid
+            articles={current}
+            today={today}
+            empty={`${spot.shortName}で開催中・開催予定のイベント情報は現在ありません。`}
+            headingLevel={3}
+          />
+        </Section>
+      )}
       {others.length > 0 && (
         <Section
           id="spot-archive"
           kicker="Archive"
-          title={`${spot.shortName}の過去のイベント・ニュース`}
+          title={
+            shop
+              ? `${spot.shortName}の掲載記事`
+              : `${spot.shortName}の過去のイベント・ニュース`
+          }
         >
           <ArticleGrid articles={others} today={today} headingLevel={3} />
+        </Section>
+      )}
+      {areaEvents.length > 0 && (
+        <Section
+          id="spot-area-events"
+          kicker="Nearby"
+          title={`${AREAS[spot.area].name}で開催中・開催予定のイベント`}
+        >
+          <ArticleGrid articles={areaEvents} today={today} headingLevel={3} />
         </Section>
       )}
       {genres.length > 0 && (

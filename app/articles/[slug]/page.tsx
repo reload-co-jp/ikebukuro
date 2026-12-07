@@ -21,6 +21,7 @@ import {
   getRedirectTarget,
   getRelatedArticles,
   type Article,
+  type ArticleShop,
 } from "@/lib/articles"
 import { formatDotDate, formatLongDate, todayJst } from "@/lib/date"
 import { jsonLdScript } from "@/lib/json-ld"
@@ -31,10 +32,13 @@ import {
   getSameSpotEvents,
   getSpotForTag,
   getSpotTrail,
+  getSpotForArticle,
+  getSpotForShop,
   getSpotsForArticle,
   linkSpotMentions,
   type Spot,
 } from "@/lib/spots"
+import { getGenreForTag, getGenresForArticle } from "@/lib/gourmet"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -101,6 +105,33 @@ export const generateMetadata = async ({
   }
 }
 
+const restaurantJsonLd = (shop: ArticleShop, image?: string) => ({
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: shop.name,
+  servesCuisine: shop.cuisine,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: shop.address,
+    addressLocality: "豊島区",
+    addressRegion: "東京都",
+    addressCountry: "JP",
+  },
+  ...(shop.latitude != null && shop.longitude != null
+    ? {
+        geo: {
+          "@type": "GeoCoordinates",
+          latitude: shop.latitude,
+          longitude: shop.longitude,
+        },
+        hasMap: googleMapsUrl(shop.latitude, shop.longitude),
+      }
+    : {}),
+  ...(shop.url ? { url: shop.url } : {}),
+  ...(shop.budget ? { priceRange: shop.budget } : {}),
+  ...(image ? { image } : {}),
+})
+
 const buildJsonLd = (article: Article, spot: Spot | undefined) => {
   const url = absoluteUrl(`/articles/${article.slug}/`)
   const news = {
@@ -127,6 +158,26 @@ const buildJsonLd = (article: Article, spot: Spot | undefined) => {
     Object.assign(news, {
       about: { "@type": "Place", name: spot.name },
     })
+  const image = absoluteUrl(article.image?.src ?? defaultOgImage.url)
+  const shop = article.shop
+  if (shop) {
+    Object.assign(news, { about: { "@type": "Restaurant", name: shop.name } })
+    if (!article.event) return [news, restaurantJsonLd(shop, image)]
+  }
+  if (article.shops?.length && !article.event) {
+    const list = {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      name: article.title,
+      numberOfItems: article.shops.length,
+      itemListElement: article.shops.map((s, i) => ({
+        "@type": "ListItem",
+        position: i + 1,
+        item: restaurantJsonLd(s),
+      })),
+    }
+    return [news, list]
+  }
   if (!article.event) return [news]
   const e = article.event
   const parent = spot && getParentSpot(spot)
@@ -185,6 +236,143 @@ const buildJsonLd = (article: Article, spot: Spot | undefined) => {
   return [news, event]
 }
 
+const ShopBox = ({ shop, spot }: { shop: ArticleShop; spot?: Spot }) => (
+  <aside className="event-box" aria-labelledby="shop-box-title">
+    <h2 id="shop-box-title" className="event-box__title">
+      店舗情報
+    </h2>
+    <dl>
+      <dt>店名</dt>
+      <dd>{shop.name}</dd>
+      <dt>ジャンル</dt>
+      <dd>{shop.cuisine}</dd>
+      <dt>住所</dt>
+      <dd>
+        {spot ? (
+          <Link href={`/spots/${spot.id}/`}>{shop.address}</Link>
+        ) : (
+          shop.address
+        )}
+      </dd>
+      {shop.access && (
+        <>
+          <dt>アクセス</dt>
+          <dd>{shop.access}</dd>
+        </>
+      )}
+      {shop.hours && (
+        <>
+          <dt>営業時間</dt>
+          <dd>{shop.hours}</dd>
+        </>
+      )}
+      {shop.closed && (
+        <>
+          <dt>定休日</dt>
+          <dd>{shop.closed}</dd>
+        </>
+      )}
+      {shop.budget && (
+        <>
+          <dt>予算</dt>
+          <dd>{shop.budget}</dd>
+        </>
+      )}
+      {shop.openedAt && (
+        <>
+          <dt>開業日</dt>
+          <dd>{formatLongDate(shop.openedAt)}</dd>
+        </>
+      )}
+      {shop.url && (
+        <>
+          <dt>公式</dt>
+          <dd>
+            <a href={shop.url} target="_blank" rel="noopener noreferrer">
+              店舗公式ページ
+            </a>
+          </dd>
+        </>
+      )}
+    </dl>
+    {shop.latitude != null && shop.longitude != null && (
+      <PlaceMap
+        latitude={shop.latitude}
+        longitude={shop.longitude}
+        name={shop.name}
+      />
+    )}
+    <p className="notice">
+      ※営業時間・定休日・料金は変更になる場合があります。来店前に公式情報をご確認ください。
+    </p>
+  </aside>
+)
+
+/** Compact facts for each shop of a guide article, linked to its spot. */
+const ShopList = ({ shops }: { shops: ArticleShop[] }) => (
+  <aside className="shop-list" aria-labelledby="shop-list-title">
+    <h2 id="shop-list-title" className="event-box__title">
+      掲載店舗一覧（{shops.length}店）
+    </h2>
+    <ol>
+      {shops.map((shop) => {
+        const shopSpot = getSpotForShop(shop)
+        return (
+          <li key={shop.name}>
+            <p className="shop-list__name">
+              {shopSpot ? (
+                <Link href={`/spots/${shopSpot.id}/`}>{shop.name}</Link>
+              ) : (
+                shop.name
+              )}
+              <span className="shop-list__cuisine">{shop.cuisine}</span>
+            </p>
+            <dl>
+              <dt>住所</dt>
+              <dd>{shop.address}</dd>
+              {shop.access && (
+                <>
+                  <dt>アクセス</dt>
+                  <dd>{shop.access}</dd>
+                </>
+              )}
+              {shop.hours && (
+                <>
+                  <dt>営業時間</dt>
+                  <dd>{shop.hours}</dd>
+                </>
+              )}
+              {shop.closed && (
+                <>
+                  <dt>定休日</dt>
+                  <dd>{shop.closed}</dd>
+                </>
+              )}
+              {shop.url && (
+                <>
+                  <dt>公式</dt>
+                  <dd>
+                    <a
+                      href={shop.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      店舗公式ページ
+                    </a>
+                  </dd>
+                </>
+              )}
+            </dl>
+          </li>
+        )
+      })}
+    </ol>
+    <p className="notice">
+      ※営業時間・定休日・料金は変更になる場合があります。来店前に公式情報をご確認ください。
+    </p>
+  </aside>
+)
+
 const RedirectStub = ({ target }: { target: Article }) => {
   const href = `/articles/${target.slug}/`
   return (
@@ -213,7 +401,7 @@ const Page = async ({ params }: Props) => {
   const today = todayJst()
   const e = article.event
   const spots = getSpotsForArticle(article)
-  const spot = spots[0]
+  const spot = getSpotForArticle(article)
   const trail = spot ? getSpotTrail(spot) : []
   const sameSpot = getSameSpotEvents(article, today, 6)
   const sameSpotSlugs = new Set(sameSpot.map((a) => a.slug))
@@ -268,6 +456,15 @@ const Page = async ({ params }: Props) => {
           <Link href={`/areas/${article.area}/`} className="pill pill--area">
             {AREAS[article.area].name}
           </Link>
+          {getGenresForArticle(article).map((g) => (
+            <Link
+              key={g.id}
+              href={`/gourmet/${g.id}/`}
+              className="pill pill--genre"
+            >
+              池袋の{g.name}
+            </Link>
+          ))}
           {spots.map((s) => (
             <Link
               key={s.id}
@@ -395,6 +592,12 @@ const Page = async ({ params }: Props) => {
           </aside>
         )}
 
+        {article.shop && <ShopBox shop={article.shop} spot={spot} />}
+
+        {article.shops && article.shops.length > 0 && (
+          <ShopList shops={article.shops} />
+        )}
+
         <Markdown source={article.content} transform={linkSpotMentions} />
 
         <InArticleAd />
@@ -426,6 +629,11 @@ const Page = async ({ params }: Props) => {
                   </Link>
                 </li>
               ))}
+            {getGenresForArticle(article).map((g) => (
+              <li key={g.id}>
+                <Link href={`/gourmet/${g.id}/`}>池袋の{g.name}情報</Link>
+              </li>
+            ))}
             <li>
               <Link href={`/areas/${article.area}/`}>
                 {AREAS[article.area].name}のイベント
@@ -463,13 +671,16 @@ const Page = async ({ params }: Props) => {
             <div className="keyword-list">
               {article.tags.map((t) => {
                 const tagSpot = getSpotForTag(t)
+                const tagGenre = getGenreForTag(t)
                 return (
                   <Link
                     key={t}
                     href={
                       tagSpot
                         ? `/spots/${tagSpot.id}/`
-                        : `/articles/?q=${encodeURIComponent(t)}`
+                        : tagGenre
+                          ? `/gourmet/${tagGenre.id}/`
+                          : `/articles/?q=${encodeURIComponent(t)}`
                     }
                     className="keyword-list__item"
                   >

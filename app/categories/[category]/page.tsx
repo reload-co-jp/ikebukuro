@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArticleGrid } from "@/components/article-card"
 import { Breadcrumb } from "@/components/breadcrumb"
@@ -13,6 +14,7 @@ import {
 import { getEventStatus, isEventArticle } from "@/lib/articles"
 import { formatMonth, monthOf, todayJst } from "@/lib/date"
 import { pageMetadata } from "@/lib/seo"
+import { getGourmetGenres } from "@/lib/gourmet"
 import { getSpotArticles, getSpots } from "@/lib/spots"
 
 type Props = { params: Promise<{ category: string }> }
@@ -71,6 +73,16 @@ const Page = async ({ params }: Props) => {
         title={`${seoTitle}【${formatMonth(monthOf(today))}最新】`}
         lead={`${lead}開催中・開催予定は${countCurrent(category, today)}件です。`}
       />
+      {category === "gourmet" && (
+        <nav className="chips chips--spots" aria-label="ジャンルから探す">
+          <span className="chips__label">ジャンルから探す</span>
+          {getGourmetGenres().map((g) => (
+            <Link key={g.id} href={`/gourmet/${g.id}/`} className="chip">
+              池袋の{g.name}
+            </Link>
+          ))}
+        </nav>
+      )}
       <SpotChips
         spots={spotsFor(category)}
         label={`${name}が多いスポット`}

@@ -101,6 +101,8 @@ Follow the schema in `README.md` (「記事の追加」) and `lib/articles.ts`:
 - `tags`: venue, IP/brand and topic keywords.
 - `sources`: every page used, official first, with clear labels (`公式サイト`, `サンシャインシティ イベントページ`, `PR TIMES プレスリリース`, `池袋タイムズ 記事` ...).
 - `event`: only for dated events — `name`, `venue`, `address` (optional), `latitude`/`longitude` (optional, written by `pnpm geocode:events`), `startDate`, `endDate` (omit if open-ended), `hours` (optional), `price`, `free`, `reservation`.
+- `shop`: only for shop articles (新店・店舗紹介) — `name`, `cuisine`, `address` (must include 豊島区), optional `access`, `hours`, `closed`, `budget`, `url` (official store page), `openedAt`. Take every value from the official store page; omit what it does not state. Use `## 店舗情報` instead of `## 開催情報` in `content`.
+- `shops`: only for guide articles that introduce several shops (エリア別ラーメンまとめ etc.) — an array of `shop` objects. Add each shop as a spot in `lib/spots.ts` (topic e.g. `ラーメン`) when it is not registered yet.
 - `image` (optional): the object printed by `pnpm harvest image` — `src`, `alt`, `sourceLabel`, `sourceUrl`, `width`, `height`. Place it after `sources`. Without it the card falls back to the category-colour typographic thumbnail.
 
 ## Images

@@ -4,6 +4,7 @@ import {
   isEventArticle,
   type AreaId,
   type Article,
+  type ArticleShop,
   type EventArticle,
 } from "./articles"
 
@@ -209,6 +210,18 @@ export const SPOTS: Spot[] = [
     match: ["古代オリエント博物館"],
   },
   {
+    id: "ichikakuya-sunshine-alta",
+    parent: "sunshine-city-alta",
+    name: "壱角家 サンシャインシティアルタ店",
+    shortName: "壱角家 アルタ店",
+    topic: "ラーメン",
+    area: "sunshine",
+    address: "東京都豊島区東池袋3-1-3 サンシャインシティアルタ B1F",
+    description:
+      "サンシャインシティアルタ地下1階の横浜家系ラーメン店。全40席で、「油そば総本店」「情熱のすためしどんどん」とのコラボ店舗。",
+    match: ["壱角家 サンシャインシティアルタ店"],
+  },
+  {
     id: "tobu-ikebukuro",
     name: "東武百貨店 池袋本店",
     shortName: "東武百貨店",
@@ -315,6 +328,61 @@ export const SPOTS: Spot[] = [
     match: ["TOWER RECORDS CAFE 池袋"],
   },
   {
+    id: "rokurinsha-ikebukuro",
+    name: "六厘舎 池袋店",
+    shortName: "六厘舎",
+    topic: "ラーメン",
+    area: "east",
+    address: "東京都豊島区南池袋1-28-1 ヨドバシHDビル8F",
+    description:
+      "つけめんで知られる六厘舎の池袋店。ヨドバシHD池袋ビル8階にあり、つけめんと中華そばを提供する。",
+    match: ["六厘舎"],
+  },
+  {
+    id: "bankara-ikebukuro-honten",
+    name: "東京豚骨拉麺ばんから 池袋本店",
+    shortName: "ばんから 池袋本店",
+    topic: "ラーメン",
+    area: "east",
+    address: "東京都豊島区南池袋1-17-3 第2南池袋I-Nビル 1F",
+    description:
+      "西武線池袋駅南口から徒歩30秒の豚骨ラーメン店。看板の「ばんからラーメン」のほか、とんこつ、つけ麺、中華そば、旭川味噌、担々麺などを出す。年中無休。",
+    match: ["ばんから 池袋本店"],
+  },
+  {
+    id: "bankara-ikebukuro-higashiguchi",
+    name: "東京豚骨拉麺ばんから 池袋東口店",
+    shortName: "ばんから 池袋東口店",
+    topic: "ラーメン",
+    area: "east",
+    address: "東京都豊島区東池袋1-13-4 第一坂田ビル",
+    description:
+      "池袋駅東口から徒歩3分の豚骨ラーメン店。朝5時まで営業し、年中無休。",
+    match: ["ばんから 池袋東口店"],
+  },
+  {
+    id: "ichikakuya-ikebukuro-higashiguchi",
+    name: "壱角家 池袋東口店",
+    shortName: "壱角家 池袋東口店",
+    topic: "ラーメン",
+    area: "east",
+    address: "東京都豊島区東池袋1-13-12 大石ビル 1F・2F",
+    description:
+      "池袋駅東口の横浜家系ラーメン店。全10席で、翌3時まで営業する「油そば総本店」とのコラボ店舗。",
+    match: ["壱角家 池袋東口店"],
+  },
+  {
+    id: "ichikakuya-sunshine-dori",
+    name: "壱角家 サンシャイン通り店",
+    shortName: "壱角家 サンシャイン通り店",
+    topic: "ラーメン",
+    area: "east",
+    address: "東京都豊島区東池袋1-22-14",
+    description:
+      "サンシャイン60通りにある横浜家系ラーメン店。1・2階で全41席の「油そば総本店」とのコラボ店舗。",
+    match: ["壱角家 サンシャイン通り店"],
+  },
+  {
     id: "tokyo-geigeki",
     name: "東京芸術劇場",
     shortName: "東京芸術劇場",
@@ -391,6 +459,93 @@ export const SPOTS: Spot[] = [
     match: ["立教大学"],
   },
   {
+    id: "ichikakuya-ikebukuro-nishiguchi",
+    name: "壱角家 池袋西口店",
+    shortName: "壱角家 池袋西口店",
+    topic: "ラーメン",
+    area: "west",
+    address: "東京都豊島区西池袋1-26-5 新光第2ビル 1F～4F",
+    description:
+      "池袋駅西口の横浜家系ラーメン店。24時間営業で、1〜3階に全69席の「油そば総本店」とのコラボ店舗。",
+    match: ["壱角家 池袋西口店"],
+  },
+  {
+    id: "kairikiya-ikebukuro-nishiguchi",
+    name: "京都北白川ラーメン魁力屋 池袋西口店",
+    shortName: "魁力屋 池袋西口店",
+    topic: "ラーメン",
+    area: "west",
+    address: "東京都豊島区西池袋1-34-4 共栄ビル1～3階",
+    description:
+      "京都北白川ラーメン魁力屋の池袋西口店。1〜3階の路面店で、深夜3時（27時）まで営業する。",
+    match: ["魁力屋 池袋西口店"],
+  },
+  {
+    id: "ganja-underground-ramen-ikebukuro",
+    name: "UNDERGROUND RAMEN 頑者 池袋",
+    shortName: "頑者 池袋",
+    topic: "ラーメン",
+    area: "west",
+    address: "東京都豊島区西池袋1-1-30 東武ホープセンター内",
+    description:
+      "川越の頑者グループが東京に初出店した店。池袋駅西口地下の東武ホープセンター内にあり、極太自家製麺のつけめんとラーメンを出す。",
+    match: ["頑者"],
+  },
+  {
+    id: "tonchin-ikebukuro-nishiguchi",
+    name: "屯ちん 池袋西口店",
+    shortName: "屯ちん 池袋西口店",
+    topic: "ラーメン",
+    area: "west",
+    address: "東京都豊島区西池袋1-27-1 1F",
+    description:
+      "東京豚骨ラーメンの屯ちんの池袋西口店。池袋駅西口の近くで深夜まで営業している。",
+    match: ["屯ちん 池袋西口店"],
+  },
+  {
+    id: "kannana-tosakko-ramen",
+    name: "環七土佐っ子ラーメン",
+    shortName: "土佐っ子ラーメン",
+    topic: "ラーメン",
+    area: "west",
+    address: "東京都豊島区西池袋1-39-4 佐久間ビル 1F",
+    description:
+      "1980年代に流行した背脂チャッチャ系のラーメンで知られる、池袋駅西口近くの店。",
+    match: ["土佐っ子ラーメン"],
+  },
+  {
+    id: "menya-hulu-lu",
+    name: "麺屋 Hulu-lu",
+    shortName: "麺屋 Hulu-lu",
+    topic: "ラーメン",
+    area: "west",
+    address: "東京都豊島区池袋2-60-7",
+    description:
+      "池袋西口の北側にあるハワイアンなラーメン店。鶏ベースのスープと自家製麺で、曜日ごとの限定メニューがある。",
+    match: ["Hulu-lu"],
+  },
+  {
+    id: "kissui-ikebukuro-honten",
+    name: "秋刀魚中華そば 生粋 池袋本店",
+    shortName: "生粋 池袋本店",
+    topic: "ラーメン",
+    area: "west",
+    address: "東京都豊島区池袋2-12-1 大晃第二ビル 1F",
+    description:
+      "秋刀魚のだしを使ったスープのラーメン店。池袋駅西口の北側、池袋2丁目にある。",
+    match: ["生粋 池袋本店"],
+  },
+  {
+    id: "mendokoro-growth",
+    name: "麺処グロース",
+    shortName: "麺処グロース",
+    topic: "ラーメン",
+    area: "west",
+    address: "東京都豊島区西池袋3-4-2",
+    description: "西池袋3丁目の住宅街にある隠れ家的なラーメン店。",
+    match: ["麺処グロース"],
+  },
+  {
     id: "tokiwaso",
     name: "トキワ荘マンガミュージアム・トキワ荘通り",
     shortName: "トキワ荘",
@@ -435,11 +590,25 @@ export const SPOTS: Spot[] = [
   },
 ]
 
-/** Spots need at least this many articles to get a page (avoid thin pages). */
-export const MIN_SPOT_ARTICLES = 2
+/**
+ * Spots need at least this many articles to get a page. One is enough: the
+ * spot page fills out a thin page with the shop facts, map and nearby events
+ * (see getSpotFacts and the spot page).
+ */
+export const MIN_SPOT_ARTICLES = 1
+
+/** Where the article happens: the event venue, or the shop and its address. */
+const placeOf = (a: Article) =>
+  a.event?.venue ?? (a.shop ? `${a.shop.name}\n${a.shop.address}` : "")
 
 const haystack = (a: Article) =>
-  [a.event?.venue ?? "", a.title, ...a.tags].join("\n")
+  [placeOf(a), ...(a.shops ?? []).map((s) => s.name), a.title, ...a.tags].join(
+    "\n"
+  )
+
+/** Guides list many shops: no single spot is "the" place of the article. */
+const isGuide = (a: Article) =>
+  !a.event && !a.shop && (a.shops?.length ?? 0) > 0
 
 export const spotMatches = (spot: Spot, article: Article) => {
   if (article.tags.includes(spot.shortName)) return true
@@ -468,9 +637,10 @@ export const getSpotById = (id: string): Spot | undefined =>
  */
 export const getSpotForArticle = (article: Article): Spot | undefined => {
   const spots = getSpots()
-  const venue = article.event?.venue ?? ""
+  const venue = placeOf(article)
   const byVenue = spots.filter((s) => s.match.some((m) => venue.includes(m)))
   if (byVenue.length > 0) return byVenue[byVenue.length - 1]
+  if (isGuide(article)) return undefined
   return spots.filter((s) => spotMatches(s, article)).at(-1)
 }
 
@@ -499,7 +669,10 @@ export const getSpotCurrentEvents = (
  */
 export const getSpotsForArticle = (article: Article): Spot[] => {
   const primary = getSpotForArticle(article)
-  if (!primary) return []
+  if (!primary)
+    return isGuide(article)
+      ? getSpots().filter((s) => spotMatches(s, article))
+      : []
   const rest = getSpots()
     .filter((s) => s.id !== primary.id && spotMatches(s, article))
     .reverse()
@@ -626,4 +799,41 @@ export const linkSpotMentions = (
       }
     })
     .join("")
+}
+
+/** Published spot whose match strings appear in the shop's name. */
+export const getSpotForShop = (shop: { name: string }): Spot | undefined =>
+  getSpots()
+    .filter((s) => s.match.some((m) => shop.name.includes(m)))
+    .at(-1)
+
+export type SpotFacts = {
+  shop?: ArticleShop
+  latitude?: number
+  longitude?: number
+}
+
+const shopsOf = (a: Article): ArticleShop[] => [
+  ...(a.shop ? [a.shop] : []),
+  ...(a.shops ?? []),
+]
+
+/**
+ * Facts about the spot gathered from its articles, newest article first:
+ * the shop record whose name names the spot (hours, access, official URL)
+ * and coordinates from that shop or from an event held at the spot.
+ */
+export const getSpotFacts = (spot: Spot): SpotFacts => {
+  const named = (name: string) => spot.match.some((m) => name.includes(m))
+  const articles = getSpotArticles(spot)
+  const shop = articles.flatMap(shopsOf).find((s) => named(s.name))
+  if (shop?.latitude != null && shop.longitude != null)
+    return { shop, latitude: shop.latitude, longitude: shop.longitude }
+  const event = articles
+    .map((a) => a.event)
+    .find((e) => e?.latitude != null && named(e.venue))
+  return {
+    shop,
+    ...(event ? { latitude: event.latitude, longitude: event.longitude } : {}),
+  }
 }

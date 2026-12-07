@@ -66,6 +66,19 @@ describe("articles.json", () => {
     }
   })
 
+  it("has shop info with an address in Toshima and an official URL", () => {
+    for (const s of articles.flatMap((a) => [
+      ...(a.shop ? [a.shop] : []),
+      ...(a.shops ?? []),
+    ])) {
+      expect(s.name).not.toBe("")
+      expect(s.cuisine).not.toBe("")
+      expect(s.address).toMatch(/豊島区/)
+      if (s.url) expect(s.url).toMatch(/^https?:\/\//)
+      if (s.openedAt) expect(s.openedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    }
+  })
+
   it("has venue coordinates only with an address, inside Toshima", () => {
     for (const a of articles) {
       const e = a.event

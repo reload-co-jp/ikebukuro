@@ -416,6 +416,11 @@ a {
   color: #0e6f82;
 }
 
+.pill--genre {
+  background: var(--color-yellow-bg) !important;
+  color: #7a5200;
+}
+
 .section-more {
   margin: 1rem 0 0;
   text-align: right;
@@ -1517,4 +1522,57 @@ a.chip[aria-current="page"] {
   font-size: 0.8125rem;
   font-weight: 700;
   margin-right: 0.25rem;
+}
+
+.shop-list {
+  background: var(--color-card);
+  border: 1px solid var(--color-line);
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+}
+
+.shop-list ol {
+  display: grid;
+  gap: 1rem;
+  list-style: none;
+  margin: 0.75rem 0;
+  padding: 0;
+}
+
+.shop-list li + li {
+  border-top: 1px dashed var(--color-line);
+  padding-top: 1rem;
+}
+
+.shop-list__name {
+  font-weight: 700;
+  margin: 0 0 0.25rem;
+}
+
+.shop-list__name a {
+  color: var(--color-link);
+}
+
+.shop-list__cuisine {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  margin-left: 0.5rem;
+}
+
+.shop-list dl {
+  display: grid;
+  font-size: 0.8125rem;
+  gap: 0.125rem 0.75rem;
+  grid-template-columns: 5rem 1fr;
+  margin: 0;
+}
+
+.shop-list dt {
+  color: var(--color-muted);
+}
+
+.shop-list dd {
+  margin: 0;
 }

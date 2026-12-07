@@ -7,6 +7,7 @@ import {
   getSpotsForArticle,
   linkSpotMentions,
   getSpotArticles,
+  getSpotFacts,
   getSpotCurrentEvents,
   getSpotForArticle,
   getSpotForTag,
@@ -191,5 +192,49 @@ describe("spot hierarchy and links", () => {
     expect(html).toContain(
       '<a href="/x">東武百貨店</a>と<a href="/spots/tobu-ikebukuro/">東武百貨店</a>'
     )
+  })
+})
+
+describe("guide articles", () => {
+  it("list every shop spot but have no single primary spot", () => {
+    const guide: Article = {
+      ...article(""),
+      event: undefined,
+      title: "池袋東口のラーメン",
+      shops: [
+        {
+          name: "東武百貨店 テスト",
+          cuisine: "ラーメン",
+          address: "東京都豊島区",
+        },
+        {
+          name: "池袋PARCO テスト",
+          cuisine: "ラーメン",
+          address: "東京都豊島区",
+        },
+      ],
+    }
+    expect(getSpotForArticle(guide)).toBeUndefined()
+    const ids = getSpotsForArticle(guide).map((s) => s.id)
+    expect(ids).toContain("tobu-ikebukuro")
+    expect(ids).toContain("ikebukuro-parco")
+  })
+})
+
+describe("spot facts", () => {
+  it("take shop hours and coordinates from articles naming the spot", () => {
+    const spot = getSpots().find(
+      (s) => s.id === "ichikakuya-ikebukuro-nishiguchi"
+    )
+    expect(spot).toBeDefined()
+    const facts = getSpotFacts(spot!)
+    expect(facts.shop?.name).toBe("壱角家 池袋西口店")
+    expect(facts.shop?.hours).toBeTruthy()
+    expect(facts.latitude).toBeGreaterThan(35.7)
+  })
+
+  it("every published spot has at least one article", () => {
+    for (const s of getSpots())
+      expect(getSpotArticles(s).length).toBeGreaterThan(0)
   })
 })
