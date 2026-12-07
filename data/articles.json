@@ -22,6 +22,14 @@
         "url": "https://www.gu-horumon.com/store/ikebukuro_hanare.php"
       }
     ],
+    "image": {
+      "src": "/images/articles/gu-horumon-ikebukuro-hanare.jpg",
+      "alt": "炭火焼ホルモン ぐう 池袋はなれの外観",
+      "sourceLabel": "炭火焼ホルモン ぐう 公式サイト 池袋はなれ",
+      "sourceUrl": "https://www.gu-horumon.com/store/ikebukuro_hanare.php",
+      "width": 600,
+      "height": 310
+    },
     "shop": {
       "name": "炭火焼ホルモン ぐう 池袋はなれ",
       "cuisine": "焼肉・ホルモン",
@@ -49,6 +57,14 @@
         "url": "https://www.yakiniku-king.jp/shop/2374/"
       }
     ],
+    "image": {
+      "src": "/images/articles/yakiniku-king-minami-ikebukuro.webp",
+      "alt": "焼肉きんぐ「きんぐコース」の料理",
+      "sourceLabel": "焼肉きんぐ 公式サイト 南池袋店",
+      "sourceUrl": "https://www.yakiniku-king.jp/shop/2374/",
+      "width": 570,
+      "height": 294
+    },
     "shop": {
       "name": "焼肉きんぐ 南池袋店",
       "cuisine": "焼肉",
@@ -77,6 +93,14 @@
         "url": "https://www.jojoen.co.jp/shop/jojoen/ikebukuro"
       }
     ],
+    "image": {
+      "src": "/images/articles/jojoen-ikebukuro-sunshine-dori.jpg",
+      "alt": "叙々苑 池袋サンシャイン通り店の店内",
+      "sourceLabel": "叙々苑 公式サイト 池袋サンシャイン通り店",
+      "sourceUrl": "https://www.jojoen.co.jp/shop/jojoen/ikebukuro",
+      "width": 800,
+      "height": 640
+    },
     "shop": {
       "name": "叙々苑 池袋サンシャイン通り店",
       "cuisine": "焼肉",
@@ -115,6 +139,14 @@
         "url": "https://hanaken.co.jp/ramen-bankara/shop/"
       }
     ],
+    "image": {
+      "src": "/images/articles/bankara-daikanshasai-ikebukuro-honten-2026.jpg",
+      "alt": "「ばんからラーメン」",
+      "sourceLabel": "Impress グルメ Watch 記事",
+      "sourceUrl": "https://gourmet.watch.impress.co.jp/docs/news/2153445.html",
+      "width": 1200,
+      "height": 800
+    },
     "event": {
       "name": "ばんから大感謝祭",
       "venue": "東京豚骨拉麺ばんから 池袋本店",
@@ -157,6 +189,14 @@
         "url": "https://bg-mania.jp/2026/12/07704341.html"
       }
     ],
+    "image": {
+      "src": "/images/articles/ichikakuya-39-daikanshasai-ikebukuro-2026.jpg",
+      "alt": "「年末39（サンキュー）大感謝祭」の告知画像",
+      "sourceLabel": "壱角家 公式サイト",
+      "sourceUrl": "https://ichikakuya.com/",
+      "width": 1200,
+      "height": 750
+    },
     "event": {
       "name": "年末39（サンキュー）大感謝祭",
       "venue": "壱角家 池袋西口店／サンシャイン通り店／サンシャインシティアルタ店",
