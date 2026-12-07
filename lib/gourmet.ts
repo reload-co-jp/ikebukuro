@@ -99,6 +99,7 @@ export const genreMatches = (genre: GourmetGenre, article: Article) => {
   if (genre.exactTags?.some((t) => article.tags.includes(t))) return true
   const text = [
     article.shop?.cuisine ?? "",
+    ...(article.shops ?? []).map((s) => s.cuisine),
     article.title,
     ...article.tags,
   ].join("\n")

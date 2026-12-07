@@ -193,3 +193,29 @@ describe("spot hierarchy and links", () => {
     )
   })
 })
+
+describe("guide articles", () => {
+  it("list every shop spot but have no single primary spot", () => {
+    const guide: Article = {
+      ...article(""),
+      event: undefined,
+      title: "池袋東口のラーメン",
+      shops: [
+        {
+          name: "東武百貨店 テスト",
+          cuisine: "ラーメン",
+          address: "東京都豊島区",
+        },
+        {
+          name: "池袋PARCO テスト",
+          cuisine: "ラーメン",
+          address: "東京都豊島区",
+        },
+      ],
+    }
+    expect(getSpotForArticle(guide)).toBeUndefined()
+    const ids = getSpotsForArticle(guide).map((s) => s.id)
+    expect(ids).toContain("tobu-ikebukuro")
+    expect(ids).toContain("ikebukuro-parco")
+  })
+})

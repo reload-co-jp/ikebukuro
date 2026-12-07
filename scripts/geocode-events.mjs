@@ -32,7 +32,7 @@ const cache = new Map()
 let out = text
 let added = 0
 const targets = articles.flatMap((article) =>
-  [article.event, article.shop]
+  [article.event, article.shop, ...(article.shops ?? [])]
     .filter((place) => place?.address && place.latitude == null)
     .map((place) => ({ article, event: place }))
 )

@@ -161,6 +161,8 @@ export type Article = {
   image?: ArticleImage
   event?: ArticleEvent
   shop?: ArticleShop
+  /** Shops listed by a guide article (エリア別まとめ など). */
+  shops?: ArticleShop[]
 }
 
 export type EventArticle = Article & { event: ArticleEvent }

@@ -67,9 +67,10 @@ describe("articles.json", () => {
   })
 
   it("has shop info with an address in Toshima and an official URL", () => {
-    for (const a of articles) {
-      const s = a.shop
-      if (!s) continue
+    for (const s of articles.flatMap((a) => [
+      ...(a.shop ? [a.shop] : []),
+      ...(a.shops ?? []),
+    ])) {
       expect(s.name).not.toBe("")
       expect(s.cuisine).not.toBe("")
       expect(s.address).toMatch(/豊島区/)

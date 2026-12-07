@@ -442,7 +442,14 @@ export const MIN_SPOT_ARTICLES = 2
 const placeOf = (a: Article) =>
   a.event?.venue ?? (a.shop ? `${a.shop.name}\n${a.shop.address}` : "")
 
-const haystack = (a: Article) => [placeOf(a), a.title, ...a.tags].join("\n")
+const haystack = (a: Article) =>
+  [placeOf(a), ...(a.shops ?? []).map((s) => s.name), a.title, ...a.tags].join(
+    "\n"
+  )
+
+/** Guides list many shops: no single spot is "the" place of the article. */
+const isGuide = (a: Article) =>
+  !a.event && !a.shop && (a.shops?.length ?? 0) > 0
 
 export const spotMatches = (spot: Spot, article: Article) => {
   if (article.tags.includes(spot.shortName)) return true
@@ -474,6 +481,7 @@ export const getSpotForArticle = (article: Article): Spot | undefined => {
   const venue = placeOf(article)
   const byVenue = spots.filter((s) => s.match.some((m) => venue.includes(m)))
   if (byVenue.length > 0) return byVenue[byVenue.length - 1]
+  if (isGuide(article)) return undefined
   return spots.filter((s) => spotMatches(s, article)).at(-1)
 }
 
@@ -502,7 +510,10 @@ export const getSpotCurrentEvents = (
  */
 export const getSpotsForArticle = (article: Article): Spot[] => {
   const primary = getSpotForArticle(article)
-  if (!primary) return []
+  if (!primary)
+    return isGuide(article)
+      ? getSpots().filter((s) => spotMatches(s, article))
+      : []
   const rest = getSpots()
     .filter((s) => s.id !== primary.id && spotMatches(s, article))
     .reverse()
@@ -630,3 +641,9 @@ export const linkSpotMentions = (
     })
     .join("")
 }
+
+/** Published spot whose match strings appear in the shop's name. */
+export const getSpotForShop = (shop: { name: string }): Spot | undefined =>
+  getSpots()
+    .filter((s) => s.match.some((m) => shop.name.includes(m)))
+    .at(-1)
