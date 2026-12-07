@@ -209,6 +209,18 @@ export const SPOTS: Spot[] = [
     match: ["古代オリエント博物館"],
   },
   {
+    id: "ichikakuya-sunshine-alta",
+    parent: "sunshine-city-alta",
+    name: "壱角家 サンシャインシティアルタ店",
+    shortName: "壱角家 アルタ店",
+    topic: "ラーメン",
+    area: "sunshine",
+    address: "東京都豊島区東池袋3-1-3 サンシャインシティアルタ B1F",
+    description:
+      "サンシャインシティアルタ地下1階の横浜家系ラーメン店。全40席で、「油そば総本店」「情熱のすためしどんどん」とのコラボ店舗。",
+    match: ["壱角家 サンシャインシティアルタ店"],
+  },
+  {
     id: "tobu-ikebukuro",
     name: "東武百貨店 池袋本店",
     shortName: "東武百貨店",
@@ -315,6 +327,61 @@ export const SPOTS: Spot[] = [
     match: ["TOWER RECORDS CAFE 池袋"],
   },
   {
+    id: "rokurinsha-ikebukuro",
+    name: "六厘舎 池袋店",
+    shortName: "六厘舎",
+    topic: "ラーメン",
+    area: "east",
+    address: "東京都豊島区南池袋1-28-1 ヨドバシHDビル8F",
+    description:
+      "つけめんで知られる六厘舎の池袋店。ヨドバシHD池袋ビル8階にあり、つけめんと中華そばを提供する。",
+    match: ["六厘舎"],
+  },
+  {
+    id: "bankara-ikebukuro-honten",
+    name: "東京豚骨拉麺ばんから 池袋本店",
+    shortName: "ばんから 池袋本店",
+    topic: "ラーメン",
+    area: "east",
+    address: "東京都豊島区南池袋1-17-3 第2南池袋I-Nビル 1F",
+    description:
+      "西武線池袋駅南口から徒歩30秒の豚骨ラーメン店。看板の「ばんからラーメン」のほか、とんこつ、つけ麺、中華そば、旭川味噌、担々麺などを出す。年中無休。",
+    match: ["ばんから 池袋本店"],
+  },
+  {
+    id: "bankara-ikebukuro-higashiguchi",
+    name: "東京豚骨拉麺ばんから 池袋東口店",
+    shortName: "ばんから 池袋東口店",
+    topic: "ラーメン",
+    area: "east",
+    address: "東京都豊島区東池袋1-13-4 第一坂田ビル",
+    description:
+      "池袋駅東口から徒歩3分の豚骨ラーメン店。朝5時まで営業し、年中無休。",
+    match: ["ばんから 池袋東口店"],
+  },
+  {
+    id: "ichikakuya-ikebukuro-higashiguchi",
+    name: "壱角家 池袋東口店",
+    shortName: "壱角家 池袋東口店",
+    topic: "ラーメン",
+    area: "east",
+    address: "東京都豊島区東池袋1-13-12 大石ビル 1F・2F",
+    description:
+      "池袋駅東口の横浜家系ラーメン店。全10席で、翌3時まで営業する「油そば総本店」とのコラボ店舗。",
+    match: ["壱角家 池袋東口店"],
+  },
+  {
+    id: "ichikakuya-sunshine-dori",
+    name: "壱角家 サンシャイン通り店",
+    shortName: "壱角家 サンシャイン通り店",
+    topic: "ラーメン",
+    area: "east",
+    address: "東京都豊島区東池袋1-22-14",
+    description:
+      "サンシャイン60通りにある横浜家系ラーメン店。1・2階で全41席の「油そば総本店」とのコラボ店舗。",
+    match: ["壱角家 サンシャイン通り店"],
+  },
+  {
     id: "tokyo-geigeki",
     name: "東京芸術劇場",
     shortName: "東京芸術劇場",
@@ -389,6 +456,28 @@ export const SPOTS: Spot[] = [
     description:
       "池袋駅西口から徒歩約7分のキャンパス。赤レンガの校舎とクリスマスのイルミネーションで知られ、一般向けのオープンデーやコンサートを開く。",
     match: ["立教大学"],
+  },
+  {
+    id: "ichikakuya-ikebukuro-nishiguchi",
+    name: "壱角家 池袋西口店",
+    shortName: "壱角家 池袋西口店",
+    topic: "ラーメン",
+    area: "west",
+    address: "東京都豊島区西池袋1-26-5 新光第2ビル 1F～4F",
+    description:
+      "池袋駅西口の横浜家系ラーメン店。24時間営業で、1〜3階に全69席の「油そば総本店」とのコラボ店舗。",
+    match: ["壱角家 池袋西口店"],
+  },
+  {
+    id: "kairikiya-ikebukuro-nishiguchi",
+    name: "京都北白川ラーメン魁力屋 池袋西口店",
+    shortName: "魁力屋 池袋西口店",
+    topic: "ラーメン",
+    area: "west",
+    address: "東京都豊島区西池袋1-34-4 共栄ビル1～3階",
+    description:
+      "京都北白川ラーメン魁力屋の池袋西口店。1〜3階の路面店で、深夜3時（27時）まで営業する。",
+    match: ["魁力屋 池袋西口店"],
   },
   {
     id: "tokiwaso",
