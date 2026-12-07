@@ -51,6 +51,26 @@ export const SPOTS: Spot[] = [
     ],
   },
   {
+    id: "sunshine-city-alpa",
+    name: "サンシャインシティ 専門店街アルパ",
+    shortName: "アルパ",
+    topic: "イベント・POP UP",
+    area: "sunshine",
+    address: "東京都豊島区東池袋3-1",
+    description:
+      "サンシャインシティの専門店街。地下1階の噴水広場をはじめ、館内の広場や通路でキャラクターイベント、POP UP、物産フェア、季節の催しが開かれる。",
+    match: [
+      "専門店街アルパ",
+      "アルパ1",
+      "アルパ2",
+      "アルパ3",
+      "アルパB",
+      "アルパ地下",
+      "アルパ、",
+      "アルパ（",
+    ],
+  },
+  {
     id: "sunshine-city-fountain-plaza",
     name: "サンシャインシティ 噴水広場",
     shortName: "噴水広場",
@@ -137,6 +157,37 @@ export const SPOTS: Spot[] = [
     match: ["サンシャインシティプリンスホテル", "IKEPRI"],
   },
   {
+    id: "sunshine-city-alta",
+    name: "サンシャインシティアルタ",
+    shortName: "サンシャインシティアルタ",
+    topic: "POP UP・イベント",
+    area: "sunshine",
+    description:
+      "サンシャインシティ内の商業ゾーン。1階のイベントスペースでゲーム・キャラクターのPOP UPなどが開かれる。",
+    match: ["サンシャインシティアルタ"],
+  },
+  {
+    id: "chiikawa-park",
+    name: "ちいかわパーク",
+    shortName: "ちいかわパーク",
+    topic: "イベント",
+    area: "sunshine",
+    description:
+      "サンシャインシティ アネックスにある「ちいかわ」の常設施設。季節ごとの限定イベントやグッズを展開している。",
+    match: ["ちいかわパーク"],
+  },
+  {
+    id: "ancient-orient-museum",
+    name: "古代オリエント博物館",
+    shortName: "古代オリエント博物館",
+    topic: "企画展",
+    area: "sunshine",
+    address: "東京都豊島区東池袋3-1-4 サンシャインシティ文化会館ビル7階",
+    description:
+      "サンシャインシティ文化会館ビル7階の博物館。西アジア・エジプトなど古代オリエントの考古資料を収蔵し、テーマを変えて企画展を開催している。",
+    match: ["古代オリエント博物館"],
+  },
+  {
     id: "tobu-ikebukuro",
     name: "東武百貨店 池袋本店",
     shortName: "東武百貨店",
@@ -213,6 +264,36 @@ export const SPOTS: Spot[] = [
     match: ["グランドスケープ池袋"],
   },
   {
+    id: "humax-cinemas-ikebukuro",
+    name: "池袋HUMAXシネマズ",
+    shortName: "HUMAXシネマズ",
+    topic: "上映・イベント",
+    area: "east",
+    description:
+      "池袋駅東口のシネマコンプレックス。新作のほか、特集上映や映画祭、舞台挨拶つきの上映を行う。",
+    match: ["HUMAXシネマズ"],
+  },
+  {
+    id: "gigo-ikebukuro",
+    name: "GiGO池袋",
+    shortName: "GiGO池袋",
+    topic: "コラボカフェ・イベント",
+    area: "east",
+    description:
+      "池袋駅東口のGiGO各店。GiGOコラボカフェではアニメ・ゲームのコラボメニューや描き下ろしグッズの企画が入れ替わりで開かれる。",
+    match: ["GiGO"],
+  },
+  {
+    id: "tower-records-cafe-ikebukuro",
+    name: "TOWER RECORDS CAFE 池袋店",
+    shortName: "タワレコカフェ池袋",
+    topic: "コラボカフェ",
+    area: "east",
+    description:
+      "タワーレコードが運営するカフェの池袋店。アーティストやアニメとのコラボメニューを期間限定で提供している。",
+    match: ["TOWER RECORDS CAFE 池袋"],
+  },
+  {
     id: "tokyo-geigeki",
     name: "東京芸術劇場",
     shortName: "東京芸術劇場",
@@ -255,6 +336,39 @@ export const SPOTS: Spot[] = [
     match: ["アニメ東京ステーション"],
   },
   {
+    id: "lumine-ikebukuro",
+    name: "ルミネ池袋",
+    shortName: "ルミネ池袋",
+    topic: "イベント・POP UP",
+    area: "west",
+    address: "東京都豊島区西池袋1-11-1",
+    description:
+      "池袋駅西口に直結する駅ビル。キャラクターとのタイアップ企画やスタンプラリー、POP UPを季節ごとに展開する。",
+    match: ["ルミネ池袋"],
+  },
+  {
+    id: "hotel-metropolitan-tokyo-ikebukuro",
+    name: "ホテルメトロポリタン 池袋",
+    shortName: "ホテルメトロポリタン",
+    topic: "コラボルーム・ブッフェ",
+    area: "west",
+    address: "東京都豊島区西池袋1-6-1",
+    description:
+      "池袋駅西口のホテル。キャラクターとのコンセプトルームや、季節のスイーツ・ブッフェ企画を行う。",
+    match: ["ホテルメトロポリタン"],
+  },
+  {
+    id: "rikkyo-university",
+    name: "立教大学 池袋キャンパス",
+    shortName: "立教大学",
+    topic: "イベント・公開講座",
+    area: "west",
+    address: "東京都豊島区西池袋3-34-1",
+    description:
+      "池袋駅西口から徒歩約7分のキャンパス。赤レンガの校舎とクリスマスのイルミネーションで知られ、一般向けのオープンデーやコンサートを開く。",
+    match: ["立教大学"],
+  },
+  {
     id: "tokiwaso",
     name: "トキワ荘マンガミュージアム・トキワ荘通り",
     shortName: "トキワ荘",
@@ -276,6 +390,17 @@ export const SPOTS: Spot[] = [
     match: ["目白庭園"],
   },
   {
+    id: "jiyu-gakuen-myonichikan",
+    name: "自由学園明日館",
+    shortName: "自由学園明日館",
+    topic: "イベント・公開",
+    area: "mejiro",
+    address: "東京都豊島区西池袋2-31-3",
+    description:
+      "フランク・ロイド・ライトが設計した重要文化財の校舎。見学のほか、コンサートや結婚式、季節の特別公開が行われる。",
+    match: ["明日館"],
+  },
+  {
     id: "kitte-museum",
     name: "切手の博物館",
     shortName: "切手の博物館",
@@ -295,6 +420,7 @@ const haystack = (a: Article) =>
   [a.event?.venue ?? "", a.title, ...a.tags].join("\n")
 
 export const spotMatches = (spot: Spot, article: Article) => {
+  if (article.tags.includes(spot.shortName)) return true
   const text = haystack(article)
   return spot.match.some((m) => text.includes(m))
 }

@@ -56,6 +56,9 @@ describe("spots", () => {
     expect(spotMatches(tobu, article("東武百貨店 池袋店 8階催事場"))).toBe(true)
     expect(spotMatches(tobu, article("会場", ["東武百貨店"]))).toBe(true)
     expect(spotMatches(tobu, article("西武池袋本店"))).toBe(false)
+    const alpa = SPOTS.find((s) => s.id === "sunshine-city-alpa")!
+    expect(spotMatches(alpa, article("会場", ["アルパ"]))).toBe(true)
+    expect(spotMatches(alpa, article("アルパカ牧場"))).toBe(false)
   })
 
   it("prefers the narrowest spot named in the venue", () => {
@@ -63,8 +66,13 @@ describe("spots", () => {
       getSpotForArticle(article("サンシャインシティ 展示ホールD"))?.id
     ).toBe("sunshine-city-exhibition-hall")
     expect(getSpotForArticle(article("サンシャインシティ アルパ1階"))?.id).toBe(
-      "sunshine-city"
+      "sunshine-city-alpa"
     )
+    expect(
+      getSpotForArticle(
+        article("サンシャインシティ ワールドインポートマートビル")
+      )?.id
+    ).toBe("sunshine-city")
     expect(
       getSpotForArticle(article("サンシャインシティ 噴水広場（アルパB1）"))?.id
     ).toBe("sunshine-city-fountain-plaza")
