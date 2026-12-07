@@ -65,6 +65,17 @@ describe("spots", () => {
     expect(getSpotForArticle(article("サンシャインシティ アルパ1階"))?.id).toBe(
       "sunshine-city"
     )
+    expect(
+      getSpotForArticle(article("サンシャインシティ 噴水広場（アルパB1）"))?.id
+    ).toBe("sunshine-city-fountain-plaza")
+    expect(
+      getSpotForArticle(
+        article("サンシャインシティ 展示ホールA・B・C・D、噴水広場")
+      )?.id
+    ).toBe("sunshine-city-exhibition-hall")
+    expect(
+      getSpotForArticle(article("ナンジャタウン（サンシャインシティ）"))?.id
+    ).toBe("namjatown")
   })
 
   it("maps exact tags to spot pages", () => {

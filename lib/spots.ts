@@ -51,6 +51,17 @@ export const SPOTS: Spot[] = [
     ],
   },
   {
+    id: "sunshine-city-fountain-plaza",
+    name: "サンシャインシティ 噴水広場",
+    shortName: "噴水広場",
+    topic: "イベント・リリースイベント",
+    area: "sunshine",
+    address: "東京都豊島区東池袋3-1 専門店街アルパ地下1階",
+    description:
+      "サンシャインシティ専門店街アルパ地下1階の吹き抜けステージ。アーティストのリリースイベントやサイン会、キャラクターのグリーティング、セレモニーなどが連日のように開かれる。",
+    match: ["噴水広場"],
+  },
+  {
     id: "sunshine-city-exhibition-hall",
     name: "サンシャインシティ 展示ホール",
     shortName: "展示ホール",
@@ -79,6 +90,51 @@ export const SPOTS: Spot[] = [
     description:
       "サンシャイン60の60階、海抜251mにある展望台。芝生エリアのある「公園」がテーマで、季節イベントやコラボ企画、初日の出の特別営業などを行う。",
     match: ["てんぼうパーク", "サンシャイン60展望台"],
+  },
+  {
+    id: "namjatown",
+    name: "ナンジャタウン",
+    shortName: "ナンジャタウン",
+    topic: "コラボ・イベント",
+    area: "sunshine",
+    address:
+      "東京都豊島区東池袋3-1-3 サンシャインシティ ワールドインポートマートビル2F",
+    description:
+      "サンシャインシティにあるバンダイナムコの屋内型テーマパーク。アニメ・ゲームとのコラボイベントやアトラクション、季節の企画を次々に開催している。",
+    match: ["ナンジャタウン"],
+  },
+  {
+    id: "planetarium-manten",
+    name: "コニカミノルタプラネタリウム満天",
+    shortName: "プラネタリウム満天",
+    topic: "上映・イベント",
+    area: "sunshine",
+    address:
+      "東京都豊島区東池袋3-1-3 サンシャインシティ ワールドインポートマートビル屋上",
+    description:
+      "サンシャインシティ ワールドインポートマートビル屋上のプラネタリウム。季節の新作プログラムやヒーリング作品、アーティストやアニメとのコラボ上映を行う。",
+    match: ["満天"],
+  },
+  {
+    id: "bandai-namco-cross-store-tokyo",
+    name: "バンダイナムコ Cross Store 東京",
+    shortName: "Cross Store 東京",
+    topic: "POP UP・イベント",
+    area: "sunshine",
+    description:
+      "サンシャインシティ ワールドインポートマートビル3階にあるバンダイナムコの大型ショップ。アニメ・ゲーム作品の体験型イベントやPOP UPを入れ替わりで開催している。",
+    match: ["Cross Store"],
+  },
+  {
+    id: "sunshine-city-prince-hotel",
+    name: "サンシャインシティプリンスホテル",
+    shortName: "プリンスホテル",
+    topic: "コラボ・スイーツビュッフェ",
+    area: "sunshine",
+    address: "東京都豊島区東池袋3-1-5",
+    description:
+      "サンシャインシティ内のホテル。レストランでのスイーツビュッフェや、アニメ・ゲームとのコラボルーム・コラボメニューを定期的に展開している。",
+    match: ["サンシャインシティプリンスホテル", "IKEPRI"],
   },
   {
     id: "tobu-ikebukuro",
@@ -112,6 +168,49 @@ export const SPOTS: Spot[] = [
     description:
       "池袋駅東口の池袋PARCO本館と別館P'PARCO。アニメ・キャラクターのPOP UP STOREやタイアップ企画が数多く開かれる。",
     match: ["池袋PARCO", "池袋パルコ", "P'PARCO"],
+  },
+  {
+    id: "animate-ikebukuro",
+    name: "アニメイト池袋本店",
+    shortName: "アニメイト池袋本店",
+    topic: "POP UP・フェア",
+    area: "east",
+    address: "東京都豊島区東池袋1-20-7",
+    description:
+      "乙女ロード近くにある世界最大級のアニメショップ。上階のイベントスペースでは作品ごとのPOP UPやフェア、描き下ろしグッズの販売が続く。",
+    match: ["アニメイト池袋本店"],
+  },
+  {
+    id: "junkudo-ikebukuro",
+    name: "ジュンク堂書店 池袋本店",
+    shortName: "ジュンク堂書店",
+    topic: "POP UP・フェア",
+    area: "east",
+    address: "東京都豊島区南池袋2-15-5",
+    description:
+      "池袋駅東口の大型書店。マンガ・アニメ・ゲーム作品のPOP UPやフェア、サイン会などを開催している。",
+    match: ["ジュンク堂書店 池袋本店", "ジュンク堂書店池袋本店"],
+  },
+  {
+    id: "pop-culture-style-ikebukuro",
+    name: "POP Culture Style IKEBUKURO",
+    shortName: "POP Culture Style",
+    topic: "POP UP",
+    area: "east",
+    address: "東京都豊島区東池袋1-14-1 池袋スクエア",
+    description:
+      "池袋駅東口の池袋スクエアにあるPOP UPスペース。アニメや展覧会と連動したPOP UP STOREが短期間で入れ替わる。",
+    match: ["POP Culture Style IKEBUKURO"],
+  },
+  {
+    id: "grandscape-ikebukuro",
+    name: "グランドスケープ池袋",
+    shortName: "グランドスケープ池袋",
+    topic: "コラボカフェ",
+    area: "east",
+    description:
+      "池袋駅東口の複合ビル。THEキャラCAFEやカプコンカフェが入り、アニメ・ゲームのコラボカフェが入れ替わりで開かれる。",
+    match: ["グランドスケープ池袋"],
   },
   {
     id: "tokyo-geigeki",
@@ -175,6 +274,17 @@ export const SPOTS: Spot[] = [
     description:
       "JR目白駅から徒歩5分の池泉回遊式の日本庭園。数寄屋造りの「赤鳥庵」での催しや、秋の紅葉ライトアップが人気。",
     match: ["目白庭園"],
+  },
+  {
+    id: "kitte-museum",
+    name: "切手の博物館",
+    shortName: "切手の博物館",
+    topic: "企画展",
+    area: "mejiro",
+    address: "東京都豊島区目白1-4-23",
+    description:
+      "JR目白駅から徒歩3分の切手専門の博物館。動物や乗り物などテーマ別の企画展を数か月ごとに入れ替え、ミュージアムショップでは切手グッズも扱う。",
+    match: ["切手の博物館"],
   },
 ]
 
