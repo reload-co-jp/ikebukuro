@@ -51,12 +51,24 @@ for (const { article, event } of targets) {
   console.log(
     `add   ${article.slug}: ${event.address} -> ${result.latitude},${result.longitude}`
   )
-  // 既存の整形を崩さないよう、該当記事の "address" 行の直後にテキストで挿入する
+  // 既存の整形を崩さないよう、該当記事の "address" 行の直後にテキストで挿入する。
+  // address がオブジェクトの最後のキー（末尾カンマなし）でも挿入できるようにする。
   const start = out.indexOf(`"slug": ${JSON.stringify(article.slug)}`)
-  const line = `"address": ${JSON.stringify(event.address)},\n`
-  const pos = out.indexOf(line, start)
+  const key = `"address": ${JSON.stringify(event.address)}`
   const next = out.indexOf('"slug": ', start + 1)
-  if (start < 0 || pos < 0 || (next >= 0 && pos > next)) {
+  const end = next >= 0 ? next : out.length
+  let pos = -1
+  let last = false
+  for (let i = out.indexOf(key, start); i >= 0 && i < end;) {
+    const after = out.slice(i + key.length, i + key.length + 2)
+    if (after === ",\n" || after.startsWith("\n")) {
+      pos = i
+      last = !after.startsWith(",")
+      break
+    }
+    i = out.indexOf(key, i + 1)
+  }
+  if (start < 0 || pos < 0) {
     console.warn(
       `warn  ${article.slug}: address 行が見つからないため手動で追加してください`
     )
@@ -64,10 +76,11 @@ for (const { article, event } of targets) {
   }
   const lineStart = out.lastIndexOf("\n", pos) + 1
   const indent = out.slice(lineStart, pos)
-  const insertAt = pos + line.length
+  const coords = `${indent}"latitude": ${result.latitude},\n${indent}"longitude": ${result.longitude}`
+  const insertAt = pos + key.length + (last ? 0 : 2)
   out =
     out.slice(0, insertAt) +
-    `${indent}"latitude": ${result.latitude},\n${indent}"longitude": ${result.longitude},\n` +
+    (last ? `,\n${coords}` : `${coords},\n`) +
     out.slice(insertAt)
   added++
 }
