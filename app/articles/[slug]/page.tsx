@@ -4,6 +4,7 @@ import { googleMapsUrl, PlaceMap } from "@/components/place-map"
 import { notFound } from "next/navigation"
 import { ArticleGrid, StatusBadge } from "@/components/article-card"
 import { Breadcrumb } from "@/components/breadcrumb"
+import { InArticleAd } from "@/components/in-article-ad"
 import { Markdown } from "@/components/markdown"
 import { Section } from "@/components/page-header"
 import { Thumb } from "@/components/thumb"
@@ -345,6 +346,8 @@ const Page = async ({ params }: Props) => {
         )}
 
         <Markdown source={article.content} />
+
+        <InArticleAd />
 
         <nav className="next-action" aria-labelledby="next-action-title">
           <p className="kicker">Next Action</p>
