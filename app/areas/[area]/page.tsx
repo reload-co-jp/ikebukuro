@@ -4,7 +4,13 @@ import { ArticleGrid } from "@/components/article-card"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { PageHeader } from "@/components/page-header"
 import { SpotChips } from "@/components/spot-chips"
-import { AREAS, getAreaIds, getArticlesByArea, isAreaId } from "@/lib/articles"
+import {
+  AREAS,
+  currentFirst,
+  getAreaIds,
+  getArticlesByArea,
+  isAreaId,
+} from "@/lib/articles"
 import { formatMonth, monthOf, todayJst } from "@/lib/date"
 import { pageMetadata } from "@/lib/seo"
 import { getSpotsByArea } from "@/lib/spots"
@@ -21,7 +27,7 @@ export const generateMetadata = async ({
   const { area } = await params
   if (!isAreaId(area)) return {}
   return pageMetadata({
-    title: `${AREAS[area].name}のイベント情報【${formatMonth(monthOf(todayJst()))}最新】`,
+    title: `${AREAS[area].name}エリアのイベント・新店情報【${formatMonth(monthOf(todayJst()))}最新】`,
     description: `${AREAS[area].description}開催中・開催予定のイベントや新店情報をまとめています。`,
     path: `/areas/${area}/`,
   })
@@ -40,7 +46,7 @@ const Page = async ({ params }: Props) => {
       />
       <PageHeader
         kicker="Area"
-        title={`${AREAS[area].name}のイベント情報【${formatMonth(monthOf(todayJst()))}最新】`}
+        title={`${AREAS[area].name}エリアのイベント・新店情報【${formatMonth(monthOf(todayJst()))}最新】`}
         lead={AREAS[area].description}
       />
       <SpotChips
@@ -48,7 +54,7 @@ const Page = async ({ params }: Props) => {
         label={`${AREAS[area].name}のスポット`}
       />
       <ArticleGrid
-        articles={getArticlesByArea(area)}
+        articles={currentFirst(getArticlesByArea(area), todayJst())}
         today={todayJst()}
         headingLevel={2}
       />

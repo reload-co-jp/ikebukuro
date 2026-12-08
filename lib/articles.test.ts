@@ -5,7 +5,10 @@ import {
   ARTICLE_REDIRECTS,
   AREAS,
   CATEGORIES,
+  currentFirst,
   getAllArticles,
+  getArticleBySlug,
+  getCurrentEventCountsByCategory,
   getEndingSoonEvents,
   getEventMonths,
   getEventsInMonth,
@@ -164,6 +167,55 @@ describe("getRelatedArticles", () => {
   it("excludes the article itself", () => {
     const [first] = getAllArticles()
     expect(slugs(getRelatedArticles(first))).not.toContain(first.slug)
+  })
+
+  it("ranks articles about the same work first", () => {
+    const article = getArticleBySlug(
+      "jujutsu-kaisen-phanpara-3rd-popup-animate-ikebukuro-2026"
+    )!
+    expect(slugs(getRelatedArticles(article, 2)).sort()).toEqual([
+      "jujutsu-kaisen-manhole-toshima-2026",
+      "jujutsu-kaisen-sunshine-city-prince-hotel-2026",
+    ])
+  })
+
+  it("ranks ended events below current ones when given today", () => {
+    const article = getArticleBySlug("gintama-world2-cross-store-tokyo-2026")!
+    const today = "2026-12-08"
+    const related = getRelatedArticles(article, 12, today)
+    const status = related.map((a) =>
+      a.event ? getEventStatus(a.event, today) : "none"
+    )
+    const firstEnded = status.indexOf("ended")
+    if (firstEnded >= 0)
+      expect(status.slice(0, firstEnded)).not.toContain("ended")
+  })
+})
+
+describe("currentFirst", () => {
+  it("puts current events, then non-events, then ended events", () => {
+    const today = "2026-12-08"
+    const rank = (a: ReturnType<typeof getAllArticles>[number]) =>
+      !a.event ? 1 : getEventStatus(a.event, today) === "ended" ? 2 : 0
+    const ranks = currentFirst(getAllArticles(), today).map(rank)
+    expect(ranks).toEqual([...ranks].sort((a, b) => a - b))
+    expect(ranks.length).toBe(getAllArticles().length)
+  })
+})
+
+describe("getCurrentEventCountsByCategory", () => {
+  it("counts only ongoing and upcoming events", () => {
+    const today = "2026-12-08"
+    const counts = getCurrentEventCountsByCategory(today)
+    expect(counts.map((c) => c.id)).toEqual(Object.keys(CATEGORIES))
+    const anime = counts.find((c) => c.id === "anime")!.count
+    const expected = getAllArticles().filter(
+      (a) =>
+        a.categories.includes("anime") &&
+        a.event &&
+        getEventStatus(a.event, today) !== "ended"
+    ).length
+    expect(anime).toBe(expected)
   })
 })
 

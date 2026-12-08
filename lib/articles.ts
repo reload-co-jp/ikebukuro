@@ -146,6 +146,12 @@ export type Article = {
   id: number
   slug: string
   title: string
+  /**
+   * Shorter title for the <title> element and search results, when the
+   * headline is too long to show in full there. Put the event name, venue
+   * and dates first. Used as-is, so include 「池袋」 yourself.
+   */
+  seoTitle?: string
   summary: string
   /** Markdown 本文。 */
   content: string
@@ -279,21 +285,92 @@ export const getArticlesByArea = (area: AreaId): Article[] =>
 export const getArticlesByCategory = (category: CategoryId): Article[] =>
   getAllArticles().filter((a) => a.categories.includes(category))
 
-/** Articles sharing area or categories with `article`, best match first. */
-export const getRelatedArticles = (article: Article, limit = 4): Article[] =>
-  getAllArticles()
+/**
+ * Tags used by only a few articles mostly name a work or a brand
+ * (「銀魂」「ブルーアーカイブ」), so sharing one is a strong sign two articles
+ * belong together. Common tags (「POP UP」「入場無料」) say little, and venue
+ * tags (「アニメイト池袋本店」) are left out: the article page lists events at
+ * the same venue separately.
+ */
+const RARE_TAG_MAX = 6
+
+const getWorkTags = (): Set<string> => {
+  const all = articlesData as Article[]
+  const counts = new Map<string, number>()
+  for (const a of all)
+    for (const t of a.tags) counts.set(t, (counts.get(t) ?? 0) + 1)
+  const venues = all.flatMap((a) => (a.event ? [a.event.venue] : []))
+  return new Set(
+    [...counts]
+      .filter(
+        ([t, n]) => n <= RARE_TAG_MAX && !venues.some((v) => v.includes(t))
+      )
+      .map(([t]) => t)
+  )
+}
+
+/**
+ * Articles related to `article`, best match first: a shared work tag counts
+ * most, then shared categories, then the same area.
+ * With `today`, events that have already ended rank below current ones so
+ * readers of an ended event are led to something they can still attend.
+ */
+export const getRelatedArticles = (
+  article: Article,
+  limit = 4,
+  today?: string
+): Article[] => {
+  const workTags = getWorkTags()
+  const rareTags = article.tags.filter((t) => workTags.has(t))
+  return getAllArticles()
     .filter((c) => c.slug !== article.slug)
-    .map((c) => ({
-      article: c,
-      score:
+    .map((c) => {
+      const base =
+        c.tags.filter((t) => rareTags.includes(t)).length * 5 +
         c.categories.filter((id) => article.categories.includes(id)).length *
           2 +
-        (c.area === article.area ? 1 : 0),
-    }))
-    .filter((c) => c.score > 0)
+        (c.area === article.area ? 1 : 0)
+      const ended =
+        today != null &&
+        c.event != null &&
+        getEventStatus(c.event, today) === "ended"
+      return { article: c, base, score: base - (ended ? 3 : 0) }
+    })
+    .filter((c) => c.base > 0)
     .sort((a, b) => b.score - a.score || byPublishedDesc(a.article, b.article))
     .slice(0, limit)
     .map((c) => c.article)
+}
+
+/**
+ * Reorders a list so it leads with what readers can still go to: events
+ * running or upcoming on `today`, then articles without an event (shops,
+ * guides), then ended events. Order within each group is kept.
+ */
+export const currentFirst = <T extends Article>(
+  articles: T[],
+  today: string
+): T[] => {
+  const rank = (a: Article) =>
+    !a.event ? 1 : getEventStatus(a.event, today) === "ended" ? 2 : 0
+  return articles
+    .map((a, i) => ({ a, i }))
+    .sort((x, y) => rank(x.a) - rank(y.a) || x.i - y.i)
+    .map((x) => x.a)
+}
+
+/** Ongoing and upcoming events per category (an event counts in each of its categories). */
+export const getCurrentEventCountsByCategory = (
+  today: string
+): { id: CategoryId; count: number }[] => {
+  const current = getEventArticles().filter(
+    (a) => getEventStatus(a.event, today) !== "ended"
+  )
+  return (Object.keys(CATEGORIES) as CategoryId[]).map((id) => ({
+    id,
+    count: current.filter((a) => a.categories.includes(id)).length,
+  }))
+}
 
 export const getAreaIds = (): AreaId[] => Object.keys(AREAS) as AreaId[]
 

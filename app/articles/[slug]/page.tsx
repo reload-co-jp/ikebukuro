@@ -66,7 +66,7 @@ export const generateMetadata = async ({
   }
   const url = `/articles/${article.slug}/`
   return {
-    title: `【池袋】${article.title}`,
+    title: article.seoTitle ?? `【池袋】${article.title}`,
     description: article.summary,
     keywords: [
       "池袋",
@@ -405,7 +405,7 @@ const Page = async ({ params }: Props) => {
   const trail = spot ? getSpotTrail(spot) : []
   const sameSpot = getSameSpotEvents(article, today, 6)
   const sameSpotSlugs = new Set(sameSpot.map((a) => a.slug))
-  const related = getRelatedArticles(article, 12)
+  const related = getRelatedArticles(article, 12, today)
     .filter((a) => !sameSpotSlugs.has(a.slug))
     .slice(0, 6)
   const ended = e != null && getEventStatus(e, today) === "ended"
