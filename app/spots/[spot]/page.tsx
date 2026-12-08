@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArticleGrid } from "@/components/article-card"
+import { EventTimeline } from "@/components/event-timeline"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { PageHeader, Section } from "@/components/page-header"
 import { googleMapsUrl, PlaceMap } from "@/components/place-map"
@@ -10,6 +11,7 @@ import {
   CATEGORIES,
   getOngoingEvents,
   getUpcomingEvents,
+  isEventArticle,
   type CategoryId,
 } from "@/lib/articles"
 import { formatMonth, monthOf, todayJst } from "@/lib/date"
@@ -68,6 +70,15 @@ const Page = async ({ params }: Props) => {
   const current = getSpotCurrentEvents(spot, today)
   const currentSlugs = new Set(current.map((a) => a.slug))
   const others = getSpotArticles(spot).filter((a) => !currentSlugs.has(a.slug))
+  // Past events read best as a compact record of what was held here (e.g.
+  // which 物産展 come round each year); other articles keep their cards.
+  const pastEvents = others
+    .filter(isEventArticle)
+    .sort(
+      (a, b) =>
+        b.event.startDate.localeCompare(a.event.startDate) || b.id - a.id
+    )
+  const otherNews = others.filter((a) => !isEventArticle(a))
   const parent = getParentSpot(spot)
   const children = getChildSpots(spot)
   const family = new Set([spot.id, parent?.id, ...children.map((s) => s.id)])
@@ -311,17 +322,31 @@ const Page = async ({ params }: Props) => {
           />
         </Section>
       )}
-      {others.length > 0 && (
+      {shop && others.length > 0 && (
         <Section
           id="spot-archive"
           kicker="Archive"
-          title={
-            shop
-              ? `${spot.shortName}の掲載記事`
-              : `${spot.shortName}の過去のイベント・ニュース`
-          }
+          title={`${spot.shortName}の掲載記事`}
         >
           <ArticleGrid articles={others} today={today} headingLevel={3} />
+        </Section>
+      )}
+      {!shop && pastEvents.length > 0 && (
+        <Section
+          id="spot-archive"
+          kicker="Archive"
+          title={`${spot.shortName}で過去に開催された${spot.topic}`}
+        >
+          <EventTimeline events={pastEvents} today={today} />
+        </Section>
+      )}
+      {!shop && otherNews.length > 0 && (
+        <Section
+          id="spot-news"
+          kicker="News"
+          title={`${spot.shortName}の店舗・ニュース`}
+        >
+          <ArticleGrid articles={otherNews} today={today} headingLevel={3} />
         </Section>
       )}
       {areaEvents.length > 0 && (
