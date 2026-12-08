@@ -11,7 +11,7 @@ import {
   getCategoryIds,
   isCategoryId,
 } from "@/lib/articles"
-import { getEventStatus, isEventArticle } from "@/lib/articles"
+import { currentFirst, getEventStatus, isEventArticle } from "@/lib/articles"
 import { formatMonth, monthOf, todayJst } from "@/lib/date"
 import { pageMetadata } from "@/lib/seo"
 import { getGourmetGenres } from "@/lib/gourmet"
@@ -89,7 +89,7 @@ const Page = async ({ params }: Props) => {
         suffix=""
       />
       <ArticleGrid
-        articles={getArticlesByCategory(category)}
+        articles={currentFirst(getArticlesByCategory(category), today)}
         today={today}
         headingLevel={2}
       />

@@ -1,11 +1,11 @@
 import { Breadcrumb } from "@/components/breadcrumb"
 import { PageHeader } from "@/components/page-header"
-import { siteDescription, siteName } from "@/lib/site"
+import { siteName } from "@/lib/site"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
   title: "このサイトについて",
-  description: siteDescription,
+  description: `${siteName}の編集方針と運営会社について。池袋のイベント情報は主催者の公式サイトやプレスリリースなど一次情報を確認して掲載し、一覧は毎日更新しています。`,
   path: "/about/",
 })
 

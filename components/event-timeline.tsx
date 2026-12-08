@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { AREAS, type EventArticle } from "@/lib/articles"
+import { AREAS, CATEGORIES, type EventArticle } from "@/lib/articles"
 import { daysBetween, formatPeriod } from "@/lib/date"
 import { StatusBadge } from "./article-card"
 
@@ -41,7 +41,8 @@ export const EventTimeline = ({
                 </span>
                 <span className="timeline__name">{a.event.name}</span>
                 <span className="timeline__venue">
-                  {AREAS[a.area].name}｜{a.event.venue}
+                  {AREAS[a.area].name}｜{a.event.venue}｜
+                  {CATEGORIES[a.categories[0]].name}
                 </span>
               </span>
             </Link>

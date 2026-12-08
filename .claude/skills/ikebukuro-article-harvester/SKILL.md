@@ -93,6 +93,7 @@ Follow the schema in `README.md` (「記事の追加」) and `lib/articles.ts`:
 - `id`: `pnpm harvest next-id` (increment for each new article in the batch).
 - `slug`: lowercase ASCII, digits and hyphens; descriptive English/romaji, usually ending with the year (e.g. `kagawa-fair-sunshine-city-2026`).
 - `title`: formal Japanese headline naming the event, venue and the key hook.
+- `seoTitle`: short title for search results (the `<title>` element; the headline `title` stays the H1). Lead with the event name, then the venue with 「池袋」 and the dates as `M/D〜M/D` (add the year when it differs from the current one), then `｜` and one or two hooks taken from `title`/`summary` (e.g. 入場無料, 限定グッズ, 事前抽選). Aim for about 40 characters; never state anything the sources do not. Set it on every event article; omit it only when `title` already reads that way.
 - `summary`: 1–2 sentences with dates and venue (used as the description).
 - `content`: Markdown with `## 概要`, `## 内容`, `## 開催情報` (bulleted **イベント名** / **会期** / **会場** / **料金** etc.), `## こんな人におすすめ`. Write only facts the sources state.
 - `publishedAt`: today (JST, `YYYY-MM-DD`). The array must stay sorted newest first — insert new articles at the top.

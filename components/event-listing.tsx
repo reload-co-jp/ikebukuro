@@ -1,5 +1,8 @@
 import Link from "next/link"
+import type { ReactNode } from "react"
 import type { EventArticle } from "@/lib/articles"
+import { jsonLdScript } from "@/lib/json-ld"
+import { eventItemListJsonLd } from "@/lib/seo"
 import { getSpots, spotMatches } from "@/lib/spots"
 import { ArticleGrid } from "./article-card"
 import { Breadcrumb } from "./breadcrumb"
@@ -16,6 +19,8 @@ export const EventListing = ({
   events,
   today,
   empty,
+  children,
+  listTitle,
 }: {
   href: string
   kicker: string
@@ -24,8 +29,22 @@ export const EventListing = ({
   events: EventArticle[]
   today: string
   empty: string
+  /** Shown between the filters and the full list, e.g. highlights. */
+  children?: ReactNode
+  /** Heading above the full list; card titles then drop to h3. */
+  listTitle?: string
 }) => (
   <>
+    {events.length > 0 && (
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(
+            eventItemListJsonLd({ name: title, path: href, events })
+          ),
+        }}
+      />
+    )}
     <Breadcrumb
       items={[
         { name: "イベント", href: "/events/" },
@@ -53,11 +72,17 @@ export const EventListing = ({
       spots={getSpots().filter((s) => events.some((e) => spotMatches(s, e)))}
       label="会場から探す"
     />
+    {children}
+    {listTitle && (
+      <h2 className="section__title" style={{ margin: "1.5rem 0 1rem" }}>
+        {listTitle}
+      </h2>
+    )}
     <ArticleGrid
       articles={events}
       today={today}
       empty={empty}
-      headingLevel={2}
+      headingLevel={listTitle ? 3 : 2}
     />
   </>
 )
