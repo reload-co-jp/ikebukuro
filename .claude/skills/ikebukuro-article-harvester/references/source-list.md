@@ -6,8 +6,8 @@ Sources for recurring Ikebukuro article harvesting. Everything under "Script sou
 
 ### Local media (high hit rate)
 
-- 池袋タイムズ — `ikebukuro_times`, `ikebukuro_times_event`
-  - https://ikebukuro-times.com/ , https://ikebukuro-times.com/archives/category/event
+- 池袋タイムズ — `ikebukuro_times`
+  - https://ikebukuro-times.com/ (the `/archives/category/event` list was dropped: it returns 403 and repeated the home page's articles)
   - Local events, department-store fairs, openings/closures. Often links to the official page — use that as the primary source. Monthly/weekly roundup posts (`event2026xx.html`) are a good list of further candidates.
 - 池袋パーク — `ikebukuropark`
   - https://www.ikebukuropark.info/
@@ -21,9 +21,18 @@ Sources for recurring Ikebukuro article harvesting. Everything under "Script sou
 - サンシャインシティ イベント — `sunshinecity`
   - https://sunshinecity.jp/event/
   - Exhibition halls, 噴水広場, 展望台 (てんぼうパーク). Shop/restaurant news is filtered out (mostly product promos).
-- 池袋PARCO お知らせ — `parco`
-  - https://ikebukuro.parco.jp/pnews/
-  - Mostly facility notices; P'PARCO pop-ups usually surface via collabocafe instead.
+- 池袋PARCO — `parco_pr` (PR TIMES RSS of 株式会社パルコ)
+  - https://prtimes.jp/companyrdf.php?company_id=3639
+  - Official PARCO press releases; only items mentioning 池袋 are kept. Use the release as the primary source for 池袋PARCO / PARCO FACTORY / P'PARCO events. ikebukuro.parco.jp itself (and all of parco.jp) returns 503 from this environment, so it was dropped. Smaller P'PARCO pop-ups still surface via collabocafe — confirm them on the organizer's page.
+- 東武百貨店 池袋本店 — `tobu_press` (財経新聞の東武百貨店プレスリリース一覧)
+  - https://www.zaikei.co.jp/press/company/48667/p1.html
+  - Official 東武百貨店 releases (@Press reposts) for 8階催事場の催事 and other fairs. Cite the atpress.ne.jp original linked from the release page first, then the zaikei page. tobu-dept.jp never connects from this environment, so it is no longer used.
+- 豊島区 イベントカレンダー — `toshima_city`
+  - https://www.city.toshima.lg.jp/cgi-bin/event_cal/calendar.cgi?type=2 (current month)
+  - Official ward events (目白庭園, 区の祭り・講座, 施設の企画展). Noisy: classes and lectures are low value. Also the official source for ward-run events that local media report.
+- IKE・SUNPARK — `ikesunpark`
+  - https://ikesunpark.jp/news_category/event/
+  - Park events (workshops, concerts). Mostly small; keep the notable ones.
 - エソラ池袋 — `esola`
   - https://www.metropro-sc.jp/esola-ikebukuro/
 - アニメ東京ステーション — `animetokyo`
@@ -56,15 +65,13 @@ Sources for recurring Ikebukuro article harvesting. Everything under "Script sou
 
 ## WebSearch sources (not fetchable by the script)
 
-- 東武百貨店 池袋店 催事 — https://www.tobu-dept.jp/ikebukuro/event/ (connection reset). Search `東武百貨店 池袋 催事 <月>` or use 池袋タイムズ coverage.
 - 西武池袋本店 — https://www.sogo-seibu.jp/ikebukuro/ (Wix, JS-rendered). Search `西武池袋本店 催事` / `西武池袋 イベント`.
-- Hareza池袋 / 東京建物 Brillia HALL / としまえんパーク — https://hareza-ikebukuro.com/ (403). Search `Hareza池袋 イベント`.
-- 豊島区 イベント — https://www.city.toshima.lg.jp/ (connection reset). Search `site:city.toshima.lg.jp イベント`.
+- Hareza池袋 / 東京建物 Brillia HALL / 中池袋公園 — hareza-ikebukuro.com (403) and brillia-hall.jp (no connection) can't be fetched. Use the `toshima_city` calendar, which links Hareza events, or search `Hareza池袋 イベント`. Confirm on the organizer's page or press release.
 - サンシャイン水族館 — https://sunshinecity.jp/aquarium/event_performance/event/ (JS-rendered).
 - アニメイト池袋本店 — https://www.animate.co.jp/shop/ikebukuro/ (schedule page is JS-rendered).
 - 池袋西口公園 GLOBAL RING THEATRE — https://globalring-music.com/ (single landing page, no event list). Search `GLOBAL RING THEATRE 池袋 <月>` / `池袋西口公園 イベント`.
 - IWGPグルメ等の単発イベント公式サイト — e.g. https://iwgp-gourmet.com/ . One-event sites with no listing; search `池袋 グルメフェス <年>` / `池袋西口公園 フェス` and confirm on the event's own site.
-- トキワ荘マンガミュージアム — https://www.mangamuseum.toshima.tokyo.jp/ (blocked from this environment).
+- トキワ荘マンガミュージアム — mangamuseum.toshima.tokyo.jp never connects. Its exhibitions surface via 池袋経済新聞 and the `toshima_city` calendar; confirm on the ward's page.
 - X.com — search `池袋 イベント`, `池袋 コラボカフェ`, `池袋 POP UP`, `池袋 オープン`, `乙女ロード`, `サンシャインシティ 開催`. Official accounts only; confirm on official pages.
 
 ## Quick Search Patterns

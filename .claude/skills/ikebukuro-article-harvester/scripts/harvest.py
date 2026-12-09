@@ -211,7 +211,8 @@ def extract(url, href_filter, base=""):
 # Notes from probing (2026-11):
 #   - ikebukuro-times.com: article URLs are /archives/<slug>.html; category and
 #     paging links share the /archives/ prefix, so the filter requires ".html".
-#     The home page and /archives/category/event are both scanned.
+#     Only the home page is scanned: /archives/category/event returns 403 to
+#     this environment (2026-12) and listed the same articles anyway.
 #   - ikebukuropark.info: article URLs are one-segment /<slug>/; exclude
 #     *-archive/, ad*/, wp-* and other utility pages.
 #   - sunshinecity.jp/event/ links to event, observatory, shop-news and
@@ -224,17 +225,26 @@ def extract(url, href_filter, base=""):
 #     multi-venue tours. Confirm the Ikebukuro venue in the detail page.
 #   - enjoytokyo area1303 = 池袋 (area1302 is 渋谷, area1305 is 築地).
 #   - walkerplus ar0313116/toshima/ = 豊島区 list (whole ward is in scope).
-#   - tobu-dept.jp and city.toshima.lg.jp reset the connection from this
-#     environment; hareza-ikebukuro.com returns 403. Use WebSearch for them.
+#   - Dropped (2026-12) because every fetch failed from this environment:
+#     ikebukuro.parco.jp (and all of parco.jp) returns 503;
+#     ikebukuro-times.com/archives/category/event returns 403; tobu-dept.jp,
+#     brillia-hall.jp and mangamuseum.toshima.tokyo.jp never connect;
+#     hareza-ikebukuro.com returns 403.
+#   - Replacements:
+#     parco_pr: PR TIMES RSS of 株式会社パルコ (company_id=3639). Covers every
+#       PARCO, so only items mentioning 池袋 are kept. These are official
+#       press releases, so they also serve as the primary source.
+#     tobu_press: zaikei.co.jp list of 株式会社東武百貨店 releases (@Press
+#       reposts; the release page links the atpress.ne.jp original). Official
+#       press releases for the 池袋本店 催事.
+#     toshima_city: 豊島区 event calendar list view (calendar.cgi?type=2,
+#       current month). Noisy (lectures, classes) but official for ward events
+#       and links Hareza/中池袋公園 and 池袋西口公園 listings.
+#     ikesunpark: IKE・SUNPARK event news.
 
 SOURCES = {
     "ikebukuro_times": dict(
         url="https://ikebukuro-times.com/",
-        href_filter=lambda h: bool(re.search(r"ikebukuro-times\.com/archives/[^/]+\.html$", h or "")),
-        base="",
-    ),
-    "ikebukuro_times_event": dict(
-        url="https://ikebukuro-times.com/archives/category/event",
         href_filter=lambda h: bool(re.search(r"ikebukuro-times\.com/archives/[^/]+\.html$", h or "")),
         base="",
     ),
@@ -250,10 +260,15 @@ SOURCES = {
         and "/shop_news/" not in h and "/restaurant_news/" not in h,
         base="",
     ),
-    "parco": dict(
-        url="https://ikebukuro.parco.jp/pnews/",
-        href_filter=lambda h: "/pnews/detail/?id=" in (h or ""),
-        base="https://ikebukuro.parco.jp",
+    "tobu_press": dict(
+        url="https://www.zaikei.co.jp/press/company/48667/p1.html",
+        href_filter=lambda h: bool(re.match(r"^/releases/\d+/$", h or "")),
+        base="https://www.zaikei.co.jp",
+    ),
+    "toshima_city": dict(
+        url="https://www.city.toshima.lg.jp/cgi-bin/event_cal/calendar.cgi?type=2",
+        href_filter=lambda h: bool(re.match(r"^/\d{3}/.*\d{10}\.html$", h or "")),
+        base="https://www.city.toshima.lg.jp",
     ),
     "esola": dict(
         url="https://www.metropro-sc.jp/esola-ikebukuro/",
@@ -296,7 +311,9 @@ SOURCES = {
 GNEWS_URL = "https://news.google.com/rss/search?q=%E6%B1%A0%E8%A2%8B&hl=ja&gl=JP&ceid=JP:ja"
 CEEK_URL = "https://news.ceek.jp/search.cgi?q=%E6%B1%A0%E8%A2%8B&summary=1"
 GEIGEKI_URL = "https://www.geigeki.jp/performance/"
-EXTRA_SOURCES = ["walkerplus", "geigeki", "gnews", "ceek"]
+PARCO_PR_URL = "https://prtimes.jp/companyrdf.php?company_id=3639"
+IKESUNPARK_URL = "https://ikesunpark.jp/news_category/event/"
+EXTRA_SOURCES = ["walkerplus", "geigeki", "parco_pr", "ikesunpark", "gnews", "ceek"]
 
 # Area words for the Ikebukuro site (豊島区). Used to warn on detail pages that
 # never mention the area (multi-city tours on collabocafe/prtimes/gnews).
@@ -490,6 +507,32 @@ def source_rows(name):
             pub = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S)
             pub = pub.group(1)[:16] if pub else ""
             rows.append((pub, title, link))
+        return rows
+    if name == "parco_pr":
+        text = fetch(PARCO_PR_URL)
+        rows = []
+        for it in re.findall(r"<item[ >].*?</item>", text, re.S):
+            t = re.search(r"<title>(.*?)</title>", it, re.S)
+            link = re.search(r"<link>(.*?)</link>", it, re.S)
+            desc = re.search(r"<description>(.*?)</description>", it, re.S)
+            if not (t and link):
+                continue
+            title = dec(t.group(1))
+            if "池袋" not in title + (desc.group(1) if desc else ""):
+                continue
+            date = re.search(r"<dc:date>(.*?)</dc:date>", it)
+            rows.append((date.group(1)[:10] if date else None, title, link.group(1).strip()))
+        return rows
+    if name == "ikesunpark":
+        # Cards put the title in <div class="excerpttext">, not in the link.
+        text = fetch(IKESUNPARK_URL)
+        rows = []
+        for art in re.findall(r"<article[^>]*>(.*?)</article>", text, re.S):
+            href = re.search(r'href="(https://ikesunpark\.jp/news/[^"]+)"', art)
+            title = re.search(r'class="excerpttext">(.*?)</div>', art, re.S)
+            date = re.search(r'class="date">\s*([\d.]+)', art)
+            if href and title:
+                rows.append((date.group(1) if date else None, dec(re.sub(r"<[^>]+>", "", title.group(1)).strip()), href.group(1)))
         return rows
     if name == "ceek":
         items = extract(

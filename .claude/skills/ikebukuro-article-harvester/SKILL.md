@@ -28,7 +28,7 @@ Use when asked "池袋の記事を追加", "新しい記事を拾って", "イ�
    - `needs_resolve` — Google News redirect; resolve the real article URL (WebSearch the exact title), then `pnpm harvest dedup`.
    - `errors` — sources that failed to fetch; rerun once, then fall back to WebSearch.
      Read the queue with a small script (e.g. `python3 -c` printing status/source/title/url) rather than the raw JSON — it is large.
-3. Run the WebSearch sweep for sources the script cannot fetch (東武百貨店, Hareza池袋, 豊島区, サンシャイン水族館, X.com — see source list).
+3. Run the WebSearch sweep for sources the script cannot fetch (西武池袋本店, Hareza池袋, サンシャイン水族館, X.com — see source list). 東武百貨店, 池袋PARCO and 豊島区 are now script sources (`tobu_press`, `parco_pr`, `toshima_city`); their official sites are unreachable from this environment, so confirm 東武 and PARCO events from those official press releases.
 4. Triage. A `detail.warning` ("never mentions 池袋/豊島区") means the page is out of scope — drop or log it. The warning is weak, though: collabocafe pages mention 池袋 in their sidebar tags, so for tour-style pop-ups (collabocafe, prtimes, gnews) always confirm the Ikebukuro venue in `ogdesc`/`facts`.
 5. Dedupe every remaining candidate in one batch: `pnpm harvest dedup "<keyword>|<url>" ... > tmp/dedup.txt 2>&1`, then read the file.
 6. Confirm facts for each candidate from the primary/official page (date, venue, price, hours, reservation). Delegate batched page fetches to the `web-scraper` agent when there are many URLs; keep editorial decisions here.
