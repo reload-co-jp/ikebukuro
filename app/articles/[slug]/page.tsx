@@ -598,7 +598,11 @@ const Page = async ({ params }: Props) => {
           <ShopList shops={article.shops} />
         )}
 
-        <Markdown source={article.content} transform={linkSpotMentions} />
+        <Markdown
+          source={article.content}
+          transform={linkSpotMentions}
+          insert={<InArticleAd />}
+        />
 
         <InArticleAd />
 
