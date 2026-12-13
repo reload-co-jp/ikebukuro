@@ -145,7 +145,20 @@ const buildJsonLd = (article: Article, spot: Spot | undefined) => {
     url,
     inLanguage: "ja",
     keywords: article.tags.join(","),
-    image: absoluteUrl(article.image?.src ?? defaultOgImage.url),
+    image: article.image
+      ? {
+          "@type": "ImageObject",
+          url: absoluteUrl(article.image.src),
+          width: article.image.width,
+          height: article.image.height,
+        }
+      : {
+          "@type": "ImageObject",
+          url: absoluteUrl(defaultOgImage.url),
+          width: defaultOgImage.width,
+          height: defaultOgImage.height,
+        },
+    isAccessibleForFree: true,
     articleSection: CATEGORIES[article.categories[0]].name,
     author: {
       "@type": "Organization",
@@ -488,6 +501,10 @@ const Page = async ({ params }: Props) => {
               </time>
             </>
           )}
+          {" ／ "}
+          <span className="article__byline">
+            文：<Link href="/about/">{siteName}編集部</Link>
+          </span>
         </p>
         <Thumb article={article} large />
         {article.image && (
