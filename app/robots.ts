@@ -5,7 +5,7 @@ export const dynamic = "force-static"
 
 const robots = (): MetadataRoute.Robots => ({
   rules: [{ userAgent: "*", allow: "/" }],
-  sitemap: absoluteUrl("/sitemap.xml"),
+  sitemap: [absoluteUrl("/sitemap.xml"), absoluteUrl("/news-sitemap.xml")],
   host: siteUrl,
 })
 

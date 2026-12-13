@@ -20,7 +20,9 @@ export const metadata: Metadata = {
   },
   description: siteDescription,
   alternates: {
-    types: { "application/rss+xml": "/rss.xml" },
+    types: {
+      "application/rss+xml": [{ url: "/rss.xml", title: siteName }],
+    },
   },
   openGraph: {
     siteName,
@@ -35,7 +37,17 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-snippet": -1 },
+    // Google Discover shows large card images only with max-image-preview:large.
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
 }
 
@@ -60,7 +72,17 @@ const siteJsonLd = [
     "@type": "Organization",
     "@id": absoluteUrl("/#organization"),
     name: siteName,
+    alternateName: siteNameEn,
     url: absoluteUrl("/"),
+    description: siteDescription,
+    publishingPrinciples: absoluteUrl("/about/#editorial-policy"),
+    correctionsPolicy: absoluteUrl("/about/#corrections"),
+    ethicsPolicy: absoluteUrl("/about/#editorial-policy"),
+    parentOrganization: {
+      "@type": "Organization",
+      name: "株式会社リロード",
+      url: "https://reload.co.jp",
+    },
     logo: {
       "@type": "ImageObject",
       url: absoluteUrl(logoPath),
