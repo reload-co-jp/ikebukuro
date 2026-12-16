@@ -383,6 +383,77 @@ export const SPOTS: Spot[] = [
     match: ["壱角家 サンシャイン通り店"],
   },
   {
+    id: "mikuni-koji",
+    name: "美久仁小路",
+    shortName: "美久仁小路",
+    topic: "飲み屋横丁",
+    area: "east",
+    address: "東京都豊島区東池袋1-23",
+    description:
+      "池袋駅東口から徒歩6分ほど、サンシャイン60通りの裏手にある飲み屋横丁。駅前の闇市が区画整理で撤去された際に移ってきた店が形づくった路地で、居酒屋や小料理店、バー、スナックが軒を連ねる。",
+    match: ["美久仁小路"],
+  },
+  {
+    id: "zubora-mikuni-koji",
+    parent: "mikuni-koji",
+    name: "ずぼら",
+    shortName: "ずぼら",
+    topic: "居酒屋",
+    area: "east",
+    address: "東京都豊島区東池袋1-23-11 小野ビル1F",
+    description:
+      "美久仁小路の最古参とされる居酒屋・食堂。昼は定食、夜は海鮮などの酒肴で飲める。",
+    match: ["ずぼら"],
+  },
+  {
+    id: "fukuro-mikuni-koji",
+    parent: "mikuni-koji",
+    name: "大衆酒場 ふくろ 美久仁小路店",
+    shortName: "ふくろ 美久仁小路店",
+    topic: "大衆酒場",
+    area: "east",
+    address: "東京都豊島区東池袋1-23-12",
+    description:
+      "池袋の大衆酒場「ふくろ」の美久仁小路店。1階のコの字カウンターのほか座敷と2階席があり、鉄鍋で出す肉豆腐などで飲める。",
+    match: ["ふくろ 美久仁小路店"],
+  },
+  {
+    id: "ebi-to-baniku-to-nihonshu-mikuni-koji",
+    parent: "mikuni-koji",
+    name: "えびと馬肉と日本酒 池袋美久仁小路店",
+    shortName: "えびと馬肉と日本酒",
+    topic: "居酒屋",
+    area: "east",
+    address: "東京都豊島区東池袋1-23-11",
+    description:
+      "海老料理と馬肉、日本酒を看板にした居酒屋。深夜まで営業し、全席喫煙可。",
+    match: ["えびと馬肉と日本酒"],
+  },
+  {
+    id: "kanpo-wagyu-kaki-goya-mikuni-koji",
+    parent: "mikuni-koji",
+    name: "漢方和牛とかき小屋 池袋美久仁小路店",
+    shortName: "漢方和牛とかき小屋",
+    topic: "牡蠣・日本酒",
+    area: "east",
+    address: "東京都豊島区東池袋1-23-11",
+    description:
+      "牡蠣と仙台牛の漢方和牛、30種類近い日本酒をそろえる立ち飲みスタイルの牡蠣小屋。",
+    match: ["漢方和牛とかき小屋 池袋美久仁小路店"],
+  },
+  {
+    id: "kusano-mikuni-koji",
+    parent: "mikuni-koji",
+    name: "和酒蕎宴 くさの",
+    shortName: "くさの",
+    topic: "日本酒・蕎麦",
+    area: "east",
+    address: "東京都豊島区東池袋1-23-11",
+    description:
+      "カウンターの小さな酒場で、日本酒と手打ち蕎麦、セルフで取るおでんが名物。2階に座敷がある。",
+    match: ["和酒蕎宴 くさの"],
+  },
+  {
     id: "tokyo-geigeki",
     name: "東京芸術劇場",
     shortName: "東京芸術劇場",
@@ -826,9 +897,16 @@ const shopsOf = (a: Article): ArticleShop[] => [
 export const getSpotFacts = (spot: Spot): SpotFacts => {
   const named = (name: string) => spot.match.some((m) => name.includes(m))
   const articles = getSpotArticles(spot)
-  const shop = articles.flatMap(shopsOf).find((s) => named(s.name))
+  const shops = articles.flatMap(shopsOf).filter((s) => named(s.name))
+  // A shop that a narrower spot names (「ふくろ 美久仁小路店」 under
+  // 美久仁小路) is that spot's shop, not this one's: its hours are not the
+  // spot's. Its coordinates still place the spot on the map.
+  const shop = shops.find((s) => (getSpotForShop(s)?.id ?? spot.id) === spot.id)
   if (shop?.latitude != null && shop.longitude != null)
     return { shop, latitude: shop.latitude, longitude: shop.longitude }
+  const located = shops.find((s) => s.latitude != null && s.longitude != null)
+  if (located && !shop)
+    return { latitude: located.latitude, longitude: located.longitude }
   const event = articles
     .map((a) => a.event)
     .find((e) => e?.latitude != null && named(e.venue))

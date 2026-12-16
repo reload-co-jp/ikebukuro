@@ -233,6 +233,16 @@ describe("spot facts", () => {
     expect(facts.latitude).toBeGreaterThan(35.7)
   })
 
+  it("leave a narrower spot's shop to that spot, keeping its location", () => {
+    const alley = getSpots().find((s) => s.id === "mikuni-koji")
+    expect(alley).toBeDefined()
+    const facts = getSpotFacts(alley!)
+    expect(facts.shop).toBeUndefined()
+    expect(facts.latitude).toBeGreaterThan(35.7)
+    const shop = getSpots().find((s) => s.id === "fukuro-mikuni-koji")
+    expect(getSpotFacts(shop!).shop?.name).toBe("大衆酒場 ふくろ 美久仁小路店")
+  })
+
   it("every published spot has at least one article", () => {
     for (const s of getSpots())
       expect(getSpotArticles(s).length).toBeGreaterThan(0)
