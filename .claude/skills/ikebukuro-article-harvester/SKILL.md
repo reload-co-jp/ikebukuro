@@ -55,6 +55,7 @@ Include:
 
 - Events, fairs, pop-ups, collaboration cafes, exhibitions, live/stage events, festivals, workshops, seasonal illuminations, gourmet fairs (incl. 百貨店の催事).
 - Non-event happenings with clear reader value: notable store openings/reopenings/closures, facility renewals, area changes, public notices affecting visitors.
+- Restaurant, cafe, bakery and other food-shop openings in 豊島区 (new shops, pre-openings, limited-time shops, openings announced with a date). Write each as a shop article (`shop`). Use the official store page or press release when one exists; otherwise a reliable local report (池袋経済新聞, 池袋タイムズ) is enough for the opening date, address and hours. Do not hold these as `low_value`. Visit reports of long-running shops (「〜に行ってきた」 with no opening) are still out of scope.
 - Places in 豊島区: 池袋東口・西口, サンシャインシティ, 池袋駅, 乙女ロード, 南長崎・トキワ荘, 目白, 大塚, 巣鴨, 雑司が谷, etc.
 
 Exclude:
@@ -102,7 +103,7 @@ Follow the schema in `README.md` (「記事の追加」) and `lib/articles.ts`:
 - `tags`: venue, IP/brand and topic keywords.
 - `sources`: every page used, official first, with clear labels (`公式サイト`, `サンシャインシティ イベントページ`, `PR TIMES プレスリリース`, `池袋タイムズ 記事` ...).
 - `event`: only for dated events — `name`, `venue`, `address` (optional), `latitude`/`longitude` (optional, written by `pnpm geocode:events`), `startDate`, `endDate` (omit if open-ended), `hours` (optional), `price`, `free`, `reservation`.
-- `shop`: only for shop articles (新店・店舗紹介) — `name`, `cuisine`, `address` (must include 豊島区), optional `access`, `hours`, `closed`, `budget`, `url` (official store page), `openedAt`. Take every value from the official store page; omit what it does not state. Use `## 店舗情報` instead of `## 開催情報` in `content`.
+- `shop`: only for shop articles (新店・店舗紹介) — `name`, `cuisine`, `address` (must include 豊島区), optional `access`, `hours`, `closed`, `budget`, `url` (official store page), `openedAt`. Take every value from the official store page (or, without one, the press release or local report used as the source); omit what the source does not state. Use `## 店舗情報` instead of `## 開催情報` in `content`.
 - `shops`: only for guide articles that introduce several shops (エリア別ラーメンまとめ etc.) — an array of `shop` objects. Add each shop as a spot in `lib/spots.ts` (topic e.g. `ラーメン`) when it is not registered yet.
 - `image` (optional): the object printed by `pnpm harvest image` — `src`, `alt`, `sourceLabel`, `sourceUrl`, `width`, `height`. Place it after `sources`. Without it the card falls back to the category-colour typographic thumbnail.
 
