@@ -61,7 +61,9 @@ for (const { article, event } of targets) {
   let last = false
   for (let i = out.indexOf(key, start); i >= 0 && i < end;) {
     const after = out.slice(i + key.length, i + key.length + 2)
-    if (after === ",\n" || after.startsWith("\n")) {
+    // 同じ住所の店舗が複数あるとき、座標を書き込み済みの行は飛ばす
+    const done = /^,\n\s*"latitude"/.test(out.slice(i + key.length, i + key.length + 200))
+    if (!done && (after === ",\n" || after.startsWith("\n"))) {
       pos = i
       last = !after.startsWith(",")
       break
