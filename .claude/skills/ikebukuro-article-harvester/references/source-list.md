@@ -27,20 +27,21 @@ Sources for recurring Ikebukuro article harvesting. Everything under "Script sou
 - 東武百貨店 池袋本店 — `tobu_press` (財経新聞の東武百貨店プレスリリース一覧)
   - https://www.zaikei.co.jp/press/company/48667/p1.html
   - Official 東武百貨店 releases (@Press reposts) for 8階催事場の催事 and other fairs. Cite the atpress.ne.jp original linked from the release page first, then the zaikei page. tobu-dept.jp never connects from this environment, so it is no longer used.
+- 西武池袋本店 — `seibu_pr` (PR TIMES RSS of 株式会社そごう・西武, company_id=31382)
+  - https://prtimes.jp/companyrdf.php?company_id=31382
+  - Official releases; only items mentioning 池袋 are kept. デパチカの催事, 美術・アート催事, renewals. Use the release as the primary source (sogo-seibu.jp is JS-rendered).
+- 豊島区 報道発表 — `toshima_pr` (PR TIMES RSS of 豊島区, company_id=165139)
+  - https://prtimes.jp/companyrdf.php?company_id=165139
+  - The ward's own press releases (the same list as https://www.city.toshima.lg.jp/013/kuse/koho/hodo/hodo/index.html). Festivals, トキワ荘通り企画, new public facilities. Welfare/policy notices are low value.
+- ナンジャタウン — `namja`
+  - https://bandainamco-am.co.jp/tp/namja/event/
+  - Official event list (anime collaboration 祭り, Balloon Art Collection). All in サンシャインシティ ワールドインポートマートビル2F; the event page is the primary source.
 - 豊島区 イベントカレンダー — `toshima_city`
   - https://www.city.toshima.lg.jp/cgi-bin/event_cal/calendar.cgi?type=2 (current month)
   - Official ward events (目白庭園, 区の祭り・講座, 施設の企画展). Noisy: classes and lectures are low value. Also the official source for ward-run events that local media report.
-- IKE・SUNPARK — `ikesunpark`
-  - https://ikesunpark.jp/news_category/event/
-  - Park events (workshops, concerts). Mostly small; keep the notable ones.
-- エソラ池袋 — `esola`
-  - https://www.metropro-sc.jp/esola-ikebukuro/
 - アニメ東京ステーション — `animetokyo`
   - https://animetokyo.jp/
   - Free anime facility run by 日本動画協会 (池袋). Special exhibitions (企画展), screenings, workshops, talk events. Exhibitions are the main article material; small workshops are low priority.
-- 東京芸術劇場 — `geigeki`
-  - https://www.geigeki.jp/performance/ (paged `?paged=N`, first 3 pages)
-  - Listing row includes dates and hall. Concert/theatre heavy and many year-long series or rental exhibitions — add only notable events (festivals, big productions, free events, 池袋西口公園 tie-ins).
 - コニカミノルタプラネタリウム 満天 — `manten`
   - https://planetarium.konicaminolta.jp/manten/
   - Sunshine City. New programs, collaboration screenings, seasonal events. `【全館】` items run at all halls — write them from the 池袋 angle only if 満天 is included.
@@ -58,14 +59,20 @@ Sources for recurring Ikebukuro article harvesting. Everything under "Script sou
 - WalkerPlus 豊島区 — `walkerplus`
   - https://www.walkerplus.com/event_list/ar0313116/toshima/ (paged `2.html` ...)
   - Listing row includes dates and venue. Many long-running items; check end dates.
-- Google News RSS「池袋」 — `gnews`
+- Google News RSS「池袋 (開催 OR オープン OR 開店 OR ポップアップ OR コラボ)」 — `gnews`
   - Redirect URLs; resolve to the real article. Discovery only.
-- Ceek.jp News「池袋」 — `ceek`
-  - Discovery only; noisy.
+
+PR TIMES company feeds (`parco_pr`, `seibu_pr`, `toshima_pr`) only list releases from the last 45 days.
+
+## Removed sources (2026-12)
+
+Dropped after counting which sources led to articles: エソラ池袋 (2 rows, never cited), IKE・SUNPARK (every logged item low_value), 東京芸術劇場 listing (91 of 92 logged items low_value — concerts and year-long series) and Ceek.jp (reposts of the gnews stories).
 
 ## WebSearch sources (not fetchable by the script)
 
-- 西武池袋本店 — https://www.sogo-seibu.jp/ikebukuro/ (Wix, JS-rendered). Search `西武池袋本店 催事` / `西武池袋 イベント`.
+- 東京芸術劇場 — https://www.geigeki.jp/performance/ . Only for notable events (festivals, free events, 池袋西口公園 tie-ins); search `東京芸術劇場 <月> 無料` / `芸劇 フェスティバル`.
+
+- 西武池袋本店 — https://www.sogo-seibu.jp/ikebukuro/ (Wix, JS-rendered). `seibu_pr` covers the press releases; search `西武池袋本店 催事` for pop-ups announced only by the brand.
 - Hareza池袋 / 東京建物 Brillia HALL / 中池袋公園 — hareza-ikebukuro.com (403) and brillia-hall.jp (no connection) can't be fetched. Use the `toshima_city` calendar, which links Hareza events, or search `Hareza池袋 イベント`. Confirm on the organizer's page or press release.
 - サンシャイン水族館 — https://sunshinecity.jp/aquarium/event_performance/event/ (JS-rendered).
 - アニメイト池袋本店 — https://www.animate.co.jp/shop/ikebukuro/ (schedule page is JS-rendered).

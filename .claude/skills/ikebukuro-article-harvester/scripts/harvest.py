@@ -240,7 +240,13 @@ def extract(url, href_filter, base=""):
 #     toshima_city: 豊島区 event calendar list view (calendar.cgi?type=2,
 #       current month). Noisy (lectures, classes) but official for ward events
 #       and links Hareza/中池袋公園 and 池袋西口公園 listings.
-#     ikesunpark: IKE・SUNPARK event news.
+#   - Removed (2026-12) after reviewing which sources led to articles:
+#     esola (2 rows, never cited), ikesunpark (12 logged, all low_value),
+#     geigeki (91 of 92 logged were low_value: concerts and year-long series)
+#     and ceek (noisy repost of the same stories as gnews).
+#   - Added (2026-12): seibu_pr / toshima_pr (PR TIMES RSS of そごう・西武 and
+#     豊島区 報道発表; official releases) and namja (ナンジャタウン event page,
+#     static HTML, every event is in サンシャインシティ).
 
 SOURCES = {
     "ikebukuro_times": dict(
@@ -270,11 +276,6 @@ SOURCES = {
         href_filter=lambda h: bool(re.match(r"^/\d{3}/.*\d{10}\.html$", h or "")),
         base="https://www.city.toshima.lg.jp",
     ),
-    "esola": dict(
-        url="https://www.metropro-sc.jp/esola-ikebukuro/",
-        href_filter=lambda h: "item_eventnews.jsp?id=" in (h or ""),
-        base="",
-    ),
     "keizai": dict(
         url="https://ikebukuro.keizai.biz/",
         href_filter=lambda h: bool(re.search(r"ikebukuro\.keizai\.biz/headline/\d+/$", h or "")),
@@ -300,6 +301,11 @@ SOURCES = {
         href_filter=lambda h: bool(re.search(r"animetokyo\.jp/archives/events/[a-z]+\d+/$", h or "")),
         base="",
     ),
+    "namja": dict(
+        url="https://bandainamco-am.co.jp/tp/namja/event/",
+        href_filter=lambda h: bool(re.search(r"^https://event\.bandainamco-am\.co\.jp/namja/[a-z0-9_-]+/$", h or "")),
+        base="",
+    ),
     "manten": dict(
         url="https://planetarium.konicaminolta.jp/manten/",
         href_filter=lambda h: bool(re.search(r"planetarium\.konicaminolta\.jp/(event|program)/[a-z0-9_]+/\?hall=manten$", h or ""))
@@ -308,12 +314,22 @@ SOURCES = {
     ),
 }
 
-GNEWS_URL = "https://news.google.com/rss/search?q=%E6%B1%A0%E8%A2%8B&hl=ja&gl=JP&ceid=JP:ja"
-CEEK_URL = "https://news.ceek.jp/search.cgi?q=%E6%B1%A0%E8%A2%8B&summary=1"
-GEIGEKI_URL = "https://www.geigeki.jp/performance/"
-PARCO_PR_URL = "https://prtimes.jp/companyrdf.php?company_id=3639"
-IKESUNPARK_URL = "https://ikesunpark.jp/news_category/event/"
-EXTRA_SOURCES = ["walkerplus", "geigeki", "parco_pr", "ikesunpark", "gnews", "ceek"]
+# 「池袋」 alone returned mostly crime/train/opinion pieces (281 of 332 logged
+# gnews candidates were low_value), so the query asks for event/opening words.
+GNEWS_URL = (
+    "https://news.google.com/rss/search?q="
+    + urllib.parse.quote("池袋 (開催 OR オープン OR 開店 OR ポップアップ OR コラボ)")
+    + "&hl=ja&gl=JP&ceid=JP:ja"
+)
+# PR TIMES company RSS feeds: official press releases, usable as the primary
+# source. (company_id, keyword the item must mention or None for all items)
+PRTIMES_COMPANIES = {
+    "parco_pr": (3639, "池袋"),  # 株式会社パルコ — every PARCO
+    "seibu_pr": (31382, "池袋"),  # 株式会社そごう・西武 — 西武池袋本店
+    "toshima_pr": (165139, None),  # 豊島区 報道発表
+}
+PRTIMES_SINCE = time.strftime("%Y-%m-%d", time.localtime(time.time() - 45 * 86400))
+EXTRA_SOURCES = ["walkerplus", *PRTIMES_COMPANIES, "gnews"]
 
 # Area words for the Ikebukuro site (豊島区). Used to warn on detail pages that
 # never mention the area (multi-city tours on collabocafe/prtimes/gnews).
@@ -334,7 +350,7 @@ EVENT_KEYWORDS_RE = re.compile(
 def noise_reason(title):
     """Classify obviously-out-of-scope rows so they can be collapsed to a
     count instead of printed in full. Two big offenders drove /tmp/harvest_out.txt
-    past 500 lines in one pass: gnews/ceek syndicate the same story across dozens
+    past 500 lines in one pass: gnews syndicates the same story across dozens
     of outlets, and akibapc_info's routine used-electronics price posts are
     excluded by SKILL.md's candidate rules anyway. Keep this conservative —
     anything that also looks like an opening/closing/collab/event is never
@@ -348,7 +364,7 @@ def noise_reason(title):
 
 def normalize_news_title(title):
     """Collapse '<same story> - Outlet A' / '<same story> - Outlet B' into one
-    grouping key so syndicated reposts (common on gnews/ceek) count once."""
+    grouping key so syndicated reposts (common on gnews) count once."""
     t = re.sub(r"\s*[\|\-–—]\s*[^\|\-–—]{1,30}$", "", title).strip()
     t = re.sub(r"\s+", "", t)
     t = re.sub(r"[「」『』（）()]", "", t)
@@ -373,7 +389,7 @@ def print_items(name, rows, limit, skip_known=True):
     (collabocafe, kotobukiya, gamers, atre, shosen, animate, ...) reuse the
     same stable URL for an event page across harvest runs, so once an item
     has been written or explicitly held/rejected, re-listing it every pass
-    was pure waste. gnews/ceek URLs wrap a fresh Google News redirect token
+    was pure waste. gnews URLs wrap a fresh Google News redirect token
     per crawl and so rarely match here — pass --all to see everything
     unfiltered (e.g. when checking whether this filter itself is hiding
     something it shouldn't)."""
@@ -460,37 +476,6 @@ def list_walkerplus(max_pages=8):
     return rows
 
 
-def list_geigeki(max_pages=3):
-    """東京芸術劇場 performance list. The only link per card is "詳細を見る",
-    so title / 日程 / 会場 are read from the p-performance-item card itself."""
-    rows, seen = [], set()
-    for page in range(1, max_pages + 1):
-        url = GEIGEKI_URL + ("" if page == 1 else f"?paged={page}")
-        try:
-            text = fetch(url)
-        except Exception:
-            if page == 1:
-                raise
-            break
-        cards = re.split(r'<div class="p-performance-item"', text)[1:]
-        if not cards:
-            break
-        for card in cards:
-            href = re.search(r'href="(https://www\.geigeki\.jp/performance/[a-z0-9_-]+/)"', card)
-            title = re.search(r'p-performance-item__title">(.*?)</h2>', card, re.S)
-            if not href or not title or href.group(1) in seen:
-                continue
-            seen.add(href.group(1))
-            data = dict(
-                (dec(re.sub(r"<[^>]+>", "", k)).strip(), dec(re.sub(r"<[^>]+>|\s+", " ", v)).strip())
-                for k, v in re.findall(r"<dt>(.*?)</dt>\s*<dd>(.*?)</dd>", card, re.S)
-            )
-            name = dec(re.sub(r"<[^>]+>|\s+", " ", title.group(1))).strip()
-            venue = re.sub(r"^東京芸術劇場\s*", "", data.get("会場", "")).strip(" -")
-            rows.append((data.get("日程", ""), f"{name} @ 東京芸術劇場 {venue}".strip(), href.group(1)))
-    return rows
-
-
 def list_source(name, limit=80, skip_known=True):
     print_items(name, source_rows(name), limit, skip_known=skip_known)
 
@@ -508,8 +493,9 @@ def source_rows(name):
             pub = pub.group(1)[:16] if pub else ""
             rows.append((pub, title, link))
         return rows
-    if name == "parco_pr":
-        text = fetch(PARCO_PR_URL)
+    if name in PRTIMES_COMPANIES:
+        company_id, keyword = PRTIMES_COMPANIES[name]
+        text = fetch(f"https://prtimes.jp/companyrdf.php?company_id={company_id}")
         rows = []
         for it in re.findall(r"<item[ >].*?</item>", text, re.S):
             t = re.search(r"<title>(.*?)</title>", it, re.S)
@@ -518,34 +504,18 @@ def source_rows(name):
             if not (t and link):
                 continue
             title = dec(t.group(1))
-            if "池袋" not in title + (desc.group(1) if desc else ""):
+            if keyword and keyword not in title + (desc.group(1) if desc else ""):
                 continue
             date = re.search(r"<dc:date>(.*?)</dc:date>", it)
-            rows.append((date.group(1)[:10] if date else None, title, link.group(1).strip()))
-        return rows
-    if name == "ikesunpark":
-        # Cards put the title in <div class="excerpttext">, not in the link.
-        text = fetch(IKESUNPARK_URL)
-        rows = []
-        for art in re.findall(r"<article[^>]*>(.*?)</article>", text, re.S):
-            href = re.search(r'href="(https://ikesunpark\.jp/news/[^"]+)"', art)
-            title = re.search(r'class="excerpttext">(.*?)</div>', art, re.S)
-            date = re.search(r'class="date">\s*([\d.]+)', art)
-            if href and title:
-                rows.append((date.group(1) if date else None, dec(re.sub(r"<[^>]+>", "", title.group(1)).strip()), href.group(1)))
-        return rows
-    if name == "ceek":
-        items = extract(
-            CEEK_URL,
-            lambda h: h and h.startswith("http") and "ceek.jp" not in h,
-        )
-        rows = [(None, t, href) for t, href in items]
+            date = date.group(1)[:10] if date else None
+            # Feeds go back a year or more; older releases are ended events.
+            if date and date < PRTIMES_SINCE:
+                continue
+            rows.append((date, title, link.group(1).strip()))
         return rows
     if name == "walkerplus":
         rows = list_walkerplus()
         return rows
-    if name == "geigeki":
-        return list_geigeki()
     cfg = SOURCES[name]
     items = extract(cfg["url"], cfg["href_filter"], cfg["base"])
     return [(None, t, href) for t, href in items]
@@ -668,7 +638,7 @@ def load_existing_source_urls():
     already harvested under this exact URL, so a repeat pass over the same
     primary/aggregator sources doesn't re-surface hundreds of already-written
     items (collabocafe/kotobukiya/gamers/atre/etc. reuse stable URLs across
-    passes; gnews/ceek do NOT because they wrap a fresh Google News redirect
+    passes; gnews does NOT because it wraps a fresh Google News redirect
     token each crawl, so this optimization mainly helps the non-news sources)."""
     if not ARTICLES_JSON.exists():
         return set()
