@@ -46,6 +46,14 @@ Sources for recurring Ikebukuro article harvesting. Everything under "Script sou
   - https://planetarium.konicaminolta.jp/manten/
   - Sunshine City. New programs, collaboration screenings, seasonal events. `【全館】` items run at all halls — write them from the 池袋 angle only if 満天 is included.
 
+### New shops (開店情報)
+
+- 開店閉店.com — `kaiten`
+  - https://kaiten-heiten.com/?s=<地名> (one site search per 豊島区 place name: 池袋, サンシャイン, 大塚, 巣鴨, 目白, 駒込, 雑司が谷, 東長崎, 南長崎, 椎名町, 要町, 千川)
+  - Restaurant, cafe and shop openings. Only Tokyo `【開店】` posts from the last 60 days are listed; the row shows the post date and shop category (飲食店 rows are the main article material). Same-named places in other wards (雪が谷大塚, 本駒込, 新大塚 ...) are filtered, but 駒込・千川・大塚 can still be 北区/文京区/練馬区/板橋区 — the detail page's og:description starts with the ward (`東京都豊島区 ...`), so check it.
+  - Discovery source: many posts reprint the operator's press release. Cite the official store page or the operator's release first; the 開店閉店.com page may be listed after it. Without an official page, 池袋経済新聞 / 池袋タイムズ (also script sources) are enough for the opening date and address.
+  - Chain shops in station buildings and department stores (Links池袋, 東武, 西武) are fine as shop articles when food; routine retail (convenience stores, supermarkets, 買取店) is `low_value`.
+
 ### Aggregators / discovery
 
 - Collabo Cafe ikebukuro tag — `collabocafe`

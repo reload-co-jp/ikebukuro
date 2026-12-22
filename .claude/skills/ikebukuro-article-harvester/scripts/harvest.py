@@ -329,7 +329,19 @@ PRTIMES_COMPANIES = {
     "toshima_pr": (165139, None),  # 豊島区 報道発表
 }
 PRTIMES_SINCE = time.strftime("%Y-%m-%d", time.localtime(time.time() - 45 * 86400))
-EXTRA_SOURCES = ["walkerplus", *PRTIMES_COMPANIES, "gnews"]
+# 開店閉店.com has no ward pages, but its site search works. One search per
+# 豊島区 place name; only Tokyo 開店 posts are kept (category-tokyo +
+# category-open in the <article> class). The detail page's og:description
+# starts with the ward (東京都豊島区 ...), so `detail` still flags other wards.
+KAITEN_URL = "https://kaiten-heiten.com/?s="
+KAITEN_KEYWORDS = [
+    "池袋", "サンシャイン", "大塚", "巣鴨", "目白", "駒込", "雑司が谷",
+    "東長崎", "南長崎", "椎名町", "要町", "千川",
+]
+# Same-named places outside 豊島区 that the Tokyo filter lets through.
+KAITEN_NOT_TOSHIMA_RE = re.compile(r"雪が谷|雪谷|本駒込|新大塚|西巣鴨|千川上水|千川駅前.*(練馬|板橋)")
+KAITEN_SINCE_DAYS = 60
+EXTRA_SOURCES = ["walkerplus", *PRTIMES_COMPANIES, "kaiten", "gnews"]
 
 # Area words for the Ikebukuro site (豊島区). Used to warn on detail pages that
 # never mention the area (multi-city tours on collabocafe/prtimes/gnews).
@@ -476,6 +488,34 @@ def list_walkerplus(max_pages=8):
     return rows
 
 
+def list_kaiten():
+    """開店閉店.com site search, one page per KAITEN_KEYWORDS entry. Rows are
+    (date | categories, title, url), newest KAITEN_SINCE_DAYS days only."""
+    since = time.strftime("%Y-%m-%d", time.localtime(time.time() - KAITEN_SINCE_DAYS * 86400))
+    rows, seen = [], set()
+    for kw in KAITEN_KEYWORDS:
+        text = fetch(KAITEN_URL + urllib.parse.quote(kw))
+        for cls, body in re.findall(r'<article class="([^"]*)"(.*?)</article>', text, re.S):
+            if "category-tokyo" not in cls or "category-open" not in cls:
+                continue
+            href = re.search(r'href="(https://kaiten-heiten\.com/[^"]+/)"', body)
+            title = re.search(r'post_ttl">(.*?)</h3>', body, re.S)
+            date = re.search(r"post_time\">.*?(\d{4}-\d{2}-\d{2})", body, re.S)
+            cats = re.search(r'post_cat">(?:<i[^>]*></i>)?\s*(.*?)</span>', body, re.S)
+            if not (href and title) or href.group(1) in seen:
+                continue
+            title = dec(re.sub(r"<[^>]+>", "", title.group(1))).strip()
+            date = date.group(1) if date else ""
+            if kw not in title or KAITEN_NOT_TOSHIMA_RE.search(title) or (date and date < since):
+                continue
+            seen.add(href.group(1))
+            cats = dec(re.sub(r"<[^>]+>", "", cats.group(1))).strip() if cats else ""
+            cats = ", ".join(c for c in cats.split(", ") if c not in ("東京", "開店情報", "関東・甲信越"))
+            rows.append((f"{date} {cats}".strip(), title, href.group(1)))
+    rows.sort(key=lambda r: r[0], reverse=True)
+    return rows
+
+
 def list_source(name, limit=80, skip_known=True):
     print_items(name, source_rows(name), limit, skip_known=skip_known)
 
@@ -513,6 +553,8 @@ def source_rows(name):
                 continue
             rows.append((date, title, link.group(1).strip()))
         return rows
+    if name == "kaiten":
+        return list_kaiten()
     if name == "walkerplus":
         rows = list_walkerplus()
         return rows

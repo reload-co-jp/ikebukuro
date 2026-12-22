@@ -55,7 +55,7 @@ Include:
 
 - Events, fairs, pop-ups, collaboration cafes, exhibitions, live/stage events, festivals, workshops, seasonal illuminations, gourmet fairs (incl. 百貨店の催事).
 - Non-event happenings with clear reader value: notable store openings/reopenings/closures, facility renewals, area changes, public notices affecting visitors.
-- Restaurant, cafe, bakery and other food-shop openings in 豊島区 (new shops, pre-openings, limited-time shops, openings announced with a date). Write each as a shop article (`shop`). Use the official store page or press release when one exists; otherwise a reliable local report (池袋経済新聞, 池袋タイムズ) is enough for the opening date, address and hours. Do not hold these as `low_value`. Visit reports of long-running shops (「〜に行ってきた」 with no opening) are still out of scope.
+- Restaurant, cafe, bakery and other food-shop openings in 豊島区 (new shops, pre-openings, limited-time shops, openings announced with a date). Write each as a shop article (`shop`). `kaiten` (開店閉店.com) lists new openings per 豊島区 place name — use it for discovery. Use the official store page or press release when one exists; otherwise a reliable local report (池袋経済新聞, 池袋タイムズ) is enough for the opening date, address and hours. Do not hold these as `low_value`. Visit reports of long-running shops (「〜に行ってきた」 with no opening) are still out of scope.
 - Places in 豊島区: 池袋東口・西口, サンシャインシティ, 池袋駅, 乙女ロード, 南長崎・トキワ荘, 目白, 大塚, 巣鴨, 雑司が谷, etc.
 
 Exclude:
