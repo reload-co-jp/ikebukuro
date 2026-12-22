@@ -68,7 +68,7 @@ Sources for recurring Ikebukuro article harvesting. Everything under "Script sou
   - https://www.walkerplus.com/event_list/ar0313116/toshima/ (paged `2.html` ...)
   - Listing row includes dates and venue. Many long-running items; check end dates.
 - Google News RSS「池袋 (開催 OR オープン OR 開店 OR ポップアップ OR コラボ)」 — `gnews`
-  - Redirect URLs; resolve to the real article. Discovery only.
+  - The script resolves each Google News redirect to the publisher's article URL (`resolve_gnews`), so rows show the real URL and are deduped and excluded by it like any other source. Discovery only: cite the official page found from the article.
 
 PR TIMES company feeds (`parco_pr`, `seibu_pr`, `toshima_pr`) only list releases from the last 45 days.
 

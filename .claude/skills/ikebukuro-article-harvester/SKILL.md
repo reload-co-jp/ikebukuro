@@ -25,7 +25,7 @@ Use when asked "池袋の記事を追加", "新しい記事を拾って", "イ�
 2. Run `pnpm harvest scan > tmp/scan.log 2>&1` (no agent needed). It lists every source, dedups each row against `data/articles.json` and `references/excluded-candidates.jsonl`, fetches `detail` for each `new` row in parallel, and writes `tmp/harvest-queue.json`:
    - `new` — no match; has `detail` (`title`, `ogdesc`, `facts`, `warning`).
    - `maybe_dup` — has `matches`; open the listed slugs and compare venue/dates. Also the merge-check queue.
-   - `needs_resolve` — Google News redirect; resolve the real article URL (WebSearch the exact title), then `pnpm harvest dedup`.
+   - `needs_resolve` — Google News row whose redirect could not be resolved (normally none: the script decodes every gnews link to the real article URL, so gnews rows arrive as `new`/`maybe_dup` with the publisher URL). Retry with `pnpm harvest resolve <url>`; if it still fails, WebSearch the exact title, then `pnpm harvest dedup`.
    - `errors` — sources that failed to fetch; rerun once, then fall back to WebSearch.
      Read the queue with a small script (e.g. `python3 -c` printing status/source/title/url) rather than the raw JSON — it is large.
 3. Run the WebSearch sweep for sources the script cannot fetch (Hareza池袋, サンシャイン水族館, 東京芸術劇場, X.com — see source list). 東武百貨店, 池袋PARCO, 西武池袋本店 and 豊島区 are script sources through their official press releases (`tobu_press`, `parco_pr`, `seibu_pr`, `toshima_pr`, plus the `toshima_city` calendar); their own sites are unreachable or JS-rendered, so confirm those events from the releases.
@@ -45,6 +45,7 @@ Use when asked "池袋の記事を追加", "新しい記事を拾って", "イ�
 - `dedup "<keyword>|<url>" ...` — text match on title/summary/content, short keyword match (bracketed names, katakana, latin words), exact normalized source-URL match, and romanized URL-token vs slug match. Also prints `PREVIOUSLY EXCLUDED`.
 - `exclude "<url>" "<reason>" "<note>"` — append to `references/excluded-candidates.jsonl`.
 - `image "<image-url>" "<slug>" "<source-page-url>" "<source-label>" "<alt>"` — saves `public/images/articles/<slug>.<ext>`, reads its width/height, and prints the `image` JSON object to put in the article. With Pillow installed it also shrinks the image to 1200px wide and re-encodes it as JPEG (PNG when transparent). Refuses to overwrite an existing file, non-image responses and files over 5MB.
+- `resolve <gnews-url>...` — prints the real article URL behind a Google News redirect (reads the article page's signature, then calls Google News' own `batchexecute` lookup). `list gnews` and `scan` do this automatically, cached in `tmp/gnews-resolved.json`.
 - `next-id` — next free `id` for a new article.
 
 Sources and their parsing notes live in the `SOURCES` dict at the top of the script. If a site changes its HTML and a source returns 0 rows, fix the entry there so the fix persists.

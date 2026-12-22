@@ -27,6 +27,8 @@ Usage:
                                              # save to public/images/articles/<slug>.<ext>
                                              # and print the article `image` JSON;
                                              # refuses if that file already exists
+  python3 harvest.py resolve <gnews-url>...  # real article URL behind a
+                                             # Google News redirect link
   python3 harvest.py next-id                 # next free article id
 
 Redirect output to a file and read it back, e.g.:
@@ -457,6 +459,84 @@ def filter_rows(rows, skip_known=True):
     return kept, len(rows), suffix
 
 
+GNEWS_CACHE = REPO_ROOT / "tmp" / "gnews-resolved.json"
+GNEWS_BATCH_URL = "https://news.google.com/_/DotsSplashUi/data/batchexecute"
+
+
+def resolve_gnews(url):
+    """Real article URL behind a news.google.com/rss/articles/<id> link, or
+    None. The id no longer embeds the URL, so this does what the Google News
+    page itself does: read the signature/timestamp from the article page
+    (data-n-a-sg / data-n-a-ts) and ask the batchexecute "garturlreq" RPC
+    for the target URL."""
+    m = re.search(r"news\.google\.com/(?:rss/)?articles/([^?/#]+)", url or "")
+    if not m:
+        return None
+    gid = m.group(1)
+    page = fetch(f"https://news.google.com/rss/articles/{gid}", retries=2)
+    sg = re.search(r'data-n-a-sg="([^"]+)"', page)
+    ts = re.search(r'data-n-a-ts="([^"]+)"', page)
+    if not (sg and ts):
+        return None
+    inner = json.dumps(
+        ["garturlreq",
+         [["X", "X", ["X", "X"], None, None, 1, 1, "US:en", None, 1, None, None, None, None, None, 0, 1],
+          "X", "X", 1, [1, 1, 1], 1, 1, None, 0, 0, None, 0],
+         gid, int(ts.group(1)), sg.group(1)],
+        separators=(",", ":"),
+    )
+    body = urllib.parse.urlencode(
+        {"f.req": json.dumps([[["Fbv4je", inner, None, "generic"]]], separators=(",", ":"))}
+    ).encode()
+    req = urllib.request.Request(
+        GNEWS_BATCH_URL, data=body,
+        headers={**UA, "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"},
+    )
+    with urllib.request.urlopen(req, timeout=20) as r:
+        text = r.read().decode("utf-8", errors="ignore")
+    hit = re.search(r'garturlres\\",\\"(https?://[^"\\]+)', text)
+    return hit.group(1) if hit else None
+
+
+def resolve_gnews_rows(rows):
+    """Replace Google News redirect links with the real article URLs (cached
+    by article id in tmp/gnews-resolved.json). Rows that fail keep the
+    redirect URL and end up as needs_resolve in scan."""
+    cache = {}
+    if GNEWS_CACHE.exists():
+        try:
+            cache = json.loads(GNEWS_CACHE.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            cache = {}
+
+    def one(url):
+        if url in cache:
+            return cache[url]
+        try:
+            return resolve_gnews(url)
+        except Exception as e:
+            print(f"GNEWS RESOLVE FAILED: {url} ({type(e).__name__}: {e})", file=sys.stderr)
+            return None
+
+    urls = [u for _, _, u in rows]
+    with ThreadPoolExecutor(6) as ex:
+        resolved = list(ex.map(one, urls))
+    out = []
+    for (extra, title, url), real in zip(rows, resolved):
+        if real:
+            cache[url] = real
+        out.append((extra, title, real or url))
+    GNEWS_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    GNEWS_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")
+    return out
+
+
+def cmd_resolve(args):
+    """Print the real article URL for each Google News link."""
+    for url, real in zip(args, [r for _, _, r in resolve_gnews_rows([(None, "", a) for a in args])]):
+        print(f"{url}\n  -> {real if real != url else 'UNRESOLVED'}")
+
+
 def list_walkerplus(max_pages=8):
     """豊島区 WalkerPlus list. Each card spans several <a href="/event/ar0313eNNN/">
     anchors (image, title, ...), so text is merged per URL. Card text is
@@ -532,7 +612,7 @@ def source_rows(name):
             pub = re.search(r"<pubDate>(.*?)</pubDate>", it, re.S)
             pub = pub.group(1)[:16] if pub else ""
             rows.append((pub, title, link))
-        return rows
+        return resolve_gnews_rows(rows)
     if name in PRTIMES_COMPANIES:
         company_id, keyword = PRTIMES_COMPANIES[name]
         text = fetch(f"https://prtimes.jp/companyrdf.php?company_id={company_id}")
@@ -842,12 +922,12 @@ def cmd_scan(args):
     """Mechanical part of a harvest pass in one go: list every source, dedup
     every kept row, fetch detail for NEW ones, write a JSON queue. Editorial
     calls (scope, merge, writing) stay with the human/agent reading the queue.
-    gnews rows are left as needs_resolve: their redirect URLs can't be fetched
-    and their dedup is unreliable (see SKILL.md gnews note)."""
+    gnews rows carry the real article URL (resolve_gnews); only rows whose
+    redirect could not be resolved are left as needs_resolve."""
     out_path = Path(args[0]) if args else REPO_ROOT / "tmp" / "harvest-queue.json"
     idx = dedup_index()
     names = list(SOURCES) + EXTRA_SOURCES
-    queue, errors = [], {}
+    queue, errors, seen_urls = [], {}, set()
     with ThreadPoolExecutor(8) as ex:
         futs = {name: ex.submit(source_rows, name) for name in names}
     for name, fut in futs.items():
@@ -857,8 +937,14 @@ def cmd_scan(args):
             errors[name] = str(e)
             continue
         for count, extra, title, url in filter_rows(rows)[0]:
+            # gnews now yields real URLs, which other sources may list too.
+            norm = normalize_source_url(url)
+            if norm in seen_urls:
+                continue
+            seen_urls.add(norm)
             hits = [h.strip() for h in dedup_check(f"{title}|{url}", idx)]
-            status = "maybe_dup" if hits else ("needs_resolve" if name == "gnews" else "new")
+            unresolved = "news.google.com" in url
+            status = "maybe_dup" if hits else ("needs_resolve" if unresolved else "new")
             queue.append({
                 "source": name, "status": status, "title": title, "url": url,
                 "date": extra or "", "syndicated": count, "matches": hits,
@@ -1018,6 +1104,8 @@ def main():
         cmd_scan(args)
     elif cmd == "image":
         cmd_image(args)
+    elif cmd == "resolve":
+        cmd_resolve(args)
     elif cmd == "next-id":
         cmd_next_id(args)
     else:
