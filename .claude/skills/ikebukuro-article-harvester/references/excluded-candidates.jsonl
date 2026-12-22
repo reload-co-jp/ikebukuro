@@ -2261,3 +2261,39 @@
 {"url": "https://ascii.jp/elem/000/004/462/4462055/", "reason": "low_value", "note": "既報記事の関連報道 / ASCII.jp マジか!?「うなぎ食べ放題」が東京・大阪・愛知で! 70分制、", "checked": "2026-12-20"}
 {"url": "https://weekly.ascii.jp/elem/000/004/462/4462055/", "reason": "low_value", "note": "既報記事の関連報道 / 週アスPLUS マジか!?「うなぎ食べ放題」が東京・大阪・愛知で! 70分制、自", "checked": "2026-12-20"}
 {"url": "https://www.fashion-press.net/news/154893", "reason": "not_ikebukuro_specific", "note": "ceek一般ニュース（池袋の来訪者向け情報なし） / ファッションプレス ピエール・エルメ・パリ“1人用\"クリスマスケーキ、バラ×フラ", "checked": "2026-12-20"}
+{"url": "https://ikebukuro-times.com/archives/ageike202612.html", "reason": "low_value", "note": "既存店の訪問レポート（PR）、開店情報なし", "checked": "2026-12-22"}
+{"url": "https://collabo-cafe.com/events/collabo/obungu-shimamura-happy-bag-20261219/", "reason": "out_of_scope_area", "note": "池袋以外の会場（collabocafe 池袋タグの他都市開催）", "checked": "2026-12-22"}
+{"url": "https://collabo-cafe.com/events/collabo/maltese-celebrate-with-popup-hanshin-umeda-2026/", "reason": "out_of_scope_area", "note": "池袋以外の会場（collabocafe 池袋タグの他都市開催）", "checked": "2026-12-22"}
+{"url": "https://collabo-cafe.com/events/collabo/sugarbunnies-delightful-donuts-munyugurumi-patio-popup-tokyoeki-2026/", "reason": "out_of_scope_area", "note": "池袋以外の会場（collabocafe 池袋タグの他都市開催）", "checked": "2026-12-22"}
+{"url": "https://collabo-cafe.com/events/collabo/5hanayome-lawson-scene-photo-spot-hmv-shibuya-2027/", "reason": "out_of_scope_area", "note": "池袋以外の会場（collabocafe 池袋タグの他都市開催）", "checked": "2026-12-22"}
+{"url": "https://collabo-cafe.com/events/collabo/beams-mangart-6titles-popup-beams-news-shinjuku-2026/", "reason": "out_of_scope_area", "note": "池袋以外の会場（collabocafe 池袋タグの他都市開催）", "checked": "2026-12-22"}
+{"url": "https://collabo-cafe.com/events/collabo/heroaca-exhibition-nagoya-2027/", "reason": "out_of_scope_area", "note": "池袋以外の会場（collabocafe 池袋タグの他都市開催）", "checked": "2026-12-22"}
+{"url": "https://collabo-cafe.com/events/collabo/bleach-ex2-exhibition-2027/", "reason": "out_of_scope_area", "note": "池袋以外の会場（collabocafe 池袋タグの他都市開催）", "checked": "2026-12-22"}
+{"url": "https://collabo-cafe.com/events/collabo/haikyu-all-challengers-event-2027-shibuya/", "reason": "out_of_scope_area", "note": "池袋以外の会場（collabocafe 池袋タグの他都市開催）", "checked": "2026-12-22"}
+{"url": "https://collabo-cafe.com/events/collabo/tougen-anki-with-kikokutai-popup-loft-2027/", "reason": "out_of_scope_area", "note": "巡回7店舗に池袋ロフトを含まない", "checked": "2026-12-22"}
+{"url": "https://collabo-cafe.com/events/collabo/jujutsukaisen-osarai-part3-fair-animate-2027/", "reason": "not_ikebukuro_specific", "note": "全国のアニメイトでの購入特典フェア", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000001724.000041720.html", "reason": "low_value", "note": "着物レンタル店の販促キャンペーン", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000001726.000041720.html", "reason": "low_value", "note": "着物レンタル店の展示受注会", "checked": "2026-12-22"}
+{"url": "https://www.enjoytokyo.jp/event/2096637/", "reason": "low_value", "note": "12/23終了間近の物販ポップアップ", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000002571.000031382.html", "reason": "low_value", "note": "テレビCM放映の告知", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000156.000165139.html", "reason": "event_ended", "note": "12/17開催済み", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000153.000165139.html", "reason": "low_value", "note": "支援事業の啓発活動", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000152.000165139.html", "reason": "low_value", "note": "人権週間パネル展（区の啓発展示）", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000150.000165139.html", "reason": "event_ended", "note": "12/6開催済み", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000149.000165139.html", "reason": "low_value", "note": "空き家活用事業の採択報告", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000148.000165139.html", "reason": "event_ended", "note": "11/28開催済み", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000146.000165139.html", "reason": "event_ended", "note": "11/28開催済み", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000145.000165139.html", "reason": "low_value", "note": "義援金の贈呈報告", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000144.000165139.html", "reason": "low_value", "note": "協定締結の報告", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000000143.000165139.html", "reason": "low_value", "note": "啓発運動の告知", "checked": "2026-12-22"}
+{"url": "https://kaiten-heiten.com/brooks-brothers-ikebukuroseibu-new/", "reason": "low_value", "note": "衣料品店の出店（飲食以外の通常テナント）", "checked": "2026-12-22"}
+{"url": "https://kaiten-heiten.com/takakuureru-com-ikebukurohigashiguchiekimae/", "reason": "low_value", "note": "買取店の出店", "checked": "2026-12-22"}
+{"url": "https://kaiten-heiten.com/trial-seiyu-sugamo/", "reason": "low_value", "note": "スーパーの業態転換", "checked": "2026-12-22"}
+{"url": "https://kaiten-heiten.com/mybasket-ekotasenkawadori/", "reason": "out_of_scope_area", "note": "練馬区旭丘の店舗", "checked": "2026-12-22"}
+{"url": "https://kaiten-heiten.com/seibu-ikebukuro-colorless-colors/", "reason": "low_value", "note": "雑貨テナントの出店", "checked": "2026-12-22"}
+{"url": "https://kaiten-heiten.com/adabat-ikebukurolinks/", "reason": "low_value", "note": "スポーツ用品テナントの出店", "checked": "2026-12-22"}
+{"url": "https://kaiten-heiten.com/the-north-face-links-ikebukuro/", "reason": "low_value", "note": "アパレルテナントの出店", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000002563.000031382.html", "reason": "low_value", "note": "デパチカの季節商品紹介", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000002540.000031382.html", "reason": "low_value", "note": "記念弁当の発売", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000002551.000031382.html", "reason": "low_value", "note": "美術画廊の月間スケジュール", "checked": "2026-12-22"}
+{"url": "https://prtimes.jp/main/html/rd/p/000002550.000031382.html", "reason": "low_value", "note": "美術画廊フロアの紹介（8階リニューアル記事で既出）", "checked": "2026-12-22"}

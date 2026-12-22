@@ -346,7 +346,7 @@ EXTRA_SOURCES = ["walkerplus", *PRTIMES_COMPANIES, "kaiten", "gnews"]
 # Area words for the Ikebukuro site (豊島区). Used to warn on detail pages that
 # never mention the area (multi-city tours on collabocafe/prtimes/gnews).
 AREA_RE = re.compile(
-    r"池袋|IKEBUKURO|Ikebukuro|サンシャイン|乙女ロード|豊島区|目白|南長崎|椎名町|トキワ荘|大塚|巣鴨|駒込|雑司が谷|雑司ヶ谷|要町|千川|東長崎"
+    r"池袋|IKEBUKURO|Ikebukuro|サンシャイン|ナンジャタウン|NAMJATOWN|乙女ロード|豊島区|目白|南長崎|椎名町|トキワ荘|大塚|巣鴨|駒込|雑司が谷|雑司ヶ谷|要町|千川|東長崎"
 )
 
 
