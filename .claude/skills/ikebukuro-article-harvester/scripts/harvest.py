@@ -494,8 +494,12 @@ def resolve_gnews(url):
     )
     with urllib.request.urlopen(req, timeout=20) as r:
         text = r.read().decode("utf-8", errors="ignore")
-    hit = re.search(r'garturlres\\",\\"(https?://[^"\\]+)', text)
-    return hit.group(1) if hit else None
+    hit = re.search(r'garturlres\\",\\"(https?://.+?)\\"', text)
+    if not hit:
+        return None
+    # The URL sits inside a JSON string nested in another JSON string, so
+    # characters such as "=" arrive as \\u003d; decode those escapes.
+    return json.loads('"' + hit.group(1).replace('\\\\', '\\') + '"')
 
 
 def resolve_gnews_rows(rows):
