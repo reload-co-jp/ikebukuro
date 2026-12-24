@@ -1437,6 +1437,63 @@ a.chip[aria-current="page"] {
   margin-bottom: 0.5rem;
 }
 
+/* ---------- share ---------- */
+.share {
+  margin: 2rem 0;
+}
+
+.share__title {
+  color: var(--color-heading);
+  font-size: 0.875rem;
+  margin-bottom: 0.625rem;
+}
+
+.share__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+}
+
+.share__button {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  color: var(--color-sub);
+  cursor: pointer;
+  display: inline-flex;
+  font: inherit;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  text-decoration: none;
+}
+
+.share__button:hover {
+  opacity: 0.8;
+}
+
+.share__button--x {
+  background: #000;
+  border-color: #000;
+  color: #fff;
+}
+
+.share__button--line {
+  background: #06c755;
+  border-color: #06c755;
+  color: #fff;
+}
+
+.share__button--facebook {
+  background: #1877f2;
+  border-color: #1877f2;
+  color: #fff;
+}
+
 /* ---------- breadcrumb ---------- */
 .breadcrumb ol {
   color: var(--color-muted);
