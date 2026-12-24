@@ -7,6 +7,7 @@ import { Breadcrumb } from "@/components/breadcrumb"
 import { InArticleAd } from "@/components/in-article-ad"
 import { Markdown } from "@/components/markdown"
 import { Section } from "@/components/page-header"
+import { ShareButtons } from "@/components/share-buttons"
 import { Thumb } from "@/components/thumb"
 import {
   AREAS,
@@ -619,6 +620,12 @@ const Page = async ({ params }: Props) => {
           source={article.content}
           transform={linkSpotMentions}
           insert={<InArticleAd />}
+        />
+
+        <ShareButtons
+          url={absoluteUrl(`/articles/${article.slug}/`)}
+          title={`${article.title}｜${siteName}`}
+          slug={article.slug}
         />
 
         <InArticleAd />
