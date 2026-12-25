@@ -1574,6 +1574,10 @@ a.chip[aria-current="page"] {
   margin: 0 0 1.5rem;
 }
 
+.spot-groups .chips--spots {
+  margin-top: 1rem;
+}
+
 .chips__label {
   color: var(--color-muted);
   font-size: 0.8125rem;

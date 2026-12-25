@@ -13,7 +13,7 @@ import {
 } from "@/lib/articles"
 import { formatMonth, monthOf, todayJst } from "@/lib/date"
 import { pageMetadata } from "@/lib/seo"
-import { getSpotsByArea } from "@/lib/spots"
+import { getSpotsByArea, isShopSpot } from "@/lib/spots"
 
 type Props = { params: Promise<{ area: string }> }
 
@@ -50,8 +50,13 @@ const Page = async ({ params }: Props) => {
         lead={AREAS[area].description}
       />
       <SpotChips
-        spots={getSpotsByArea(area)}
+        spots={getSpotsByArea(area).filter((s) => !isShopSpot(s))}
         label={`${AREAS[area].name}のスポット`}
+      />
+      <SpotChips
+        spots={getSpotsByArea(area).filter(isShopSpot)}
+        label={`${AREAS[area].name}の飲食店`}
+        suffix=""
       />
       <ArticleGrid
         articles={currentFirst(getArticlesByArea(area), todayJst())}

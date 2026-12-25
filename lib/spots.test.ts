@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
 import { AREAS, getAllArticles, type Article } from "./articles"
+import { GOURMET_SPOTS } from "./gourmet-spots"
 import {
   getChildSpots,
   getSameSpotEvents,
@@ -10,6 +11,8 @@ import {
   getSpotFacts,
   getSpotCurrentEvents,
   getSpotForArticle,
+  getNearbySpots,
+  isShopSpot,
   getSpotForTag,
   getSpots,
   MIN_SPOT_ARTICLES,
@@ -246,5 +249,40 @@ describe("spot facts", () => {
   it("every published spot has at least one article", () => {
     for (const s of getSpots())
       expect(getSpotArticles(s).length).toBeGreaterThan(0)
+  })
+})
+
+describe("restaurant spots", () => {
+  const byId = new Map(getSpots().map((s) => [s.id, s]))
+
+  it("are all published with unique ids", () => {
+    const ids = SPOTS.map((s) => s.id)
+    expect(new Set(ids).size).toBe(ids.length)
+    expect(GOURMET_SPOTS.filter((s) => !byId.has(s.id))).toEqual([])
+  })
+
+  it("take their hours from the shop of the same name in a guide", () => {
+    const spot = byId.get("takase-ikebukuro")
+    expect(spot).toBeDefined()
+    const { shop } = getSpotFacts(spot!)
+    expect(shop?.name).toBe("タカセ 池袋本店")
+    expect(shop?.hours).toBeTruthy()
+  })
+
+  it("are told apart from venues", () => {
+    expect(isShopSpot(byId.get("takase-ikebukuro")!)).toBe(true)
+    expect(isShopSpot(byId.get("le-logis-beau")!)).toBe(true)
+    expect(isShopSpot(byId.get("sunshine-city")!)).toBe(false)
+  })
+
+  it("list nearby spots with a cap, leaving out their own family", () => {
+    const alpa = byId.get("sunshine-city-alpa")!
+    const children = new Set(getChildSpots(alpa).map((s) => s.id))
+    const nearby = getNearbySpots(alpa)
+    expect(nearby.length).toBeLessThanOrEqual(24)
+    for (const s of nearby) {
+      expect(s.area).toBe(alpa.area)
+      expect(children.has(s.id)).toBe(false)
+    }
   })
 })
