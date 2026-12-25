@@ -55,6 +55,14 @@ describe("gourmet genres", () => {
     ).toBe(false)
   })
 
+  it("collects Chinese regional food under ガチ中華, but not 中華そば", () => {
+    const g = genre("gachi-chuka")
+    expect(genreMatches(g, article("新店", ["マーラータン"]))).toBe(true)
+    expect(genreMatches(g, article("池袋の火鍋ガイド"))).toBe(true)
+    expect(genreMatches(g, article("新店", ["中華そば"]))).toBe(false)
+    expect(getGourmetGenres().map((x) => x.id)).toContain("gachi-chuka")
+  })
+
   it("maps tags to published genres only", () => {
     const published = new Set(getGourmetGenres().map((g) => g.id))
     for (const tag of ["ラーメン", "焼肉", "物産展", "デパ地下"]) {
