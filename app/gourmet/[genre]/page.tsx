@@ -85,7 +85,7 @@ const Page = async ({ params }: Props) => {
         title={titleOf(genre, today)}
         lead={`${genre.description}開催中・開催予定のイベントは${current.length}件です。`}
       />
-      <SpotChips spots={spots} label="お店・会場があるスポット" />
+      <SpotChips spots={spots} label="お店・会場があるスポット" suffix="" />
       {current.length > 0 && (
         <Section
           id="genre-current"

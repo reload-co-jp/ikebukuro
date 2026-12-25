@@ -2454,3 +2454,7 @@
 {"url": "https://www.capcom.co.jp/amusement/brands/capcomstore/shop-news/2026/08/8374/", "reason": "event_ended", "note": "夏", "checked": "2026-12-24"}
 {"url": "https://humax-cinema.co.jp/ikebukuro/news/26362/", "reason": "low_value", "note": "映画ドリンク", "checked": "2026-12-24"}
 {"url": "https://www.capcom.co.jp/amusement/game/prize/11651/", "reason": "not_ikebukuro_specific", "note": "プライズ", "checked": "2026-12-24"}
+{"url": "https://ikebukuro-times.com/archives/kensou-noodle-villa.html", "reason": "insufficient_facts", "note": "黔莊 貴州牛羊粉 池袋店（2026-04-06オープン）: 出典ページを取得できず、本文・営業時間を確認できないため保留", "checked": "2026-12-25"}
+{"url": "https://ikebukuro-times.com/archives/yang-choityuka.html", "reason": "insufficient_facts", "note": "楊 CHOI中華（2026-09-01オープン）: 出典ページを取得できず保留", "checked": "2026-12-25"}
+{"url": "https://ikebukuro-times.com/archives/yajingwang-niuroubing.html", "reason": "insufficient_facts", "note": "何氏秘制鴨頸王 牛肉餅（2026-09オープン）: 出典ページを取得できず保留", "checked": "2026-12-25"}
+{"url": "https://rocketnews24.com/2026/02/01/2642681/", "reason": "insufficient_facts", "note": "大新疆（D:vort池袋8F）: 同じ8階に2026-10-21から鉄帽焼肉が営業しており、現存を確認できないため未掲載", "checked": "2026-12-25"}
