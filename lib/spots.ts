@@ -7,6 +7,7 @@ import {
   type ArticleShop,
   type EventArticle,
 } from "./articles"
+import { GOURMET_SPOTS } from "./gourmet-spots"
 
 export type Spot = {
   /** URL segment under /spots/. */
@@ -28,6 +29,8 @@ export type Spot = {
   linkTerms?: string[]
   /** The spot this one is inside, e.g. 噴水広場 → 専門店街アルパ. */
   parent?: string
+  /** Marks a single restaurant or shop whose articles carry no shop record. */
+  isShop?: boolean
 }
 
 /**
@@ -329,6 +332,7 @@ export const SPOTS: Spot[] = [
   },
   {
     id: "rokurinsha-ikebukuro",
+    parent: "links-ikebukuro",
     name: "六厘舎 池袋店",
     shortName: "六厘舎",
     topic: "ラーメン",
@@ -926,6 +930,7 @@ export const SPOTS: Spot[] = [
       "豚肉を使わないハラール中華、回族料理の店。平日のランチには副菜の食べ放題が付く。",
     match: ["アリヤ清真美食"],
   },
+  ...GOURMET_SPOTS,
 ]
 
 /**
@@ -1042,6 +1047,39 @@ export const getParentSpot = (spot: Spot): Spot | undefined =>
 /** Published spots whose nearest published ancestor is this spot. */
 export const getChildSpots = (spot: Spot): Spot[] =>
   getSpots().filter((s) => s.id !== spot.id && getParentSpot(s)?.id === spot.id)
+
+let shopSpotIds: Set<string> | undefined
+
+/** Whether the spot is a single restaurant or shop rather than a venue. */
+export const isShopSpot = (spot: Spot): boolean =>
+  (shopSpotIds ??= new Set(
+    getSpots()
+      .filter((s) => s.isShop || getSpotFacts(s).shop)
+      .map((s) => s.id)
+  )).has(spot.id)
+
+/**
+ * Published spots in the same area, outside the spot's own family: those in
+ * the same building first, then those of the same type (shop or venue).
+ */
+export const getNearbySpots = (spot: Spot, limit = 24): Spot[] => {
+  const parent = getParentSpot(spot)
+  const family = new Set([
+    spot.id,
+    parent?.id,
+    ...getChildSpots(spot).map((s) => s.id),
+  ])
+  const rank = (s: Spot) =>
+    parent && s.parent === parent.id
+      ? 0
+      : isShopSpot(s) === isShopSpot(spot)
+        ? 1
+        : 2
+  return getSpotsByArea(spot.area)
+    .filter((s) => !family.has(s.id))
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, limit)
+}
 
 /** Published spots in an area. */
 export const getSpotsByArea = (area: AreaId): Spot[] =>

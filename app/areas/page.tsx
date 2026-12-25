@@ -4,7 +4,7 @@ import { PageHeader } from "@/components/page-header"
 import { SpotChips } from "@/components/spot-chips"
 import { AREAS, getAreaIds, getArticlesByArea } from "@/lib/articles"
 import { pageMetadata } from "@/lib/seo"
-import { getSpots } from "@/lib/spots"
+import { getSpots, isShopSpot } from "@/lib/spots"
 
 export const metadata = pageMetadata({
   title: "エリアから探す",
@@ -36,7 +36,10 @@ const Page = () => (
         </li>
       ))}
     </ul>
-    <SpotChips spots={getSpots()} label="スポットから探す" />
+    <SpotChips
+      spots={getSpots().filter((s) => !isShopSpot(s))}
+      label="スポットから探す"
+    />
   </>
 )
 

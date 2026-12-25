@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { PageHeader } from "@/components/page-header"
+import { SpotChips } from "@/components/spot-chips"
 import { AREAS, getAreaIds } from "@/lib/articles"
 import { todayJst } from "@/lib/date"
 import { pageMetadata } from "@/lib/seo"
@@ -8,6 +9,7 @@ import {
   getParentSpot,
   getSpotCurrentEvents,
   getSpotsByArea,
+  isShopSpot,
 } from "@/lib/spots"
 
 export const metadata = pageMetadata({
@@ -20,15 +22,22 @@ export const metadata = pageMetadata({
 const Page = () => {
   const today = todayJst()
   const groups = getAreaIds()
-    .map((area) => ({ area, spots: getSpotsByArea(area) }))
-    .filter((g) => g.spots.length > 0)
+    .map((area) => {
+      const all = getSpotsByArea(area)
+      return {
+        area,
+        spots: all.filter((s) => !isShopSpot(s)),
+        shops: all.filter(isShopSpot),
+      }
+    })
+    .filter((g) => g.spots.length + g.shops.length > 0)
   return (
     <>
       <Breadcrumb items={[{ name: "スポット", href: "/spots/" }]} />
       <PageHeader
         kicker="Spots"
         title="スポットから探す"
-        lead="池袋の主要な施設・会場ごとに、開催中・開催予定のイベントをまとめています。"
+        lead="池袋の主要な施設・会場ごとに、開催中・開催予定のイベントをまとめています。飲食店はエリアごとの一覧から、住所や営業時間を確認できます。"
       />
       <nav className="chips chips--spots" aria-label="エリアへ移動">
         {groups.map(({ area }) => (
@@ -38,7 +47,7 @@ const Page = () => {
         ))}
       </nav>
       <div className="spot-groups">
-        {groups.map(({ area, spots }) => (
+        {groups.map(({ area, spots, shops }) => (
           <section key={area} id={`area-${area}`}>
             <h2>
               <Link href={`/areas/${area}/`}>{AREAS[area].name}</Link>
@@ -66,6 +75,11 @@ const Page = () => {
                 )
               })}
             </ul>
+            <SpotChips
+              spots={shops}
+              label={`${AREAS[area].name}の飲食店（${shops.length}店）`}
+              suffix=""
+            />
           </section>
         ))}
       </div>

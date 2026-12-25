@@ -20,6 +20,7 @@ import { eventItemListJsonLd, pageMetadata } from "@/lib/seo"
 import { absoluteUrl, siteName } from "@/lib/site"
 import {
   getChildSpots,
+  getNearbySpots,
   getParentSpot,
   getSpotArticles,
   getSpotById,
@@ -27,6 +28,7 @@ import {
   getSpotCurrentEvents,
   getSpotFacts,
   getSpots,
+  isShopSpot,
   type Spot,
 } from "@/lib/spots"
 
@@ -81,10 +83,7 @@ const Page = async ({ params }: Props) => {
   const otherNews = others.filter((a) => !isEventArticle(a))
   const parent = getParentSpot(spot)
   const children = getChildSpots(spot)
-  const family = new Set([spot.id, parent?.id, ...children.map((s) => s.id)])
-  const nearby = getSpots().filter(
-    (s) => !family.has(s.id) && s.area === spot.area
-  )
+  const nearby = getNearbySpots(spot)
   // Genres held here, most frequent first, for links to category pages.
   const genreCount = new Map<CategoryId, number>()
   for (const a of getSpotArticles(spot))
@@ -276,7 +275,7 @@ const Page = async ({ params }: Props) => {
           {children.length > 0 && (
             <p>
               施設内には
-              {children.map((c, i) => (
+              {children.slice(0, 8).map((c, i) => (
                 <span key={c.id}>
                   {i > 0 && "、"}
                   <Link href={`/spots/${c.id}/`}>{c.shortName}</Link>
@@ -303,7 +302,8 @@ const Page = async ({ params }: Props) => {
         <nav className="chips" aria-label={`${spot.shortName}の施設`}>
           {children.map((s) => (
             <Link key={s.id} href={`/spots/${s.id}/`} className="chip">
-              {s.shortName}の{s.topic}
+              {s.shortName}
+              {!isShopSpot(s) && `の${s.topic}`}
             </Link>
           ))}
         </nav>
@@ -374,7 +374,8 @@ const Page = async ({ params }: Props) => {
         <nav className="chips" aria-label="同じエリアのスポット">
           {nearby.map((s) => (
             <Link key={s.id} href={`/spots/${s.id}/`} className="chip">
-              {s.shortName}のイベント
+              {s.shortName}
+              {!isShopSpot(s) && "のイベント"}
             </Link>
           ))}
           <Link href="/spots/" className="chip">
