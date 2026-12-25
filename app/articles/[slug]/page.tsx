@@ -585,7 +585,13 @@ const Page = async ({ params }: Props) => {
               <dt>料金</dt>
               <dd>{e.price}</dd>
               <dt>予約</dt>
-              <dd>{e.reservation ? "チケット・予約が必要" : "不要"}</dd>
+              <dd>
+                {typeof e.reservation === "string"
+                  ? e.reservation
+                  : e.reservation
+                    ? "チケット・予約が必要"
+                    : "不要"}
+              </dd>
             </dl>
             {e.latitude != null && e.longitude != null && (
               <PlaceMap

@@ -107,7 +107,8 @@ export type ArticleEvent = {
   hours?: string
   price: string
   free: boolean
-  reservation: boolean
+  /** 真偽値は「必要／不要」、文字列は予約条件としてそのまま表示する */
+  reservation: boolean | string
 }
 
 /** Shop introduced by a shop article (新店・店舗紹介). */
