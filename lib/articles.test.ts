@@ -13,6 +13,7 @@ import {
   getEventMonths,
   getEventsInMonth,
   getEventStatus,
+  getNewYearEvents,
   getEventsWithin,
   getOngoingEvents,
   getRelatedArticles,
@@ -245,5 +246,27 @@ describe("monthly event pages", () => {
         expect((a.event.endDate ?? "9999-12-31") >= `${m}-01`).toBe(true)
       }
     }
+  })
+})
+
+describe("getNewYearEvents", () => {
+  const today = "2026-12-27"
+  const groups = getNewYearEvents(today)
+  const rest = [...groups.yearEnd, ...groups.sanganichi, ...groups.january]
+
+  it("lists every running season event exactly once", () => {
+    expect(groups.specials.length + rest.length).toBe(groups.all.length)
+    expect(new Set(slugs([...groups.specials, ...rest])).size).toBe(
+      groups.all.length
+    )
+  })
+
+  it("picks out 年末年始 specials and drops ended events", () => {
+    expect(slugs(groups.specials)).toContain(
+      "sunshine60-observatory-hatsuhinode-2027"
+    )
+    expect(groups.all.every((a) => (a.event.endDate ?? "9999") >= today)).toBe(
+      true
+    )
   })
 })

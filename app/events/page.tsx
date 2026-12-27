@@ -64,6 +64,7 @@ const Page = () => {
         ]
       : []),
     { href: "/events/free/", label: "無料", count: undefined },
+    { href: "/events/nenmatsu-nenshi/", label: "年末年始", count: undefined },
   ]
 
   const genres = getCurrentEventCountsByCategory(today).filter(

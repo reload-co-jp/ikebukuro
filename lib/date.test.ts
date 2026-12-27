@@ -5,6 +5,7 @@ import {
   formatMonth,
   isMonthKey,
   monthRange,
+  newYearSeason,
   daysBetween,
   formatLongDate,
   formatPeriod,
@@ -84,5 +85,24 @@ describe("month helpers", () => {
     expect(formatMonth("2026-11")).toBe("2026年11月")
     expect(isMonthKey("2026-11")).toBe(true)
     expect(isMonthKey("2026-13")).toBe(false)
+  })
+})
+
+describe("newYearSeason", () => {
+  it("runs from Dec 26 through 成人の日", () => {
+    expect(newYearSeason("2026-12-27")).toEqual({
+      start: "2026-12-26",
+      end: "2027-01-11",
+      newYear: 2027,
+    })
+    expect(newYearSeason("2027-01-11").end).toBe("2027-01-11")
+  })
+
+  it("looks ahead to the next season once 成人の日 has passed", () => {
+    expect(newYearSeason("2027-01-12")).toEqual({
+      start: "2027-12-26",
+      end: "2028-01-10",
+      newYear: 2028,
+    })
   })
 })

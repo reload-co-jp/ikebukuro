@@ -85,3 +85,28 @@ export const formatMonth = (month: string): string => {
 
 export const isMonthKey = (value: string): boolean =>
   /^\d{4}-(0[1-9]|1[0-2])$/.test(value)
+
+/** Second Monday of January (成人の日) of `year`. */
+const comingOfAgeDay = (year: number): string => {
+  const jan1 = parse(`${year}-01-01`).getUTCDay()
+  const firstMonday = 1 + ((8 - jan1) % 7)
+  return `${year}-01-${String(firstMonday + 7).padStart(2, "0")}`
+}
+
+/**
+ * The 年末年始 holiday season shown on /events/nenmatsu-nenshi/: from Dec 26
+ * through 成人の日. Until that day passes it is the current season; after
+ * it, the page looks ahead to the next one.
+ */
+export const newYearSeason = (
+  today: string
+): { start: string; end: string; newYear: number } => {
+  const year = Number(today.slice(0, 4))
+  const end = comingOfAgeDay(year)
+  const newYear = today <= end ? year : year + 1
+  return {
+    start: `${newYear - 1}-12-26`,
+    end: comingOfAgeDay(newYear),
+    newYear,
+  }
+}

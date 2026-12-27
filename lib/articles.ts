@@ -1,6 +1,13 @@
 import articlesData from "../data/articles.json"
 import redirectsData from "../data/redirects.json"
-import { addDays, addMonths, monthOf, monthRange, weekendRange } from "./date"
+import {
+  addDays,
+  addMonths,
+  monthOf,
+  monthRange,
+  newYearSeason,
+  weekendRange,
+} from "./date"
 
 export const AREAS = {
   east: {
@@ -278,6 +285,54 @@ export const getEventMonths = (today: string, horizon = 3): string[] => {
   for (let m = first; m <= last; m = addMonths(m, 1))
     if (getEventsInMonth(m).length > 0) months.push(m)
   return months
+}
+
+/** Words that mark an event as a 年末年始 special (初売り, 正月イベント …). */
+const NEW_YEAR_WORDS =
+  /正月|新春|年末|年始|初売|福袋|カウントダウン|初日の出|大晦日|新年|お年玉|三が日|書き初め|獅子舞|初詣|初夢|七福神|門松|冬休み/
+
+export const isNewYearSpecial = (a: EventArticle): boolean =>
+  NEW_YEAR_WORDS.test([a.title, a.event.name, ...a.tags].join(" "))
+
+/**
+ * Events for the 年末年始 page, split so each event appears once:
+ * `specials` are 年末年始-themed events; the rest are grouped into events
+ * ending before New Year's Day, events open during 三が日 (1/1〜1/3), and
+ * events starting after it. Events that have already ended are left out.
+ */
+export const getNewYearEvents = (today: string) => {
+  const season = newYearSeason(today)
+  const newYearsDay = `${season.newYear}-01-01`
+  const sanganichiEnd = `${season.newYear}-01-03`
+  const events = getEventArticles()
+    .filter(
+      (a) =>
+        overlaps(a.event, season.start, season.end) &&
+        (a.event.endDate ?? FAR_FUTURE) >= today
+    )
+    .sort(byStartAsc)
+  // Specials that start during the season are the news; long runs follow.
+  const specials = [
+    ...events.filter(
+      (a) => isNewYearSpecial(a) && a.event.startDate >= season.start
+    ),
+    ...events
+      .filter((a) => isNewYearSpecial(a) && a.event.startDate < season.start)
+      .sort(byEndAsc),
+  ]
+  const rest = events.filter((a) => !isNewYearSpecial(a))
+  return {
+    season,
+    specials,
+    yearEnd: rest
+      .filter((a) => (a.event.endDate ?? FAR_FUTURE) < newYearsDay)
+      .sort(byEndAsc),
+    sanganichi: rest.filter((a) =>
+      overlaps(a.event, newYearsDay, sanganichiEnd)
+    ),
+    january: rest.filter((a) => a.event.startDate > sanganichiEnd),
+    all: events,
+  }
 }
 
 export const getArticlesByArea = (area: AreaId): Article[] =>

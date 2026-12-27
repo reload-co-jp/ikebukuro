@@ -19,6 +19,7 @@ export const SIDEBAR_NAV = [
   { href: "/events/this-weekend/", label: "今週末のイベント" },
   { href: "/events/this-week/", label: "1週間以内のイベント" },
   { href: "/events/free/", label: "無料イベント" },
+  { href: "/events/nenmatsu-nenshi/", label: "年末年始のイベント" },
   { href: "/events/", label: "イベント一覧" },
   { href: "/categories/anime/", label: "アニメ・マンガ" },
   { href: "/categories/collab/", label: "コラボカフェ・POPUP" },
