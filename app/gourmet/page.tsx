@@ -2,13 +2,17 @@ import Link from "next/link"
 import { Breadcrumb } from "@/components/breadcrumb"
 import { PageHeader } from "@/components/page-header"
 import { CATEGORIES } from "@/lib/articles"
-import { getGenreArticles, getGourmetGenres } from "@/lib/gourmet"
+import {
+  getGenreArticles,
+  getGenreShops,
+  getGourmetGenres,
+} from "@/lib/gourmet"
 import { pageMetadata } from "@/lib/seo"
 
 export const metadata = pageMetadata({
-  title: "池袋グルメをジャンルから探す ラーメン・焼肉・スイーツ・物産展",
+  title: "池袋グルメをジャンルから探す ラーメン・カフェ・居酒屋・寿司・焼肉",
   description:
-    "池袋のラーメン、焼肉、スイーツ・パン、物産展・グルメフェス、デパ地下など、グルメの新店・イベント情報をジャンル別にまとめています。",
+    "池袋のラーメン、カフェ・喫茶店、居酒屋、寿司、焼肉、ガチ中華、スイーツなど、飲食店の住所・営業時間と新店・イベント情報をジャンル別にまとめています。",
   path: "/gourmet/",
 })
 
@@ -23,7 +27,7 @@ const Page = () => (
     <PageHeader
       kicker="Gourmet"
       title="池袋グルメをジャンルから探す"
-      lead="ラーメンや焼肉の新店、スイーツのフェア、物産展など、池袋のグルメ情報をジャンルごとにまとめています。"
+      lead="ラーメン、カフェ、居酒屋、寿司などの店舗一覧と、新店、スイーツのフェア、物産展の情報をジャンルごとにまとめています。"
     />
     <ul className="area-cards">
       {getGourmetGenres().map((g) => (
@@ -32,7 +36,11 @@ const Page = () => (
             <h2>
               池袋の{g.name}
               <span className="area-list__count">
-                （{getGenreArticles(g).length}件）
+                （
+                {getGenreShops(g).length > 0
+                  ? `${getGenreShops(g).length}店`
+                  : `${getGenreArticles(g).length}件`}
+                ）
               </span>
             </h2>
             <p>{g.description}</p>

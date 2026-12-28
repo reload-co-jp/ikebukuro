@@ -18,6 +18,9 @@
 | `/events/` | 開催中・開催予定のイベント一覧 |
 | `/events/today/` `/events/this-weekend/` `/events/this-week/` `/events/free/` | 日付・条件別のイベント一覧 |
 | `/events/month/[YYYY-MM]/` | 月別のイベント一覧（「池袋イベント 11月」など月指定の検索向け） |
+| `/events/[theme]/` | テーマ別のイベント一覧（コラボカフェ・POP UPストア・原画展・舞台／ライブ・展望台／プラネタリウム・バレンタイン。`lib/topics.ts` の `EVENT_THEMES` で定義） |
+| `/works/` `/works/[work]/` | 作品・キャラクター別の一覧（ちいかわ・サンリオ・ポケモン・呪術廻戦 など。`lib/topics.ts` の `WORKS` で定義し、該当記事が2件以上ある作品を生成） |
+| `/gourmet/` `/gourmet/[genre]/` | グルメのジャンル別一覧（ラーメン・カフェ・居酒屋・寿司 など。`lib/gourmet.ts` で定義。記事の `shop` / `shops` の `cuisine` から店舗一覧を自動生成） |
 | `/articles/` | 新着記事一覧 |
 | `/articles/[slug]/` | 記事詳細（NewsArticle / Event の JSON-LD 付き） |
 | `/areas/` `/areas/[area]/` | エリア別一覧（東口・西口・サンシャインシティ・池袋駅・南長崎・目白・全域） |

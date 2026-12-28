@@ -11,6 +11,7 @@ import { todayJst } from "@/lib/date"
 import { absoluteUrl } from "@/lib/site"
 import { getGourmetGenres } from "@/lib/gourmet"
 import { getSpots } from "@/lib/spots"
+import { getEventThemes, getWorks, topicPath } from "@/lib/topics"
 
 export const dynamic = "force-static"
 
@@ -30,6 +31,9 @@ const sitemap = (): MetadataRoute.Sitemap => {
     daily("/events/this-week/", 0.8),
     daily("/events/free/", 0.8),
     daily("/events/nenmatsu-nenshi/", 0.8),
+    ...getEventThemes().map((t) => daily(topicPath(t), 0.8)),
+    daily("/works/", 0.6),
+    ...getWorks().map((t) => daily(topicPath(t), 0.8)),
     ...getEventMonths(todayJst()).map((m) => daily(`/events/month/${m}/`, 0.7)),
     daily("/articles/", 0.8),
     daily("/areas/", 0.6),
