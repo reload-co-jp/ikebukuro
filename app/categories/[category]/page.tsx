@@ -16,6 +16,7 @@ import { formatMonth, monthOf, todayJst } from "@/lib/date"
 import { pageMetadata } from "@/lib/seo"
 import { getGourmetGenres } from "@/lib/gourmet"
 import { getSpotArticles, getSpots } from "@/lib/spots"
+import { getTopicsForCategory, topicPath } from "@/lib/topics"
 
 type Props = { params: Promise<{ category: string }> }
 
@@ -65,6 +66,7 @@ const Page = async ({ params }: Props) => {
   if (!isCategoryId(category)) notFound()
   const { name, seoTitle, lead } = CATEGORIES[category]
   const today = todayJst()
+  const topics = getTopicsForCategory(category)
   return (
     <>
       <Breadcrumb items={[{ name, href: `/categories/${category}/` }]} />
@@ -79,6 +81,16 @@ const Page = async ({ params }: Props) => {
           {getGourmetGenres().map((g) => (
             <Link key={g.id} href={`/gourmet/${g.id}/`} className="chip">
               池袋の{g.name}
+            </Link>
+          ))}
+        </nav>
+      )}
+      {topics.length > 0 && (
+        <nav className="chips chips--spots" aria-label="テーマ・作品から探す">
+          <span className="chips__label">テーマ・作品から探す</span>
+          {topics.map((t) => (
+            <Link key={t.id} href={topicPath(t)} className="chip">
+              池袋の{t.name}
             </Link>
           ))}
         </nav>

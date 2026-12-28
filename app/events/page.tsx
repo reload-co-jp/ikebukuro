@@ -15,6 +15,12 @@ import {
 import { formatLongDate, formatMonth, monthOf, todayJst } from "@/lib/date"
 import { jsonLdScript } from "@/lib/json-ld"
 import { eventItemListJsonLd, pageMetadata } from "@/lib/seo"
+import {
+  getEventThemes,
+  getTopicCurrentEvents,
+  getWorks,
+  topicPath,
+} from "@/lib/topics"
 import { getSpotById, getSpotCurrentEvents, getSpots } from "@/lib/spots"
 
 // Evaluated at build time; the site is rebuilt daily so the month stays fresh.
@@ -125,6 +131,27 @@ const Page = () => {
           ))}
         </nav>
       )}
+
+      <nav aria-label="テーマで探す" className="chips chips--spots">
+        <span className="chips__label">テーマで探す</span>
+        {getEventThemes().map((t) => (
+          <Link key={t.id} href={topicPath(t)} className="chip">
+            {t.name}（{getTopicCurrentEvents(t, today).length}件）
+          </Link>
+        ))}
+      </nav>
+
+      <nav aria-label="作品・キャラクターで探す" className="chips chips--spots">
+        <span className="chips__label">作品・キャラクターで探す</span>
+        {getWorks().map((t) => (
+          <Link key={t.id} href={topicPath(t)} className="chip">
+            {t.name}
+          </Link>
+        ))}
+        <Link href="/works/" className="chip">
+          作品一覧
+        </Link>
+      </nav>
 
       {venues.length > 0 && (
         <nav aria-label="会場で探す" className="chips chips--spots">
