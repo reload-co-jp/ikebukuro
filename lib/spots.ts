@@ -8,6 +8,7 @@ import {
   type EventArticle,
 } from "./articles"
 import { GOURMET_SPOTS } from "./gourmet-spots"
+import { SPOT_INFO, type SpotInfo } from "./spot-info"
 
 export type Spot = {
   /** URL segment under /spots/. */
@@ -101,6 +102,8 @@ export const SPOTS: Spot[] = [
     shortName: "展示ホール",
     topic: "イベント・展示会",
     area: "sunshine",
+    address:
+      "東京都豊島区東池袋3-1 サンシャインシティ ワールドインポートマートビル・文化会館ビル",
     description:
       "サンシャインシティのワールドインポートマートビルと文化会館ビルにある展示ホールA〜D。全国の物産展、アニメ・マンガの展覧会、即売会や体験型イベントの会場になる。",
     match: ["展示ホール"],
@@ -112,6 +115,8 @@ export const SPOTS: Spot[] = [
     shortName: "サンシャイン水族館",
     topic: "イベント・特別展",
     area: "sunshine",
+    address:
+      "東京都豊島区東池袋3-1 サンシャインシティ ワールドインポートマートビル屋上",
     description:
       "サンシャインシティ ワールドインポートマートビル屋上にある都市型水族館。季節の特別展やアニメ・ゲームとのコラボイベントを定期的に開催している。",
     match: ["サンシャイン水族館"],
@@ -123,6 +128,7 @@ export const SPOTS: Spot[] = [
     shortName: "てんぼうパーク",
     topic: "イベント",
     area: "sunshine",
+    address: "東京都豊島区東池袋3-1 サンシャインシティ サンシャイン60 60階",
     description:
       "サンシャイン60の60階、海抜251mにある展望台。芝生エリアのある「公園」がテーマで、季節イベントやコラボ企画、初日の出の特別営業などを行う。",
     match: ["てんぼうパーク", "サンシャイン60展望台"],
@@ -162,6 +168,8 @@ export const SPOTS: Spot[] = [
     shortName: "Cross Store 東京",
     topic: "POP UP・イベント",
     area: "sunshine",
+    address:
+      "東京都豊島区東池袋3-1-3 サンシャインシティ ワールドインポートマートビル3F",
     description:
       "サンシャインシティ ワールドインポートマートビル3階にあるバンダイナムコの大型ショップ。アニメ・ゲーム作品の体験型イベントやPOP UPを入れ替わりで開催している。",
     match: ["Cross Store"],
@@ -185,6 +193,7 @@ export const SPOTS: Spot[] = [
     shortName: "サンシャインシティアルタ",
     topic: "POP UP・イベント",
     area: "sunshine",
+    address: "東京都豊島区東池袋3-1-1",
     description:
       "サンシャインシティ内の商業ゾーン。1階のイベントスペースでゲーム・キャラクターのPOP UPなどが開かれる。",
     match: ["サンシャインシティアルタ"],
@@ -196,6 +205,7 @@ export const SPOTS: Spot[] = [
     shortName: "ちいかわパーク",
     topic: "イベント",
     area: "sunshine",
+    address: "東京都豊島区東池袋3-3-5 サンシャインシティ アネックスB1F・1F",
     description:
       "サンシャインシティ アネックスにある「ちいかわ」の常設施設。季節ごとの限定イベントやグッズを展開している。",
     match: ["ちいかわパーク"],
@@ -243,8 +253,19 @@ export const SPOTS: Spot[] = [
     area: "east",
     address: "東京都豊島区南池袋1-28-1",
     description:
-      "池袋駅東口に直結する百貨店。催事やフロアリニューアルのほか、別館の三省堂書店 池袋本店ではマンガ・アニメのPOP UPも開かれる。",
+      "池袋駅東口に直結する百貨店。催事やフロアリニューアルの話題が多い。別館でマンガ・アニメのPOP UPを開いてきた三省堂書店 池袋本店は、2026年12月31日で営業を終了。",
     match: ["西武池袋本店", "三省堂書店 池袋本店"],
+  },
+  {
+    id: "ikebukuro-loft",
+    name: "池袋ロフト",
+    shortName: "池袋ロフト",
+    topic: "POP UP・イベント",
+    area: "east",
+    address: "東京都豊島区南池袋1-28-1",
+    description:
+      "池袋駅東口にある生活雑貨店ロフトの池袋の店舗。11階の売場などで、アニメ作品の描き下ろしグッズを先行販売するPOP UP STOREが開かれる。",
+    match: ["池袋ロフト"],
   },
   {
     id: "ikebukuro-parco",
@@ -296,6 +317,7 @@ export const SPOTS: Spot[] = [
     shortName: "グランドスケープ池袋",
     topic: "コラボカフェ",
     area: "east",
+    address: "東京都豊島区東池袋1-30-3",
     description:
       "池袋駅東口の複合ビル。THEキャラCAFEやカプコンカフェが入り、アニメ・ゲームのコラボカフェが入れ替わりで開かれる。",
     match: ["グランドスケープ池袋"],
@@ -306,6 +328,8 @@ export const SPOTS: Spot[] = [
     shortName: "HUMAXシネマズ",
     topic: "上映・イベント",
     area: "east",
+    address:
+      "東京都豊島区東池袋1-22-10 ヒューマックスパビリオン 池袋サンシャイン60通り 6F・8F",
     description:
       "池袋駅東口のシネマコンプレックス。新作のほか、特集上映や映画祭、舞台挨拶つきの上映を行う。",
     match: ["HUMAXシネマズ"],
@@ -326,6 +350,7 @@ export const SPOTS: Spot[] = [
     shortName: "タワレコカフェ池袋",
     topic: "コラボカフェ",
     area: "east",
+    address: "東京都豊島区南池袋2-22-1",
     description:
       "タワーレコードが運営するカフェの池袋店。アーティストやアニメとのコラボメニューを期間限定で提供している。",
     match: ["TOWER RECORDS CAFE 池袋"],
@@ -486,9 +511,22 @@ export const SPOTS: Spot[] = [
     shortName: "Hareza池袋",
     topic: "イベント",
     area: "east",
+    address: "東京都豊島区東池袋1-19-1",
     description:
       "劇場・ホール・シネコンが集まるHareza池袋と、隣接する中池袋公園。アニメのコラボ企画や公園でのイベントがよく開かれる。",
     match: ["Hareza", "ハレザ", "中池袋公園", "としま区民センター"],
+  },
+  {
+    id: "harevutai",
+    parent: "hareza-ikebukuro",
+    name: "harevutai",
+    shortName: "harevutai",
+    topic: "ライブ・イベント",
+    area: "east",
+    address: "東京都豊島区東池袋1-19-1 Hareza池袋1F",
+    description:
+      "Hareza池袋1階にある、ポニーキャニオン運営の約500人収容のライブ劇場。透過スクリーンと配信設備を常設し、バーチャルシンガーの3Dライブなどが開かれる。",
+    match: ["harevutai"],
   },
   {
     id: "anime-tokyo-station",
@@ -496,6 +534,7 @@ export const SPOTS: Spot[] = [
     shortName: "アニメ東京ステーション",
     topic: "企画展・イベント",
     area: "east",
+    address: "東京都豊島区南池袋2-25-5 藤久ビル東五号館 B1F〜2F",
     description:
       "日本のアニメの歴史と最新作を紹介する池袋の施設。人気作品の企画展や上映会、ワークショップを開催している。",
     match: ["アニメ東京ステーション"],
@@ -532,6 +571,18 @@ export const SPOTS: Spot[] = [
     description:
       "池袋駅西口から徒歩約7分のキャンパス。赤レンガの校舎とクリスマスのイルミネーションで知られ、一般向けのオープンデーやコンサートを開く。",
     match: ["立教大学"],
+  },
+  {
+    id: "ike-biz",
+    linkTerms: ["としま産業振興プラザ"],
+    name: "としま産業振興プラザ（IKE・Biz）",
+    shortName: "IKE・Biz",
+    topic: "イベント",
+    area: "west",
+    address: "東京都豊島区西池袋2-37-4",
+    description:
+      "池袋駅の南西、西池袋2丁目にある豊島区の施設。7階に区立郷土資料館があり、特産品販売やコンサートでにぎわう「イケビズフェスタ」などが開かれる。",
+    match: ["としま産業振興プラザ", "IKE・Biz"],
   },
   {
     id: "ichikakuya-ikebukuro-nishiguchi",
@@ -626,6 +677,7 @@ export const SPOTS: Spot[] = [
     shortName: "トキワ荘",
     topic: "企画展・イベント",
     area: "tokiwaso",
+    address: "東京都豊島区南長崎3-9-22",
     description:
       "手塚治虫らが暮らしたアパートを再現した豊島区立トキワ荘マンガミュージアムと、南長崎のトキワ荘通り周辺。マンガ家の企画展や昭和レトロのイベントが開かれる。",
     match: ["トキワ荘"],
@@ -662,6 +714,17 @@ export const SPOTS: Spot[] = [
     description:
       "JR目白駅から徒歩3分の切手専門の博物館。動物や乗り物などテーマ別の企画展を数か月ごとに入れ替え、ミュージアムショップでは切手グッズも扱う。",
     match: ["切手の博物館"],
+  },
+  {
+    id: "zoshigaya-missionary-museum",
+    name: "雑司が谷旧宣教師館",
+    shortName: "雑司が谷旧宣教師館",
+    topic: "イベント・公開",
+    area: "citywide",
+    address: "東京都豊島区雑司が谷1-25-5",
+    description:
+      "アメリカ人宣教師マッケーレブの住まいだった洋館を公開する、豊島区の施設。クリスマスの飾りつけや、夜間開館とギャラリートークの「ナイトミュージアム」なども行う。",
+    match: ["雑司が谷旧宣教師館"],
   },
   {
     id: "yugi-shokufu",
@@ -1218,5 +1281,28 @@ export const getSpotFacts = (spot: Spot): SpotFacts => {
   return {
     shop,
     ...(event ? { latitude: event.latitude, longitude: event.longitude } : {}),
+  }
+}
+
+/**
+ * What a visitor needs to know: the venue's own entry in SPOT_INFO, then the
+ * shop record from its articles. A spot inside a building falls back to the
+ * building's access, but not to its hours, which rarely are the same.
+ */
+export const getSpotInfo = (spot: Spot): SpotInfo => {
+  const own = SPOT_INFO[spot.id]
+  const { shop } = getSpotFacts(spot)
+  const inherited = getSpotTrail(spot)
+    .slice(0, -1)
+    .reverse()
+    .map((s) => SPOT_INFO[s.id]?.access)
+    .find(Boolean)
+  return {
+    access: own?.access ?? shop?.access ?? inherited,
+    hours: own?.hours ?? shop?.hours,
+    closed: own?.closed ?? shop?.closed,
+    price: own?.price,
+    url: own?.url ?? shop?.url,
+    notice: own?.notice,
   }
 }

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest"
 import { AREAS, getAllArticles, type Article } from "./articles"
 import { GOURMET_SPOTS } from "./gourmet-spots"
+import { SPOT_INFO } from "./spot-info"
 import {
   getChildSpots,
   getSameSpotEvents,
@@ -9,6 +10,7 @@ import {
   linkSpotMentions,
   getSpotArticles,
   getSpotFacts,
+  getSpotInfo,
   getSpotCurrentEvents,
   getSpotForArticle,
   getNearbySpots,
@@ -284,5 +286,28 @@ describe("restaurant spots", () => {
       expect(s.area).toBe(alpa.area)
       expect(children.has(s.id)).toBe(false)
     }
+  })
+})
+
+describe("spot info", () => {
+  const byId = new Map(getSpots().map((s) => [s.id, s]))
+
+  it("belongs to published spots and has https official pages", () => {
+    for (const [id, info] of Object.entries(SPOT_INFO)) {
+      expect(byId.has(id), id).toBe(true)
+      if (info.url) expect(info.url).toMatch(/^https:\/\//)
+    }
+  })
+
+  it("prefers the venue's own entry and falls back to the shop record", () => {
+    expect(getSpotInfo(byId.get("kitte-museum")!).hours).toBe("10:30〜17:00")
+    const shop = byId.get("takase-ikebukuro")!
+    expect(getSpotInfo(shop).hours).toBe(getSpotFacts(shop).shop?.hours)
+  })
+
+  it("inherits access, but not hours, from the building", () => {
+    const plaza = getSpotInfo(byId.get("sunshine-city-fountain-plaza")!)
+    expect(plaza.access).toBe(SPOT_INFO["sunshine-city"].access)
+    expect(plaza.hours).toBeUndefined()
   })
 })
