@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { ArticleGrid } from "@/components/article-card"
 import { EventTimeline } from "@/components/event-timeline"
 import { Breadcrumb } from "@/components/breadcrumb"
+import { LinkChips } from "@/components/link-chips"
 import { PageHeader, Section } from "@/components/page-header"
 import { googleMapsUrl, PlaceMap } from "@/components/place-map"
 import {
@@ -14,10 +15,17 @@ import {
   isEventArticle,
   type CategoryId,
 } from "@/lib/articles"
-import { formatMonth, monthOf, todayJst } from "@/lib/date"
+import { formatLongDate, formatMonth, monthOf, todayJst } from "@/lib/date"
 import { jsonLdScript } from "@/lib/json-ld"
+import {
+  genreLink,
+  getGenresForSpot,
+  getTopicsForSpot,
+  topicLink,
+} from "@/lib/links"
 import { eventItemListJsonLd, pageMetadata } from "@/lib/seo"
 import { absoluteUrl, siteName } from "@/lib/site"
+import { SPOT_INFO, SPOT_INFO_CHECKED_AT } from "@/lib/spot-info"
 import {
   getChildSpots,
   getNearbySpots,
@@ -27,6 +35,7 @@ import {
   getSpotTrail,
   getSpotCurrentEvents,
   getSpotFacts,
+  getSpotInfo,
   getSpots,
   isShopSpot,
   type Spot,
@@ -53,13 +62,13 @@ export const generateMetadata = async ({
     .slice(0, 3)
     .map((a) => a.event.name)
     .join("、")
-  const shop = getSpotFacts(spot).shop
+  const { hours } = getSpotInfo(spot)
   return pageMetadata({
     title: titleOf(spot, today),
     description:
       current.length > 0
         ? `${spot.name}で開催中・開催予定の${spot.topic}${current.length}件をまとめました。${names ? `${names}など。` : ""}会期・料金・予約の有無を公式情報をもとに掲載しています。`
-        : `${spot.description}${shop?.hours ? `営業時間は${shop.hours}。` : ""}${spot.address ? `所在地は${spot.address}。` : ""}関連記事と周辺のイベント情報をまとめています。`,
+        : `${spot.description}${hours ? `営業時間は${hours}。` : ""}${spot.address ? `所在地は${spot.address}。` : ""}関連記事と周辺のイベント情報をまとめています。`,
     path: `/spots/${spot.id}/`,
   })
 }
@@ -93,6 +102,7 @@ const Page = async ({ params }: Props) => {
   const articles = getSpotArticles(spot)
   const facts = getSpotFacts(spot)
   const shop = facts.shop
+  const info = getSpotInfo(spot)
   const hasMap = facts.latitude != null && facts.longitude != null
   // With nothing on now, show what is on nearby so the page stays useful.
   const areaEvents =
@@ -107,10 +117,10 @@ const Page = async ({ params }: Props) => {
     name: spot.name,
     description: spot.description,
     url: absoluteUrl(path),
+    ...(info.url ? { sameAs: info.url } : {}),
     ...(shop
       ? {
           servesCuisine: shop.cuisine,
-          ...(shop.url ? { sameAs: shop.url } : {}),
           ...(shop.budget ? { priceRange: shop.budget } : {}),
         }
       : {}),
@@ -183,6 +193,12 @@ const Page = async ({ params }: Props) => {
             : spot.description
         }
       />
+      {info.notice && (
+        <p className="spot-alert" role="note">
+          <strong>お知らせ：</strong>
+          {info.notice}
+        </p>
+      )}
       <dl className="spot-info">
         <dt>エリア</dt>
         <dd>
@@ -202,22 +218,28 @@ const Page = async ({ params }: Props) => {
             <dd>{spot.address ?? shop?.address}</dd>
           </>
         )}
-        {shop?.access && (
+        {info.access && (
           <>
             <dt>アクセス</dt>
-            <dd>{shop.access}</dd>
+            <dd>{info.access}</dd>
           </>
         )}
-        {shop?.hours && (
+        {info.hours && (
           <>
             <dt>営業時間</dt>
-            <dd>{shop.hours}</dd>
+            <dd>{info.hours}</dd>
           </>
         )}
-        {shop?.closed && (
+        {info.closed && (
           <>
             <dt>定休日</dt>
-            <dd>{shop.closed}</dd>
+            <dd>{info.closed}</dd>
+          </>
+        )}
+        {info.price && (
+          <>
+            <dt>料金</dt>
+            <dd>{info.price}</dd>
           </>
         )}
         {shop?.budget && (
@@ -226,20 +248,22 @@ const Page = async ({ params }: Props) => {
             <dd>{shop.budget}</dd>
           </>
         )}
-        {shop?.url && (
+        {info.url && (
           <>
             <dt>公式</dt>
             <dd>
-              <a href={shop.url} target="_blank" rel="noopener noreferrer">
+              <a href={info.url} target="_blank" rel="noopener noreferrer">
                 公式ページ
               </a>
             </dd>
           </>
         )}
       </dl>
-      {shop && (
+      {(SPOT_INFO[spot.id] || shop) && (
         <p className="notice">
-          ※営業時間などは掲載記事の公開時点の情報です。来店前に公式情報をご確認ください。
+          {SPOT_INFO[spot.id]
+            ? `※営業時間などは${formatLongDate(SPOT_INFO_CHECKED_AT)}に確認した情報です。年末年始や催しにより変わるため、お出かけ前に公式情報をご確認ください。`
+            : "※営業時間などは掲載記事の公開時点の情報です。来店前に公式情報をご確認ください。"}
         </p>
       )}
       {hasMap && (
@@ -261,8 +285,9 @@ const Page = async ({ params }: Props) => {
             {parent ? `${parent.name}内の` : ""}スポット。
             {(spot.address ?? shop?.address) &&
               `所在地は${spot.address ?? shop?.address}。`}
-            {shop?.hours && `営業時間は${shop.hours}`}
-            {shop?.hours && (shop.closed ? `、定休日は${shop.closed}。` : "。")}
+            {info.hours && `営業時間は${info.hours}。`}
+            {info.closed && `定休日：${info.closed}。`}
+            {info.access && `アクセス：${info.access}。`}
           </p>
           <p>
             {siteName}では{spot.shortName}に関する記事を{articles.length}
@@ -358,6 +383,13 @@ const Page = async ({ params }: Props) => {
           <ArticleGrid articles={areaEvents} today={today} headingLevel={3} />
         </Section>
       )}
+      <LinkChips
+        links={[
+          ...getGenresForSpot(spot).slice(0, 6).map(genreLink),
+          ...getTopicsForSpot(spot).slice(0, 8).map(topicLink),
+        ]}
+        label={shop ? "同じジャンルのお店を探す" : "テーマ・作品から探す"}
+      />
       {genres.length > 0 && (
         <nav className="chips" aria-label="ジャンルから探す">
           {genres.map((c) => (

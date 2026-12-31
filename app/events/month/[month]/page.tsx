@@ -3,11 +3,15 @@ import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArticleGrid } from "@/components/article-card"
 import { Breadcrumb } from "@/components/breadcrumb"
+import { LinkChips } from "@/components/link-chips"
 import { PageHeader } from "@/components/page-header"
 import { getEventMonths, getEventsInMonth } from "@/lib/articles"
 import { formatMonth, isMonthKey, todayJst } from "@/lib/date"
 import { jsonLdScript } from "@/lib/json-ld"
+import { topicLink } from "@/lib/links"
 import { eventItemListJsonLd, pageMetadata } from "@/lib/seo"
+
+import { getEventThemes } from "@/lib/topics"
 
 type Props = { params: Promise<{ month: string }> }
 
@@ -96,6 +100,19 @@ const Page = async ({ params }: Props) => {
         today={today}
         empty={`${formatMonth(month)}のイベント情報はまだありません。`}
         headingLevel={2}
+      />
+      <LinkChips
+        links={months
+          .filter((m) => m !== month)
+          .map((m) => ({
+            href: `/events/month/${m}/`,
+            label: `${formatMonth(m)}のイベント`,
+          }))}
+        label="ほかの月"
+      />
+      <LinkChips
+        links={getEventThemes().map(topicLink)}
+        label="テーマから探す"
       />
     </>
   )

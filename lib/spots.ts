@@ -8,6 +8,7 @@ import {
   type EventArticle,
 } from "./articles"
 import { GOURMET_SPOTS } from "./gourmet-spots"
+import { SPOT_INFO, type SpotInfo } from "./spot-info"
 
 export type Spot = {
   /** URL segment under /spots/. */
@@ -101,6 +102,8 @@ export const SPOTS: Spot[] = [
     shortName: "展示ホール",
     topic: "イベント・展示会",
     area: "sunshine",
+    address:
+      "東京都豊島区東池袋3-1 サンシャインシティ ワールドインポートマートビル・文化会館ビル",
     description:
       "サンシャインシティのワールドインポートマートビルと文化会館ビルにある展示ホールA〜D。全国の物産展、アニメ・マンガの展覧会、即売会や体験型イベントの会場になる。",
     match: ["展示ホール"],
@@ -112,6 +115,8 @@ export const SPOTS: Spot[] = [
     shortName: "サンシャイン水族館",
     topic: "イベント・特別展",
     area: "sunshine",
+    address:
+      "東京都豊島区東池袋3-1 サンシャインシティ ワールドインポートマートビル屋上",
     description:
       "サンシャインシティ ワールドインポートマートビル屋上にある都市型水族館。季節の特別展やアニメ・ゲームとのコラボイベントを定期的に開催している。",
     match: ["サンシャイン水族館"],
@@ -123,6 +128,7 @@ export const SPOTS: Spot[] = [
     shortName: "てんぼうパーク",
     topic: "イベント",
     area: "sunshine",
+    address: "東京都豊島区東池袋3-1 サンシャインシティ サンシャイン60 60階",
     description:
       "サンシャイン60の60階、海抜251mにある展望台。芝生エリアのある「公園」がテーマで、季節イベントやコラボ企画、初日の出の特別営業などを行う。",
     match: ["てんぼうパーク", "サンシャイン60展望台"],
@@ -162,6 +168,8 @@ export const SPOTS: Spot[] = [
     shortName: "Cross Store 東京",
     topic: "POP UP・イベント",
     area: "sunshine",
+    address:
+      "東京都豊島区東池袋3-1-3 サンシャインシティ ワールドインポートマートビル3F",
     description:
       "サンシャインシティ ワールドインポートマートビル3階にあるバンダイナムコの大型ショップ。アニメ・ゲーム作品の体験型イベントやPOP UPを入れ替わりで開催している。",
     match: ["Cross Store"],
@@ -185,6 +193,7 @@ export const SPOTS: Spot[] = [
     shortName: "サンシャインシティアルタ",
     topic: "POP UP・イベント",
     area: "sunshine",
+    address: "東京都豊島区東池袋3-1-1",
     description:
       "サンシャインシティ内の商業ゾーン。1階のイベントスペースでゲーム・キャラクターのPOP UPなどが開かれる。",
     match: ["サンシャインシティアルタ"],
@@ -196,6 +205,7 @@ export const SPOTS: Spot[] = [
     shortName: "ちいかわパーク",
     topic: "イベント",
     area: "sunshine",
+    address: "東京都豊島区東池袋3-3-5 サンシャインシティ アネックスB1F・1F",
     description:
       "サンシャインシティ アネックスにある「ちいかわ」の常設施設。季節ごとの限定イベントやグッズを展開している。",
     match: ["ちいかわパーク"],
@@ -243,8 +253,19 @@ export const SPOTS: Spot[] = [
     area: "east",
     address: "東京都豊島区南池袋1-28-1",
     description:
-      "池袋駅東口に直結する百貨店。催事やフロアリニューアルのほか、別館の三省堂書店 池袋本店ではマンガ・アニメのPOP UPも開かれる。",
+      "池袋駅東口に直結する百貨店。催事やフロアリニューアルの話題が多い。別館でマンガ・アニメのPOP UPを開いてきた三省堂書店 池袋本店は、2026年12月31日で営業を終了。",
     match: ["西武池袋本店", "三省堂書店 池袋本店"],
+  },
+  {
+    id: "ikebukuro-loft",
+    name: "池袋ロフト",
+    shortName: "池袋ロフト",
+    topic: "POP UP・イベント",
+    area: "east",
+    address: "東京都豊島区南池袋1-28-1",
+    description:
+      "池袋駅東口にある生活雑貨店ロフトの池袋の店舗。11階の売場などで、アニメ作品の描き下ろしグッズを先行販売するPOP UP STOREが開かれる。",
+    match: ["池袋ロフト"],
   },
   {
     id: "ikebukuro-parco",
@@ -296,6 +317,7 @@ export const SPOTS: Spot[] = [
     shortName: "グランドスケープ池袋",
     topic: "コラボカフェ",
     area: "east",
+    address: "東京都豊島区東池袋1-30-3",
     description:
       "池袋駅東口の複合ビル。THEキャラCAFEやカプコンカフェが入り、アニメ・ゲームのコラボカフェが入れ替わりで開かれる。",
     match: ["グランドスケープ池袋"],
@@ -306,6 +328,8 @@ export const SPOTS: Spot[] = [
     shortName: "HUMAXシネマズ",
     topic: "上映・イベント",
     area: "east",
+    address:
+      "東京都豊島区東池袋1-22-10 ヒューマックスパビリオン 池袋サンシャイン60通り 6F・8F",
     description:
       "池袋駅東口のシネマコンプレックス。新作のほか、特集上映や映画祭、舞台挨拶つきの上映を行う。",
     match: ["HUMAXシネマズ"],
@@ -326,6 +350,7 @@ export const SPOTS: Spot[] = [
     shortName: "タワレコカフェ池袋",
     topic: "コラボカフェ",
     area: "east",
+    address: "東京都豊島区南池袋2-22-1",
     description:
       "タワーレコードが運営するカフェの池袋店。アーティストやアニメとのコラボメニューを期間限定で提供している。",
     match: ["TOWER RECORDS CAFE 池袋"],
@@ -486,9 +511,22 @@ export const SPOTS: Spot[] = [
     shortName: "Hareza池袋",
     topic: "イベント",
     area: "east",
+    address: "東京都豊島区東池袋1-19-1",
     description:
       "劇場・ホール・シネコンが集まるHareza池袋と、隣接する中池袋公園。アニメのコラボ企画や公園でのイベントがよく開かれる。",
     match: ["Hareza", "ハレザ", "中池袋公園", "としま区民センター"],
+  },
+  {
+    id: "harevutai",
+    parent: "hareza-ikebukuro",
+    name: "harevutai",
+    shortName: "harevutai",
+    topic: "ライブ・イベント",
+    area: "east",
+    address: "東京都豊島区東池袋1-19-1 Hareza池袋1F",
+    description:
+      "Hareza池袋1階にある、ポニーキャニオン運営の約500人収容のライブ劇場。透過スクリーンと配信設備を常設し、バーチャルシンガーの3Dライブなどが開かれる。",
+    match: ["harevutai"],
   },
   {
     id: "anime-tokyo-station",
@@ -496,6 +534,7 @@ export const SPOTS: Spot[] = [
     shortName: "アニメ東京ステーション",
     topic: "企画展・イベント",
     area: "east",
+    address: "東京都豊島区南池袋2-25-5 藤久ビル東五号館 B1F〜2F",
     description:
       "日本のアニメの歴史と最新作を紹介する池袋の施設。人気作品の企画展や上映会、ワークショップを開催している。",
     match: ["アニメ東京ステーション"],
@@ -532,6 +571,18 @@ export const SPOTS: Spot[] = [
     description:
       "池袋駅西口から徒歩約7分のキャンパス。赤レンガの校舎とクリスマスのイルミネーションで知られ、一般向けのオープンデーやコンサートを開く。",
     match: ["立教大学"],
+  },
+  {
+    id: "ike-biz",
+    linkTerms: ["としま産業振興プラザ"],
+    name: "としま産業振興プラザ（IKE・Biz）",
+    shortName: "IKE・Biz",
+    topic: "イベント",
+    area: "west",
+    address: "東京都豊島区西池袋2-37-4",
+    description:
+      "池袋駅の南西、西池袋2丁目にある豊島区の施設。7階に区立郷土資料館があり、特産品販売やコンサートでにぎわう「イケビズフェスタ」などが開かれる。",
+    match: ["としま産業振興プラザ", "IKE・Biz"],
   },
   {
     id: "ichikakuya-ikebukuro-nishiguchi",
@@ -626,6 +677,7 @@ export const SPOTS: Spot[] = [
     shortName: "トキワ荘",
     topic: "企画展・イベント",
     area: "tokiwaso",
+    address: "東京都豊島区南長崎3-9-22",
     description:
       "手塚治虫らが暮らしたアパートを再現した豊島区立トキワ荘マンガミュージアムと、南長崎のトキワ荘通り周辺。マンガ家の企画展や昭和レトロのイベントが開かれる。",
     match: ["トキワ荘"],
@@ -662,6 +714,17 @@ export const SPOTS: Spot[] = [
     description:
       "JR目白駅から徒歩3分の切手専門の博物館。動物や乗り物などテーマ別の企画展を数か月ごとに入れ替え、ミュージアムショップでは切手グッズも扱う。",
     match: ["切手の博物館"],
+  },
+  {
+    id: "zoshigaya-missionary-museum",
+    name: "雑司が谷旧宣教師館",
+    shortName: "雑司が谷旧宣教師館",
+    topic: "イベント・公開",
+    area: "citywide",
+    address: "東京都豊島区雑司が谷1-25-5",
+    description:
+      "アメリカ人宣教師マッケーレブの住まいだった洋館を公開する、豊島区の施設。クリスマスの飾りつけや、夜間開館とギャラリートークの「ナイトミュージアム」なども行う。",
+    match: ["雑司が谷旧宣教師館"],
   },
   {
     id: "yugi-shokufu",
@@ -1048,6 +1111,20 @@ export const getParentSpot = (spot: Spot): Spot | undefined =>
 export const getChildSpots = (spot: Spot): Spot[] =>
   getSpots().filter((s) => s.id !== spot.id && getParentSpot(s)?.id === spot.id)
 
+const locations = new Map<string, SpotFacts>()
+
+/** Relative distance for sorting; spots without coordinates come last. */
+const distanceBetween = (a: Spot, b: Spot): number => {
+  const [p, q] = [a, b].map((s) => {
+    if (!locations.has(s.id)) locations.set(s.id, getSpotFacts(s))
+    return locations.get(s.id)!
+  })
+  if (p.latitude == null || p.longitude == null) return 0
+  if (q.latitude == null || q.longitude == null) return Number.MAX_VALUE
+  // A degree of longitude is about 0.81 of a degree of latitude in Tokyo.
+  return Math.hypot(p.latitude - q.latitude, (p.longitude - q.longitude) * 0.81)
+}
+
 let shopSpotIds: Set<string> | undefined
 
 /** Whether the spot is a single restaurant or shop rather than a venue. */
@@ -1060,7 +1137,10 @@ export const isShopSpot = (spot: Spot): boolean =>
 
 /**
  * Published spots in the same area, outside the spot's own family: those in
- * the same building first, then those of the same type (shop or venue).
+ * the same building first, then those of the same type (shop or venue), the
+ * closest first. The last few places go to the spots that follow this one in
+ * the area's list, whatever their distance, so that every spot is linked from
+ * some other: outlying shops are nobody's closest.
  */
 export const getNearbySpots = (spot: Spot, limit = 24): Spot[] => {
   const parent = getParentSpot(spot)
@@ -1075,10 +1155,29 @@ export const getNearbySpots = (spot: Spot, limit = 24): Spot[] => {
       : isShopSpot(s) === isShopSpot(spot)
         ? 1
         : 2
-  return getSpotsByArea(spot.area)
-    .filter((s) => !family.has(s.id))
-    .sort((a, b) => rank(a) - rank(b))
-    .slice(0, limit)
+  const all = getSpotsByArea(spot.area)
+  const position = all.findIndex((s) => s.id === spot.id)
+  // Steps from this spot around the list. Breaks ties between shops in one
+  // building, which share coordinates, differently for each of them.
+  const candidates = all
+    .map((s, i) => ({
+      s,
+      steps: (i - position + all.length) % all.length,
+      rank: rank(s),
+      distance: distanceBetween(spot, s),
+    }))
+    .filter(({ s }) => !family.has(s.id))
+  const next = candidates
+    .filter(({ s }) => isShopSpot(s) === isShopSpot(spot))
+    .sort((a, b) => a.steps - b.steps)
+    .slice(0, Math.floor(limit / 6))
+  const closest = candidates
+    .filter((c) => !next.includes(c))
+    .sort(
+      (a, b) => a.rank - b.rank || a.distance - b.distance || a.steps - b.steps
+    )
+    .slice(0, limit - next.length)
+  return [...closest, ...next].map(({ s }) => s)
 }
 
 /** Published spots in an area. */
@@ -1113,33 +1212,55 @@ const escapeHtml = (s: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;")
 
+export type Mention = {
+  href: string
+  terms: string[]
+  /**
+   * Skip the term inside a longer name (ポケモン in ポケモンセンター), for
+   * words that are common parts of other names.
+   */
+  wholeWord?: boolean
+}
+
+const WORD_BEFORE = /[ァ-ヶー一-龠a-z0-9]$/i
+// After the name, only a particle or a non-word character may follow.
+const WORD_AFTER = /^(?:[のとやがをはにもで]|(?![ぁ-んァ-ヶー一-龠a-z0-9]))/i
+
+const findTerm = (text: string, term: string, wholeWord?: boolean) => {
+  let index = text.indexOf(term)
+  while (
+    wholeWord &&
+    index >= 0 &&
+    (WORD_BEFORE.test(text.slice(0, index)) ||
+      !WORD_AFTER.test(text.slice(index + term.length)))
+  )
+    index = text.indexOf(term, index + 1)
+  return index
+}
+
 /**
- * Links the first mention of each published spot in rendered article HTML
- * to its spot page. Text inside links and headings is left alone, and at a
- * given position the longest name wins, and on a tie the narrower (later)
- * spot (サンシャインシティプリンスホテル goes to the hotel, not to
+ * Links the first mention of each target in rendered article HTML. Text
+ * inside links and headings is left alone, and at a given position the
+ * longest name wins, and on a tie the later target
+ * (サンシャインシティプリンスホテル goes to the hotel, not to
  * サンシャインシティ).
  */
-export const linkSpotMentions = (
-  html: string,
-  spots: Spot[] = getSpots(),
-  exclude: string[] = []
-): string => {
-  // A word shared by several spots (てんぼうパーク is also a サンシャインシティ
-  // match) belongs to the narrowest, i.e. last, of them only.
+export const linkMentions = (html: string, mentions: Mention[]): string => {
+  // A word shared by several targets (てんぼうパーク is also a
+  // サンシャインシティ match) belongs to the last, i.e. narrowest, only.
   const owner = new Map<string, string>()
-  for (const s of spots)
-    for (const t of s.linkTerms ?? s.match) owner.set(t, s.id)
+  for (const m of mentions) for (const t of m.terms) owner.set(t, m.href)
   const pending = new Map(
-    spots
-      .filter((s) => !exclude.includes(s.id))
-      .map((s) => [
-        s.id,
-        (s.linkTerms ?? s.match)
-          .filter((t) => owner.get(t) === s.id)
+    mentions.map((m) => [
+      m.href,
+      {
+        wholeWord: m.wholeWord,
+        terms: m.terms
+          .filter((t) => owner.get(t) === m.href)
           .map(escapeHtml)
           .sort((a, b) => b.length - a.length),
-      ])
+      },
+    ])
   )
   let skipDepth = 0
   return html
@@ -1154,28 +1275,39 @@ export const linkSpotMentions = (
       let rest = part
       let out = ""
       for (;;) {
-        let best: { id: string; term: string; index: number } | undefined
-        for (const [id, terms] of pending)
+        let best: { href: string; term: string; index: number } | undefined
+        for (const [href, { terms, wholeWord }] of pending)
           for (const term of terms) {
-            const index = rest.indexOf(term)
+            const index = findTerm(rest, term, wholeWord)
             if (
               index >= 0 &&
               (!best ||
                 index < best.index ||
                 (index === best.index && term.length >= best.term.length))
             )
-              best = { id, term, index }
+              best = { href, term, index }
           }
         if (!best) return out + rest
-        pending.delete(best.id)
+        pending.delete(best.href)
         out +=
-          rest.slice(0, best.index) +
-          `<a href="/spots/${best.id}/">${best.term}</a>`
+          rest.slice(0, best.index) + `<a href="${best.href}">${best.term}</a>`
         rest = rest.slice(best.index + best.term.length)
       }
     })
     .join("")
 }
+
+export const spotMentions = (spots: Spot[]): Mention[] =>
+  spots.map((s) => ({
+    href: `/spots/${s.id}/`,
+    terms: s.linkTerms ?? s.match,
+  }))
+
+/** Links the first mention of each spot to its page. */
+export const linkSpotMentions = (
+  html: string,
+  spots: Spot[] = getSpots()
+): string => linkMentions(html, spotMentions(spots))
 
 /** Published spot whose match strings appear in the shop's name. */
 export const getSpotForShop = (shop: { name: string }): Spot | undefined =>
@@ -1218,5 +1350,28 @@ export const getSpotFacts = (spot: Spot): SpotFacts => {
   return {
     shop,
     ...(event ? { latitude: event.latitude, longitude: event.longitude } : {}),
+  }
+}
+
+/**
+ * What a visitor needs to know: the venue's own entry in SPOT_INFO, then the
+ * shop record from its articles. A spot inside a building falls back to the
+ * building's access, but not to its hours, which rarely are the same.
+ */
+export const getSpotInfo = (spot: Spot): SpotInfo => {
+  const own = SPOT_INFO[spot.id]
+  const { shop } = getSpotFacts(spot)
+  const inherited = getSpotTrail(spot)
+    .slice(0, -1)
+    .reverse()
+    .map((s) => SPOT_INFO[s.id]?.access)
+    .find(Boolean)
+  return {
+    access: own?.access ?? shop?.access ?? inherited,
+    hours: own?.hours ?? shop?.hours,
+    closed: own?.closed ?? shop?.closed,
+    price: own?.price,
+    url: own?.url ?? shop?.url,
+    notice: own?.notice,
   }
 }
