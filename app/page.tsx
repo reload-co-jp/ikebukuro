@@ -24,6 +24,7 @@ import {
   todayJst,
 } from "@/lib/date"
 import { jsonLdScript } from "@/lib/json-ld"
+import { tagPath } from "@/lib/links"
 import { pageMetadata } from "@/lib/seo"
 import { absoluteUrl, siteName } from "@/lib/site"
 
@@ -179,11 +180,7 @@ const Page = () => {
             </h2>
             <div className="keyword-list">
               {keywords.map((k) => (
-                <Link
-                  key={k}
-                  href={`/articles/?q=${encodeURIComponent(k)}`}
-                  className="keyword-list__item"
-                >
+                <Link key={k} href={tagPath(k)} className="keyword-list__item">
                   {k}
                 </Link>
               ))}
@@ -249,7 +246,13 @@ const Page = () => {
             label: `${formatMonth(monthOf(today))}の池袋イベント`,
           },
           { href: "/events/free/", label: "入場無料で楽しめるイベント" },
+          {
+            href: "/events/nenmatsu-nenshi/",
+            label: "年末年始のおすすめイベント",
+          },
           { href: "/categories/collab/", label: "コラボカフェ・POPUPストア" },
+          { href: "/works/", label: "作品・キャラクターから探す" },
+          { href: "/gourmet/", label: "グルメをジャンルから探す" },
           {
             href: "/spots/sunshine-city/",
             label: "サンシャインシティのイベント",

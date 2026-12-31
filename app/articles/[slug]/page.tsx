@@ -32,15 +32,14 @@ import { absoluteUrl, siteName } from "@/lib/site"
 import {
   getParentSpot,
   getSameSpotEvents,
-  getSpotForTag,
   getSpotTrail,
   getSpotForArticle,
   getSpotsForArticle,
-  linkSpotMentions,
   type Spot,
 } from "@/lib/spots"
-import { getGenreForTag, getGenresForArticle } from "@/lib/gourmet"
-import { getTopicForTag, getTopicsForArticle, topicPath } from "@/lib/topics"
+import { getGenresForArticle } from "@/lib/gourmet"
+import { getPeriodLinks, linkArticleMentions, tagPath } from "@/lib/links"
+import { getTopicsForArticle, topicPath } from "@/lib/topics"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -519,6 +518,11 @@ const Page = async ({ params }: Props) => {
               <Link href="/events/today/">
                 → 今日開催の池袋イベント一覧を見る
               </Link>
+              {getPeriodLinks(article, today).map((l) => (
+                <Link key={l.href} href={l.href}>
+                  → {l.label}一覧を見る
+                </Link>
+              ))}
               {spot && (
                 <Link href={`/spots/${spot.id}/`}>
                   → {spot.shortName}の{spot.topic}一覧を見る
@@ -539,7 +543,7 @@ const Page = async ({ params }: Props) => {
 
         <Markdown
           source={article.content}
-          transform={linkSpotMentions}
+          transform={linkArticleMentions}
           insert={<InArticleAd />}
         />
 
@@ -623,28 +627,11 @@ const Page = async ({ params }: Props) => {
               Tag
             </p>
             <div className="keyword-list">
-              {article.tags.map((t) => {
-                const tagSpot = getSpotForTag(t)
-                const tagGenre = getGenreForTag(t)
-                const tagTopic = getTopicForTag(t)
-                return (
-                  <Link
-                    key={t}
-                    href={
-                      tagSpot
-                        ? `/spots/${tagSpot.id}/`
-                        : tagGenre
-                          ? `/gourmet/${tagGenre.id}/`
-                          : tagTopic
-                            ? topicPath(tagTopic)
-                            : `/articles/?q=${encodeURIComponent(t)}`
-                    }
-                    className="keyword-list__item"
-                  >
-                    {t}
-                  </Link>
-                )
-              })}
+              {article.tags.map((t) => (
+                <Link key={t} href={tagPath(t)} className="keyword-list__item">
+                  {t}
+                </Link>
+              ))}
             </div>
           </section>
         )}

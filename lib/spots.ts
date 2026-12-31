@@ -1111,6 +1111,20 @@ export const getParentSpot = (spot: Spot): Spot | undefined =>
 export const getChildSpots = (spot: Spot): Spot[] =>
   getSpots().filter((s) => s.id !== spot.id && getParentSpot(s)?.id === spot.id)
 
+const locations = new Map<string, SpotFacts>()
+
+/** Relative distance for sorting; spots without coordinates come last. */
+const distanceBetween = (a: Spot, b: Spot): number => {
+  const [p, q] = [a, b].map((s) => {
+    if (!locations.has(s.id)) locations.set(s.id, getSpotFacts(s))
+    return locations.get(s.id)!
+  })
+  if (p.latitude == null || p.longitude == null) return 0
+  if (q.latitude == null || q.longitude == null) return Number.MAX_VALUE
+  // A degree of longitude is about 0.81 of a degree of latitude in Tokyo.
+  return Math.hypot(p.latitude - q.latitude, (p.longitude - q.longitude) * 0.81)
+}
+
 let shopSpotIds: Set<string> | undefined
 
 /** Whether the spot is a single restaurant or shop rather than a venue. */
@@ -1123,7 +1137,10 @@ export const isShopSpot = (spot: Spot): boolean =>
 
 /**
  * Published spots in the same area, outside the spot's own family: those in
- * the same building first, then those of the same type (shop or venue).
+ * the same building first, then those of the same type (shop or venue), the
+ * closest first. The last few places go to the spots that follow this one in
+ * the area's list, whatever their distance, so that every spot is linked from
+ * some other: outlying shops are nobody's closest.
  */
 export const getNearbySpots = (spot: Spot, limit = 24): Spot[] => {
   const parent = getParentSpot(spot)
@@ -1138,10 +1155,29 @@ export const getNearbySpots = (spot: Spot, limit = 24): Spot[] => {
       : isShopSpot(s) === isShopSpot(spot)
         ? 1
         : 2
-  return getSpotsByArea(spot.area)
-    .filter((s) => !family.has(s.id))
-    .sort((a, b) => rank(a) - rank(b))
-    .slice(0, limit)
+  const all = getSpotsByArea(spot.area)
+  const position = all.findIndex((s) => s.id === spot.id)
+  // Steps from this spot around the list. Breaks ties between shops in one
+  // building, which share coordinates, differently for each of them.
+  const candidates = all
+    .map((s, i) => ({
+      s,
+      steps: (i - position + all.length) % all.length,
+      rank: rank(s),
+      distance: distanceBetween(spot, s),
+    }))
+    .filter(({ s }) => !family.has(s.id))
+  const next = candidates
+    .filter(({ s }) => isShopSpot(s) === isShopSpot(spot))
+    .sort((a, b) => a.steps - b.steps)
+    .slice(0, Math.floor(limit / 6))
+  const closest = candidates
+    .filter((c) => !next.includes(c))
+    .sort(
+      (a, b) => a.rank - b.rank || a.distance - b.distance || a.steps - b.steps
+    )
+    .slice(0, limit - next.length)
+  return [...closest, ...next].map(({ s }) => s)
 }
 
 /** Published spots in an area. */
@@ -1176,33 +1212,55 @@ const escapeHtml = (s: string) =>
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;")
 
+export type Mention = {
+  href: string
+  terms: string[]
+  /**
+   * Skip the term inside a longer name (ポケモン in ポケモンセンター), for
+   * words that are common parts of other names.
+   */
+  wholeWord?: boolean
+}
+
+const WORD_BEFORE = /[ァ-ヶー一-龠a-z0-9]$/i
+// After the name, only a particle or a non-word character may follow.
+const WORD_AFTER = /^(?:[のとやがをはにもで]|(?![ぁ-んァ-ヶー一-龠a-z0-9]))/i
+
+const findTerm = (text: string, term: string, wholeWord?: boolean) => {
+  let index = text.indexOf(term)
+  while (
+    wholeWord &&
+    index >= 0 &&
+    (WORD_BEFORE.test(text.slice(0, index)) ||
+      !WORD_AFTER.test(text.slice(index + term.length)))
+  )
+    index = text.indexOf(term, index + 1)
+  return index
+}
+
 /**
- * Links the first mention of each published spot in rendered article HTML
- * to its spot page. Text inside links and headings is left alone, and at a
- * given position the longest name wins, and on a tie the narrower (later)
- * spot (サンシャインシティプリンスホテル goes to the hotel, not to
+ * Links the first mention of each target in rendered article HTML. Text
+ * inside links and headings is left alone, and at a given position the
+ * longest name wins, and on a tie the later target
+ * (サンシャインシティプリンスホテル goes to the hotel, not to
  * サンシャインシティ).
  */
-export const linkSpotMentions = (
-  html: string,
-  spots: Spot[] = getSpots(),
-  exclude: string[] = []
-): string => {
-  // A word shared by several spots (てんぼうパーク is also a サンシャインシティ
-  // match) belongs to the narrowest, i.e. last, of them only.
+export const linkMentions = (html: string, mentions: Mention[]): string => {
+  // A word shared by several targets (てんぼうパーク is also a
+  // サンシャインシティ match) belongs to the last, i.e. narrowest, only.
   const owner = new Map<string, string>()
-  for (const s of spots)
-    for (const t of s.linkTerms ?? s.match) owner.set(t, s.id)
+  for (const m of mentions) for (const t of m.terms) owner.set(t, m.href)
   const pending = new Map(
-    spots
-      .filter((s) => !exclude.includes(s.id))
-      .map((s) => [
-        s.id,
-        (s.linkTerms ?? s.match)
-          .filter((t) => owner.get(t) === s.id)
+    mentions.map((m) => [
+      m.href,
+      {
+        wholeWord: m.wholeWord,
+        terms: m.terms
+          .filter((t) => owner.get(t) === m.href)
           .map(escapeHtml)
           .sort((a, b) => b.length - a.length),
-      ])
+      },
+    ])
   )
   let skipDepth = 0
   return html
@@ -1217,28 +1275,39 @@ export const linkSpotMentions = (
       let rest = part
       let out = ""
       for (;;) {
-        let best: { id: string; term: string; index: number } | undefined
-        for (const [id, terms] of pending)
+        let best: { href: string; term: string; index: number } | undefined
+        for (const [href, { terms, wholeWord }] of pending)
           for (const term of terms) {
-            const index = rest.indexOf(term)
+            const index = findTerm(rest, term, wholeWord)
             if (
               index >= 0 &&
               (!best ||
                 index < best.index ||
                 (index === best.index && term.length >= best.term.length))
             )
-              best = { id, term, index }
+              best = { href, term, index }
           }
         if (!best) return out + rest
-        pending.delete(best.id)
+        pending.delete(best.href)
         out +=
-          rest.slice(0, best.index) +
-          `<a href="/spots/${best.id}/">${best.term}</a>`
+          rest.slice(0, best.index) + `<a href="${best.href}">${best.term}</a>`
         rest = rest.slice(best.index + best.term.length)
       }
     })
     .join("")
 }
+
+export const spotMentions = (spots: Spot[]): Mention[] =>
+  spots.map((s) => ({
+    href: `/spots/${s.id}/`,
+    terms: s.linkTerms ?? s.match,
+  }))
+
+/** Links the first mention of each spot to its page. */
+export const linkSpotMentions = (
+  html: string,
+  spots: Spot[] = getSpots()
+): string => linkMentions(html, spotMentions(spots))
 
 /** Published spot whose match strings appear in the shop's name. */
 export const getSpotForShop = (shop: { name: string }): Spot | undefined =>

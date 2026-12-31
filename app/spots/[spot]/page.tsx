@@ -4,6 +4,7 @@ import { notFound } from "next/navigation"
 import { ArticleGrid } from "@/components/article-card"
 import { EventTimeline } from "@/components/event-timeline"
 import { Breadcrumb } from "@/components/breadcrumb"
+import { LinkChips } from "@/components/link-chips"
 import { PageHeader, Section } from "@/components/page-header"
 import { googleMapsUrl, PlaceMap } from "@/components/place-map"
 import {
@@ -16,6 +17,12 @@ import {
 } from "@/lib/articles"
 import { formatLongDate, formatMonth, monthOf, todayJst } from "@/lib/date"
 import { jsonLdScript } from "@/lib/json-ld"
+import {
+  genreLink,
+  getGenresForSpot,
+  getTopicsForSpot,
+  topicLink,
+} from "@/lib/links"
 import { eventItemListJsonLd, pageMetadata } from "@/lib/seo"
 import { absoluteUrl, siteName } from "@/lib/site"
 import { SPOT_INFO, SPOT_INFO_CHECKED_AT } from "@/lib/spot-info"
@@ -376,6 +383,13 @@ const Page = async ({ params }: Props) => {
           <ArticleGrid articles={areaEvents} today={today} headingLevel={3} />
         </Section>
       )}
+      <LinkChips
+        links={[
+          ...getGenresForSpot(spot).slice(0, 6).map(genreLink),
+          ...getTopicsForSpot(spot).slice(0, 8).map(topicLink),
+        ]}
+        label={shop ? "同じジャンルのお店を探す" : "テーマ・作品から探す"}
+      />
       {genres.length > 0 && (
         <nav className="chips" aria-label="ジャンルから探す">
           {genres.map((c) => (

@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 import { ArticleGrid } from "@/components/article-card"
 import { Breadcrumb } from "@/components/breadcrumb"
+import { LinkChips } from "@/components/link-chips"
 import { PageHeader } from "@/components/page-header"
 import { SpotChips } from "@/components/spot-chips"
 import {
@@ -12,6 +13,7 @@ import {
   isAreaId,
 } from "@/lib/articles"
 import { formatMonth, monthOf, todayJst } from "@/lib/date"
+import { genreLink, getGenresForArea } from "@/lib/links"
 import { pageMetadata } from "@/lib/seo"
 import { getSpotsByArea, isShopSpot } from "@/lib/spots"
 
@@ -62,6 +64,19 @@ const Page = async ({ params }: Props) => {
         articles={currentFirst(getArticlesByArea(area), todayJst())}
         today={todayJst()}
         headingLevel={2}
+      />
+      <LinkChips
+        links={getGenresForArea(area).slice(0, 10).map(genreLink)}
+        label="グルメをジャンルから探す"
+      />
+      <LinkChips
+        links={[
+          ...getAreaIds()
+            .filter((id) => id !== area)
+            .map((id) => ({ href: `/areas/${id}/`, label: AREAS[id].name })),
+          { href: "/areas/", label: "エリア一覧" },
+        ]}
+        label="ほかのエリア"
       />
     </>
   )
