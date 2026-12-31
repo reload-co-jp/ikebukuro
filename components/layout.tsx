@@ -2,7 +2,7 @@ import Link from "next/link"
 import { CATEGORIES, getCategoryIds } from "@/lib/articles"
 import { siteName, siteTagline } from "@/lib/site"
 import { getSisterSites, SISTER_SITES_HEADING } from "@/lib/sister-sites"
-import { HEADER_NAV, SIDEBAR_NAV } from "./nav"
+import { HEADER_NAV, MOBILE_NAV, SIDEBAR_NAV } from "./nav"
 
 /** Wordmark: owl mark + "イケブクロLive" in the pop colours of the Akiba site. */
 export const Logo = () => (
@@ -36,7 +36,7 @@ export const Logo = () => (
 )
 
 export const SiteHeader = () => (
-  <header className="site-header">
+  <header className="site-header" data-track="header">
     <div className="site-header__inner">
       <Link href="/" className="site-header__brand" aria-label={siteName}>
         <Logo />
@@ -68,8 +68,26 @@ export const SiteHeader = () => (
   </header>
 )
 
+export const MobileNav = () => (
+  <nav
+    className="mobile-nav"
+    aria-label="よく見られるページ"
+    data-track="mobile-nav"
+  >
+    {MOBILE_NAV.map((item) => (
+      <Link key={item.href} href={item.href}>
+        {item.label}
+      </Link>
+    ))}
+  </nav>
+)
+
 export const SiteSidebar = () => (
-  <nav className="site-sidebar" aria-label="カテゴリナビゲーション">
+  <nav
+    className="site-sidebar"
+    data-track="sidebar"
+    aria-label="カテゴリナビゲーション"
+  >
     <div className="site-sidebar__brand" aria-hidden="true">
       <span>池袋の</span>
       <span>イベント・コラボ</span>
@@ -84,7 +102,7 @@ export const SiteSidebar = () => (
 )
 
 export const SiteFooter = () => (
-  <footer className="site-footer">
+  <footer className="site-footer" data-track="footer">
     <p>
       &copy; {siteName} /{" "}
       <a href="https://reload.co.jp" rel="noopener noreferrer" target="_blank">

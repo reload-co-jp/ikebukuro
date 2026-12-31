@@ -43,3 +43,16 @@ export const SIDEBAR_NAV = [
   { href: "/articles/", label: "新着記事" },
   { href: "/about/", label: "このサイトについて" },
 ] as const
+
+/** Scrolling row under the header on phones, where the sidebar is hidden. */
+export const MOBILE_NAV = [
+  { href: "/events/today/", label: "今日" },
+  { href: "/events/this-weekend/", label: "今週末" },
+  { href: "/events/free/", label: "無料" },
+  { href: "/events/collab-cafe/", label: "コラボカフェ" },
+  { href: "/events/popup/", label: "POP UP" },
+  { href: "/works/", label: "作品" },
+  { href: "/gourmet/", label: "グルメ" },
+  { href: "/categories/family/", label: "親子" },
+  { href: "/spots/", label: "スポット" },
+] as const

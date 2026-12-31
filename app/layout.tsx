@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next"
 import Script from "next/script"
-import { SiteFooter, SiteHeader, SiteSidebar } from "@/components/layout"
+import {
+  MobileNav,
+  SiteFooter,
+  SiteHeader,
+  SiteSidebar,
+} from "@/components/layout"
+import { LinkTracker } from "@/components/link-tracker"
 import { jsonLdScript } from "@/lib/json-ld"
 import { defaultOgImage, logoPath } from "@/lib/seo"
 import {
@@ -119,7 +125,9 @@ const RootLayout = ({ children }: { children: React.ReactNode }) => (
         src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6542845006087970"
         strategy="afterInteractive"
       />
+      <LinkTracker />
       <SiteHeader />
+      <MobileNav />
       <div className="site-shell">
         <SiteSidebar />
         <div className="site-content">
