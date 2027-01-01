@@ -4,6 +4,7 @@ import { googleMapsUrl, PlaceMap } from "@/components/place-map"
 import { notFound } from "next/navigation"
 import { ArticleGrid, StatusBadge } from "@/components/article-card"
 import { Breadcrumb } from "@/components/breadcrumb"
+import { CompactList } from "@/components/compact-list"
 import { InArticleAd } from "@/components/in-article-ad"
 import { Markdown } from "@/components/markdown"
 import { Section } from "@/components/page-header"
@@ -21,7 +22,6 @@ import {
   getModifiedIso,
   getPublishedIso,
   getRedirectTarget,
-  getRelatedArticles,
   type Article,
   type ArticleShop,
 } from "@/lib/articles"
@@ -31,14 +31,18 @@ import { defaultOgImage } from "@/lib/seo"
 import { absoluteUrl, siteName } from "@/lib/site"
 import {
   getParentSpot,
-  getSameSpotEvents,
   getSpotTrail,
   getSpotForArticle,
   getSpotsForArticle,
   type Spot,
 } from "@/lib/spots"
 import { getGenresForArticle } from "@/lib/gourmet"
-import { getPeriodLinks, linkArticleMentions, tagPath } from "@/lib/links"
+import {
+  getNextReads,
+  getPeriodLinks,
+  linkArticleMentions,
+  tagPath,
+} from "@/lib/links"
 import { getTopicsForArticle, topicPath } from "@/lib/topics"
 
 type Props = { params: Promise<{ slug: string }> }
@@ -326,11 +330,7 @@ const Page = async ({ params }: Props) => {
   const spot = getSpotForArticle(article)
   const trail = spot ? getSpotTrail(spot) : []
   const topics = getTopicsForArticle(article)
-  const sameSpot = getSameSpotEvents(article, today, 6)
-  const sameSpotSlugs = new Set(sameSpot.map((a) => a.slug))
-  const related = getRelatedArticles(article, 12, today)
-    .filter((a) => !sameSpotSlugs.has(a.slug))
-    .slice(0, 6)
+  const { alternatives, next, sameSpot, related } = getNextReads(article, today)
   const ended = e != null && getEventStatus(e, today) === "ended"
 
   return (
@@ -364,7 +364,7 @@ const Page = async ({ params }: Props) => {
         ]}
       />
       <article className="article">
-        <div className="article__tags">
+        <div className="article__tags" data-track="article-pills">
           <StatusBadge article={article} today={today} />
           {article.categories.map((id) => (
             <Link
@@ -437,12 +437,17 @@ const Page = async ({ params }: Props) => {
         <p className="article__summary">{article.summary}</p>
 
         {ended && e && (
-          <aside className="ended-notice" aria-label="開催終了のお知らせ">
+          <aside
+            className="ended-notice"
+            aria-label="開催終了のお知らせ"
+            data-track="ended-notice"
+          >
             <p>
               このイベントは{formatLongDate(e.endDate ?? e.startDate)}
               に終了しました。開催中・開催予定のイベントはこちら：
             </p>
-            <ul>
+            <CompactList articles={alternatives} today={today} />
+            <ul className="ended-notice__links">
               {spot && (
                 <li>
                   <Link href={`/spots/${spot.id}/`}>
@@ -463,7 +468,11 @@ const Page = async ({ params }: Props) => {
         )}
 
         {e && (
-          <aside className="event-box" aria-labelledby="event-box-title">
+          <aside
+            className="event-box"
+            aria-labelledby="event-box-title"
+            data-track="event-box"
+          >
             <h2 id="event-box-title" className="event-box__title">
               イベント情報
             </h2>
@@ -547,6 +556,20 @@ const Page = async ({ params }: Props) => {
           insert={<InArticleAd />}
         />
 
+        {next.length > 0 && (
+          <section
+            className="next-read"
+            aria-labelledby="next-read-title"
+            data-track="next-read"
+          >
+            <p className="kicker">Read Next</p>
+            <h2 id="next-read-title" className="next-read__title">
+              次に読みたい記事
+            </h2>
+            <CompactList articles={next} today={today} />
+          </section>
+        )}
+
         <ShareButtons
           url={absoluteUrl(`/articles/${article.slug}/`)}
           title={`${article.title}｜${siteName}`}
@@ -555,7 +578,11 @@ const Page = async ({ params }: Props) => {
 
         <InArticleAd />
 
-        <nav className="next-action" aria-labelledby="next-action-title">
+        <nav
+          className="next-action"
+          aria-labelledby="next-action-title"
+          data-track="next-action"
+        >
           <p className="kicker">Next Action</p>
           <h2 id="next-action-title" className="next-action__title">
             次に行く場所を探す
@@ -626,7 +653,7 @@ const Page = async ({ params }: Props) => {
             <p id="keywords-title" className="kicker">
               Tag
             </p>
-            <div className="keyword-list">
+            <div className="keyword-list" data-track="article-tags">
               {article.tags.map((t) => (
                 <Link key={t} href={tagPath(t)} className="keyword-list__item">
                   {t}
@@ -652,9 +679,11 @@ const Page = async ({ params }: Props) => {
         </Section>
       )}
 
-      <Section id="related" kicker="Related" title="類似記事">
-        <ArticleGrid articles={related} today={today} />
-      </Section>
+      {related.length > 0 && (
+        <Section id="related" kicker="Related" title="類似記事">
+          <ArticleGrid articles={related} today={today} />
+        </Section>
+      )}
     </>
   )
 }

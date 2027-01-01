@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest"
-import { getEventArticles } from "./articles"
+import { getAllArticles, getEventArticles, getEventStatus } from "./articles"
 import {
   getGenresForSpot,
+  getNextReads,
   getPeriodLinks,
   getTopicsForSpot,
   linkArticleMentions,
@@ -57,5 +58,34 @@ describe("internal links", () => {
     )
     const alone = getSpots().filter((s) => isShopSpot(s) && !linked.has(s.id))
     expect(alone.map((s) => s.id)).toEqual([])
+  })
+})
+
+describe("next reads", () => {
+  const today = "2026-12-31"
+
+  it("suggest no article twice, nor the article itself", () => {
+    for (const a of getAllArticles().slice(0, 80)) {
+      const r = getNextReads(a, today)
+      const slugs = [
+        ...r.alternatives,
+        ...r.next,
+        ...r.sameSpot,
+        ...r.related,
+      ].map((x) => x.slug)
+      expect(slugs).not.toContain(a.slug)
+      expect(new Set(slugs).size).toBe(slugs.length)
+      expect(r.next.length).toBeGreaterThan(0)
+    }
+  })
+
+  it("offer events still on in place of an ended one only", () => {
+    for (const a of getEventArticles()) {
+      const { alternatives } = getNextReads(a, today)
+      const ended = getEventStatus(a.event, today) === "ended"
+      expect(alternatives.length).toBe(ended ? 3 : 0)
+      for (const x of alternatives)
+        expect(getEventStatus(x.event!, today)).not.toBe("ended")
+    }
   })
 })

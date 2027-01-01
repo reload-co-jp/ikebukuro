@@ -1,6 +1,9 @@
 import {
   getEventMonths,
+  getEventStatus,
   getNewYearEvents,
+  getOngoingEvents,
+  getRelatedArticles,
   type Article,
   type AreaId,
 } from "./articles"
@@ -13,6 +16,7 @@ import {
   type GourmetGenre,
 } from "./gourmet"
 import {
+  getSameSpotEvents,
   getSpotArticles,
   getSpotFacts,
   getSpotForTag,
@@ -128,3 +132,50 @@ export const linkArticleMentions = (html: string): string =>
     })),
     ...spotMentions(getSpots()),
   ])
+
+export type NextReads = {
+  /** For an ended event: events the reader can still go to instead. */
+  alternatives: Article[]
+  /** Shown right after the body. */
+  next: Article[]
+  /** The rest, for the cards at the bottom of the page. */
+  sameSpot: Article[]
+  related: Article[]
+}
+
+/**
+ * Splits what to read after an article over the blocks of its page, so that
+ * no article is suggested twice. Ended events are left to the last block.
+ */
+export const getNextReads = (article: Article, today: string): NextReads => {
+  const ended = (a: Article) =>
+    a.event != null && getEventStatus(a.event, today) === "ended"
+  const used = new Set([article.slug])
+  const take = (from: Article[], limit: number) => {
+    const out = from.filter((a) => !used.has(a.slug)).slice(0, limit)
+    for (const a of out) used.add(a.slug)
+    return out
+  }
+  const sameSpot = getSameSpotEvents(article, today, 12)
+  const related = getRelatedArticles(article, 40, today)
+  const current = related.filter((a) => !ended(a))
+
+  const alternatives = ended(article)
+    ? take(
+        [
+          ...sameSpot.slice(0, 1),
+          ...current.filter((a) => a.event),
+          ...getOngoingEvents(today),
+        ],
+        3
+      )
+    : []
+  // One event at the same place, then the closest matches by subject.
+  const next = [...take(sameSpot, 1), ...take(current, 3)]
+  return {
+    alternatives,
+    next,
+    sameSpot: take(sameSpot, 6),
+    related: take(related, 6),
+  }
+}

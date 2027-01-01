@@ -38,12 +38,26 @@ export const Markdown = ({
   const html = transform(marked.parse(source, { async: false }))
   const parts = insert ? splitBeforeHeading(html, insertBeforeHeading) : [html]
   if (parts.length === 1)
-    return <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
+    return (
+      <div
+        className="prose"
+        data-track="article-body"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+    )
   return (
     <>
-      <div className="prose" dangerouslySetInnerHTML={{ __html: parts[0] }} />
+      <div
+        className="prose"
+        data-track="article-body"
+        dangerouslySetInnerHTML={{ __html: parts[0] }}
+      />
       {insert}
-      <div className="prose" dangerouslySetInnerHTML={{ __html: parts[1] }} />
+      <div
+        className="prose"
+        data-track="article-body"
+        dangerouslySetInnerHTML={{ __html: parts[1] }}
+      />
     </>
   )
 }
